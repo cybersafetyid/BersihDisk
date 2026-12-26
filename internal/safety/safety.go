@@ -20,6 +20,7 @@ import (
 	"path/filepath"
 	"runtime"
 	"strings"
+	"syscall"
 
 	"bersihdisk/internal/mounts"
 )
@@ -317,7 +318,8 @@ func Guard(path string) (reason string, blocked bool) {
 // by the OS (TCC/SIP): removal fails with "Operation not permitted" even for the
 // owner and for sudo, until the app is granted Full Disk Access.
 func PermissionHint(goos string, err error) string {
-	if goos != "darwin" || err == nil {
+	// EACCES is ordinary file permissions, which Full Disk Access does not change.
+	if goos != "darwin" || err == nil || errors.Is(err, syscall.EACCES) {
 		return ""
 	}
 	if errors.Is(err, fs.ErrPermission) || strings.Contains(strings.ToLower(err.Error()), "operation not permitted") {

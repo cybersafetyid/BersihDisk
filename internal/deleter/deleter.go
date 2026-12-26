@@ -3,7 +3,9 @@
 package deleter
 
 import (
+	"errors"
 	"fmt"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -100,6 +102,26 @@ type BlockedError struct{ Reason string }
 
 func (e *BlockedError) Error() string { return "protected location (" + e.Reason + ")" }
 
+// removeAll is os.RemoveAll that also removes read-only folders, such as the Go
+// module cache: entries cannot be unlinked from a folder without write access,
+// so the owner gets it back first. WalkDir does not follow links, so nothing
+// outside path is touched.
+func removeAll(path string) error {
+	err := os.RemoveAll(path)
+	if !errors.Is(err, fs.ErrPermission) {
+		return err
+	}
+	_ = filepath.WalkDir(path, func(p string, d fs.DirEntry, werr error) error {
+		if werr == nil && d.IsDir() {
+			if info, ierr := d.Info(); ierr == nil {
+				_ = os.Chmod(p, info.Mode().Perm()|0o700)
+			}
+		}
+		return nil // whatever cannot be fixed is reported by RemoveAll below
+	})
+	return os.RemoveAll(path)
+}
+
 // emptyDir removes everything inside dir but not dir itself. Entries that cannot
 // go (open files on Windows, permissions) are kept and reported as one error;
 // the bytes freed are what actually left the folder.
@@ -134,7 +156,7 @@ func emptyDir(dir string, before int64, mode string) (freed int64, err error) {
 		}
 		var err error
 		if mode == ModePermanent {
-			err = os.RemoveAll(path)
+			err = removeAll(path)
 		} else {
 			_, err = trash.MoveToTrash(path)
 		}
@@ -238,7 +260,7 @@ func (d *Deleter) Delete(items []Item, mode string) Result {
 				case keepRoot[path]:
 					freed, err = emptyDir(path, size, mode)
 				case mode == ModePermanent:
-					err = os.RemoveAll(path)
+					err = removeAll(path)
 				default:
 					_, err = trash.MoveToTrash(path)
 				}
