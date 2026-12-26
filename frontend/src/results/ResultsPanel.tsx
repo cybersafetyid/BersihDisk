@@ -10,7 +10,7 @@ import { listFolder } from "../backend";
 import { coveredByAncestor, hasSelectedBelow } from "../lib/paths";
 import { useI18n } from "../i18n/i18n";
 import type { TFunc } from "../i18n/i18n";
-import type { ScanResult, ScanItem, CategoryUI, FolderEntry, Level } from "../lib/types";
+import type { ScanResult, ScanItem, CategoryUI, EntryInfo, FolderEntry, Level } from "../lib/types";
 
 interface Node {
   path: string;
@@ -18,7 +18,7 @@ interface Node {
   size: number;
   isDir: boolean;
   note?: string;
-  /** Risk of the scan item this row is (children inherit it and show no badge). */
+  /** Risk of this row. A child shows a badge only when it is above "safe" on its own. */
   level?: Level;
   reasons?: string[];
   categoryNote?: string;
@@ -47,6 +47,8 @@ function nodeFromEntry(e: FolderEntry, t: TFunc["t"]): Node {
     size: e.size,
     isDir: e.isDir,
     note: e.isLink ? t("tree.linkNote") : undefined,
+    level: e.level,
+    reasons: e.reasons,
   };
 }
 
@@ -57,7 +59,7 @@ interface RowProps {
   onToggle: (path: string) => void;
   onSelectMany: (paths: string[], select: boolean) => void;
   onReveal: (path: string) => void;
-  onEntries: (entries: { path: string; size: number }[]) => void;
+  onEntries: (entries: EntryInfo[]) => void;
   /** Set on rows inside an opened folder: releases one child from a selected ancestor. */
   onExclude?: (path: string) => void;
 }
@@ -88,7 +90,7 @@ function Row({ node, depth, selected, onToggle, onSelectMany, onReveal, onEntrie
     try {
       const loaded = (await listFolder(node.path)).map((e) => nodeFromEntry(e, t));
       setKids(loaded);
-      onEntries(loaded.map((n) => ({ path: n.path, size: n.size })));
+      onEntries(loaded.map((n) => ({ path: n.path, size: n.size, level: n.level, reasons: n.reasons })));
     } catch (e) {
       setError(t("tree.readFailed", { detail: String(e) }));
     } finally {
@@ -108,7 +110,7 @@ function Row({ node, depth, selected, onToggle, onSelectMany, onReveal, onEntrie
   const excludeChild = (childPath: string) => {
     if (selected.has(node.path)) onToggle(node.path);
     if (inherited) onExclude?.(node.path);
-    onSelectMany((kids ?? []).map((k) => k.path).filter((p) => p !== childPath), true);
+    onSelectMany((kids ?? []).filter((k) => k.path !== childPath && k.level !== "blocked").map((k) => k.path), true);
   };
 
   const onBoxChange = () => {
@@ -171,7 +173,7 @@ function Row({ node, depth, selected, onToggle, onSelectMany, onReveal, onEntrie
           </span>
           {node.note && <span className="item-note">{node.note}</span>}
         </span>
-        {depth === 0 && <RiskBadge level={level} reasons={node.reasons} categoryNote={node.categoryNote} />}
+        {(depth === 0 || level !== "safe") && <RiskBadge level={level} reasons={node.reasons} categoryNote={node.categoryNote} />}
         <span className="item-size">{formatSize(node.size)}</span>
         <button
           className="tree-reveal"
@@ -223,7 +225,7 @@ interface Props {
   onToggleItem: (path: string) => void;
   onSelectMany: (paths: string[], select: boolean) => void;
   onReveal: (path: string) => void;
-  onEntries: (entries: { path: string; size: number }[]) => void;
+  onEntries: (entries: EntryInfo[]) => void;
   /** Changes when the tree on disk changed, so open folders reload. */
   refreshKey?: number;
 }

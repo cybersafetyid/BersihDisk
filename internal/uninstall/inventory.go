@@ -52,6 +52,10 @@ type Inventory struct {
 	icons map[string]string // package ID -> data URL
 
 	iconSem chan struct{}
+
+	// How long, and how often, to check that an uninstaller really finished.
+	finishWait, finishPoll time.Duration
+	keyExists              func(string) bool
 }
 
 // New creates an inventory over the given providers.
@@ -62,6 +66,7 @@ func New(h Host, providers ...Provider) *Inventory {
 		backupDir: filepath.Join(dir, "BersihDisk", "backups"),
 		pkgs:      map[string]Installed{}, plans: map[string]*Plan{},
 		icons: map[string]string{}, iconSem: make(chan struct{}, 4),
+		finishWait: 5 * time.Minute, finishPoll: time.Second, keyExists: registryKeyExists,
 	}
 }
 
@@ -146,7 +151,7 @@ func (inv *Inventory) Plan(ctx context.Context, packageID string) (Plan, error) 
 		plan.Steps = append(plan.Steps, s)
 	}
 	for _, c := range rec.Commands {
-		s := Step{Kind: StepCommand, Label: c.Label, Level: safety.Safe, Selected: !c.Optional, argv: c.Argv, raw: c.Raw}
+		s := Step{Kind: StepCommand, Label: c.Label, Level: safety.Safe, Selected: !c.Optional, argv: c.Argv, raw: c.Raw, until: c.Until}
 		if c.NeedsAdmin {
 			s.Manual = "sudo " + c.Label // the label is the full, copy-ready command line
 		}
@@ -397,6 +402,11 @@ func (inv *Inventory) runStep(ctx context.Context, s Step, mode string) (status,
 		if err != nil {
 			return fail(err)
 		}
+		if s.until != "" {
+			if err := inv.waitRemoved(c, s.until, execTarget(s.raw)); err != nil {
+				return fail(err)
+			}
+		}
 	case StepPath:
 		if _, err := os.Lstat(s.path); os.IsNotExist(err) {
 			return StatusSkipped, "already gone", "", 0 // the native uninstall removed it
@@ -420,4 +430,30 @@ func (inv *Inventory) runStep(ctx context.Context, s Step, mode string) (status,
 		}
 	}
 	return StatusDone, "", "", freed
+}
+
+// waitRemoved waits until the uninstaller has finished: its registry key is gone,
+// or its own program is (for one that forgets the key). Deleting leftovers under
+// an uninstaller that is still running could take files it still needs.
+func (inv *Inventory) waitRemoved(ctx context.Context, key, program string) error {
+	deadline := time.After(inv.finishWait)
+	tick := time.NewTicker(inv.finishPoll)
+	defer tick.Stop()
+	for {
+		if !inv.keyExists(key) {
+			return nil
+		}
+		if filepath.IsAbs(program) {
+			if _, err := os.Lstat(program); os.IsNotExist(err) {
+				return nil
+			}
+		}
+		select {
+		case <-ctx.Done():
+			return ctx.Err()
+		case <-deadline:
+			return errors.New("the uninstaller has not removed the app, so the leftovers were kept; if it did finish, untick the uninstaller step and run the rest")
+		case <-tick.C:
+		}
+	}
 }

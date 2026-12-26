@@ -211,12 +211,13 @@ picking an entry opens its **plan** — nothing runs from the list itself.
 you confirm:
 
 1. **Command** — the native uninstall. If it fails, the run stops: leftovers of a
-   tool that refused to uninstall are never deleted.
+   tool that refused to uninstall are never deleted. On Windows the run also waits
+   until the uninstaller has really removed the app, for up to five minutes.
 2. **Files & folders** — caches, data and configuration, moved to the Trash by
    default. Locations found through a stable identifier (a bundle ID, a tool's
    own folder) are pre-ticked; name-based guesses, config files that may hold
    tokens, and anything that may be your own work (`~/go/src`, Xcode Archives, Docker
-   volumes) start **unticked** with a warning.
+   volumes, VS Code and Cursor settings and extensions) start **unticked** with a warning.
 3. **Shell configuration** — the exact lines the installer added to `~/.zshrc`,
    `~/.bashrc`, `~/.profile`, fish config and friends (`. "$HOME/.cargo/env"`,
    `export NVM_DIR=…`, the `# >>> conda initialize >>>` block). The file is
@@ -528,7 +529,7 @@ Still true from the start:
 - A skip-list keeps the walker out of system locations on every platform: `.Trash`,
   `$Recycle.Bin`, `System Volume Information`, `Windows`, `Program Files`,
   `Library`, `/usr`, `/etc`, and friends.
-- Symlinks are never followed. Local disks mounted inside a chosen drive are searched; network shares are not, unless the share is listed as a drive and you pick it.
+- Symlinks are never followed. Local disks mounted inside a chosen drive are searched; network shares are not, unless the share is listed as a drive and you pick it. The drive analyzer leaves them out the same way.
 - Generic directory names (`build`, `target`, `bin`, `coverage`) require a content filter.
 - Permanent mode always shows a red warning modal with a second confirmation.
 - Categories that cost a large re-download or are unrecoverable are opt-in

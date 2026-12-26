@@ -78,6 +78,12 @@ export function PlanModal({ item, onClose }: Props) {
   const percent = progress && progress.total > 0 ? (progress.done / progress.total) * 100 : 0;
   const close = () => onClose(phase === "done");
 
+  useEffect(() => {
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape" && !busy) onClose(phase === "done"); };
+    window.addEventListener("keydown", esc);
+    return () => window.removeEventListener("keydown", esc);
+  }, [onClose, busy, phase]);
+
   return (
     <div className="modal-backdrop" onClick={busy ? undefined : close}>
       <div className="modal modal-wide" onClick={(e) => e.stopPropagation()}>

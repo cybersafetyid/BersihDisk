@@ -22,6 +22,7 @@ import (
 	"sync/atomic"
 	"time"
 
+	"bersihdisk/internal/mounts"
 	"bersihdisk/internal/rules"
 	"bersihdisk/internal/safety"
 	"bersihdisk/internal/scanner"
@@ -122,6 +123,9 @@ func (a *Analyzer) heartbeat(every time.Duration) func() {
 	return func() { close(done) }
 }
 
+// listNetwork is replaced by tests.
+var listNetwork = mounts.Network
+
 // skipAnywhere are directory names never entered during an analysis, wherever
 // they appear: recycle bins and the metadata folders an operating system keeps
 // inside every volume.
@@ -167,6 +171,12 @@ func (a *Analyzer) List(dir string) (Result, error) {
 	res := Result{Path: dir, Entries: make([]Entry, 0, len(ents))}
 	var dirPaths []string
 	var dirSlots []int
+	// A network share mounted here is not this drive's space, and measuring it
+	// can take very long. It is analyzed only when chosen as a drive itself.
+	network := map[string]bool{}
+	for _, m := range listNetwork() {
+		network[filepath.Clean(m)] = true
+	}
 	for _, de := range ents {
 		name := de.Name()
 		path := filepath.Join(dir, name)
@@ -181,7 +191,7 @@ func (a *Analyzer) List(dir string) (Result, error) {
 		}
 
 		if e.IsDir {
-			if skipDir(path) {
+			if skipDir(path) || network[path] {
 				e.Skipped = true
 				res.Skipped++
 			} else {

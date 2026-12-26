@@ -19,20 +19,21 @@ type macApps struct{}
 func (macApps) ID() string { return "apps" }
 
 // appExtras are leftovers a bundle identifier cannot reveal: dot-folders in home,
-// SDKs, and data folders named after the product.
+// SDKs, and data folders named after the product. Editor settings and extensions
+// are the user's own work: listed, but never ticked in advance.
 var appExtras = map[string][]Residue{
 	"com.microsoft.VSCode": {
-		{Spec: "~/.vscode", Exact: true},
-		{Spec: "~/.vscode-shared", Exact: true}, // named in VS Code's own clean-uninstall steps
-		{Spec: "~/Library/Application Support/Code", Exact: true},
+		{Spec: "~/.vscode", Exact: true, Reason: "userData"},
+		{Spec: "~/.vscode-shared", Exact: true, Reason: "userData"}, // named in VS Code's own clean-uninstall steps
+		{Spec: "~/Library/Application Support/Code", Exact: true, Reason: "userData"},
 	},
 	"com.microsoft.VSCodeInsiders": {
-		{Spec: "~/.vscode-insiders", Exact: true},
-		{Spec: "~/Library/Application Support/Code - Insiders", Exact: true},
+		{Spec: "~/.vscode-insiders", Exact: true, Reason: "userData"},
+		{Spec: "~/Library/Application Support/Code - Insiders", Exact: true, Reason: "userData"},
 	},
 	"com.todesktop.230313mzl4w4u92": { // Cursor
-		{Spec: "~/.cursor", Exact: true},
-		{Spec: "~/Library/Application Support/Cursor", Exact: true},
+		{Spec: "~/.cursor", Exact: true, Reason: "userData"},
+		{Spec: "~/Library/Application Support/Cursor", Exact: true, Reason: "userData"},
 	},
 	"com.google.android.studio": {
 		{Spec: "~/Library/Application Support/Google/AndroidStudio*", Exact: true},
@@ -79,15 +80,15 @@ var nameExtras = []struct {
 	{ // code.visualstudio.com/docs/setup/uninstall#_clean-uninstall
 		match: []string{"visual studio code"}, exclude: []string{"insiders"},
 		res: []Residue{
-			{Spec: "~/.vscode", Exact: true}, {Spec: "~/.vscode-shared", Exact: true},
-			{Spec: "win:{APPDATA}/Code", Exact: true}, {Spec: "linux:{XDG_CONFIG_HOME}/Code", Exact: true},
+			{Spec: "~/.vscode", Exact: true, Reason: "userData"}, {Spec: "~/.vscode-shared", Exact: true, Reason: "userData"},
+			{Spec: "win:{APPDATA}/Code", Exact: true, Reason: "userData"}, {Spec: "linux:{XDG_CONFIG_HOME}/Code", Exact: true, Reason: "userData"},
 		},
 	},
 	{
 		match: []string{"visual studio code", "insiders"},
 		res: []Residue{
-			{Spec: "~/.vscode-insiders", Exact: true},
-			{Spec: "win:{APPDATA}/Code - Insiders", Exact: true}, {Spec: "linux:{XDG_CONFIG_HOME}/Code - Insiders", Exact: true},
+			{Spec: "~/.vscode-insiders", Exact: true, Reason: "userData"},
+			{Spec: "win:{APPDATA}/Code - Insiders", Exact: true, Reason: "userData"}, {Spec: "linux:{XDG_CONFIG_HOME}/Code - Insiders", Exact: true, Reason: "userData"},
 		},
 	},
 	{ // docs.docker.com/desktop/uninstall

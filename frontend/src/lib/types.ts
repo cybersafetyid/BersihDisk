@@ -65,6 +65,17 @@ export interface FolderEntry {
   isDir: boolean;
   isLink: boolean;
   size: number;
+  /** The entry's own risk; it can be stricter than that of the item it sits in. */
+  level: Level;
+  reasons?: string[];
+}
+
+/** What the UI remembers about a folder entry it has shown. */
+export interface EntryInfo {
+  path: string;
+  size: number;
+  level?: Level;
+  reasons?: string[];
 }
 
 // ---- drive analyzer (disk usage view) ----
