@@ -414,6 +414,16 @@ var (
 	dotnetProject = []string{"*.csproj", "*.fsproj", "*.vbproj", "*.sln"}
 )
 
+func denoCaches() []string {
+	var out []string
+	for _, dir := range []string{".cache/deno", "unix:Library/Caches/deno", "win:AppData/Local/deno"} {
+		for _, sub := range []string{"deps", "remote", "npm", "gen", "registries", "dl"} {
+			out = append(out, dir+"/"+sub)
+		}
+	}
+	return out
+}
+
 // All returns every category rule.
 func All() []Rule {
 	return []Rule{
@@ -713,11 +723,9 @@ func All() []Rule {
 		{
 			ID:   CatDeno,
 			Icon: IconDeno,
-			homePaths: []string{
-				".cache/deno",
-				"unix:Library/Caches/deno",
-				"win:AppData/Local/deno",
-			},
+			// Only what Deno downloads or compiles again: DENO_DIR itself also holds
+			// location_data, where scripts keep localStorage and Deno KV databases.
+			homePaths: denoCaches(),
 		},
 		{
 			ID:   CatUv,

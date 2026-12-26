@@ -241,7 +241,7 @@ func TestCachePathsMatchVendorDocumentation(t *testing.T) {
 	for _, c := range []struct{ cat, want string }{
 		{CatNpm, ".bun/install/cache"},
 		{CatNpm, "unix:Library/pnpm/store"},
-		{CatDeno, "unix:Library/Caches/deno"},
+		{CatDeno, "unix:Library/Caches/deno/remote"},
 		{CatUv, ".cache/uv"},
 		{CatBazel, ".cache/bazel"},
 		{CatBuildCache, ".cache/sccache"},
