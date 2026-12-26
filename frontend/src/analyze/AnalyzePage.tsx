@@ -7,6 +7,7 @@ import { Icon } from "../common/Icon";
 import { RiskBadge } from "../common/RiskBadge";
 import { DriveSelector } from "../drives/DriveSelector";
 import { Sunburst, paletteColor, type Ring } from "./Sunburst";
+import { pruneRings } from "./prune";
 import type { RiskEntry } from "../results/ConfirmModal";
 import { formatSize, formatNumber, formatPercent, shortPath } from "../lib/format";
 import { isInside } from "../lib/paths";
@@ -25,6 +26,8 @@ interface Props {
   drives: DriveUI[];
   /** Bumped after a delete so the current folder is re-measured. */
   refreshKey: number;
+  /** Paths the last delete removed. */
+  removed: string[];
   onNotify: (message: string, detail?: string, variant?: "success" | "error" | "info") => void;
   onReveal: (path: string) => void;
   onDelete: (paths: string[], sizes: number[], risks: RiskEntry[], totalBytes: number) => void;
@@ -33,7 +36,7 @@ interface Props {
 const LIST_CAP = 150;
 const baseName = (p: string) => p.split(/[\\/]/).filter(Boolean).pop() ?? p;
 
-export function AnalyzePage({ drives, refreshKey, onNotify, onReveal, onDelete }: Props) {
+export function AnalyzePage({ drives, refreshKey, removed, onNotify, onReveal, onDelete }: Props) {
   const { t, p } = useI18n();
 
   const [drive, setDrive] = useState<string | null>(null);
@@ -97,11 +100,14 @@ export function AnalyzePage({ drives, refreshKey, onNotify, onReveal, onDelete }
   useEffect(() => {
     if (refreshSeen.current === refreshKey) return;
     refreshSeen.current = refreshKey;
-    const rs = ringsRef.current;
-    if (rs.length === 0) return;
+    const rs = pruneRings(ringsRef.current, removed, (x) => known.get(x)?.size ?? 0);
+    if (ringsRef.current.length === 0) return;
     setSelected(new Set());
-    navigate(rs[rs.length - 1].path, rs.length - 1);
-  }, [refreshKey, navigate]);
+    // The folder in view may itself be gone: show its nearest surviving parent.
+    setRings(rs);
+    if (rs.length === 0) navigate(ringsRef.current[0].path, 0);
+    else navigate(rs[rs.length - 1].path, rs.length - 1);
+  }, [refreshKey, removed, known, navigate]);
 
   const chooseDrive = (mount: string) => {
     setDrive(mount);
