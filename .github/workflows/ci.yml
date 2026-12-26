@@ -62,3 +62,23 @@ jobs:
 
       - name: go test
         run: go test -tags webkit2_41 ./...
+
+      # Needs privileges, so the mount is prepared here rather than in the test.
+      - name: Real mount test (Linux bind mount)
+        if: runner.os == 'Linux'
+        run: |
+          root=$(mktemp -d); other=$(mktemp -d)
+          mkdir -p "$root/cache/app/remote"
+          sudo mount --bind "$other" "$root/cache/app/remote"
+          BD_REAL_MOUNT="$root" go test -tags webkit2_41 -count=1 -v -run RealMount ./internal/deleter
+          sudo umount "$root/cache/app/remote"
+
+      - name: Real mount test (macOS disk image)
+        if: runner.os == 'macOS'
+        run: |
+          root=$(mktemp -d)
+          mkdir -p "$root/cache/app/remote"
+          hdiutil create -size 8m -fs HFS+ -volname bdtest "$root/disk.dmg"
+          hdiutil attach "$root/disk.dmg" -mountpoint "$root/cache/app/remote" -nobrowse
+          BD_REAL_MOUNT="$root" go test -count=1 -v -run RealMount ./internal/deleter
+          hdiutil detach "$root/cache/app/remote"

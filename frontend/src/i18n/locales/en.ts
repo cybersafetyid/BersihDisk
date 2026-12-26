@@ -337,6 +337,8 @@ const en = {
     reason: {
       relativePath: "Not an absolute path, so it will never be deleted",
       filesystemRoot: "A drive root — never deleted",
+      mountPoint: "Holds a mounted disk or share — never deleted",
+      volumeRoot: "A whole mounted disk — never deleted",
       homeFolder: "Your home folder — never deleted",
       userData: "Holds your personal data (documents, photos, …)",
       credentials: "Holds keys/credentials (SSH, GPG, cloud) — protected",

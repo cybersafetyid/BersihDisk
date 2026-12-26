@@ -455,10 +455,11 @@ func (d *dirStack) abort() {
 
 // Sizes returns the recursive apparent size of each path using one shared pool of
 // walkers, in the order given. The folder browser uses it to size the child
-// directories of a result without reading them one at a time. It crosses mount
-// boundaries freely — a browser drill is already scoped to one volume.
+// directories of a result without reading them one at a time. Each path is
+// measured on its own filesystem: what is mounted inside it is never deleted
+// with it, so it must not count.
 func Sizes(paths []string) []int64 {
-	return treeSizes(paths, scanWorkers(), nil, false, nil, nil)
+	return treeSizes(paths, scanWorkers(), nil, true, nil, nil)
 }
 
 // MeasureTree is Sizes with cancellation and a per-directory progress callback.
@@ -671,7 +672,7 @@ func (s *Scanner) Scan(roots []string, ruleIDs []string) Result {
 	stopMeasureHeartbeat := s.heartbeat(200*time.Millisecond, "measure", len(phase1),
 		func() int { return int(measured.Load()) }, func() int64 { return totalAll.Load() })
 
-	treeSizes(toMeasure, workers, s.stop, false,
+	treeSizes(toMeasure, workers, s.stop, true,
 		func(dir string) {
 			s.dirsVisited.Add(1)
 			s.curPath.Store(dir)

@@ -192,3 +192,41 @@ func TestAssessBatchMatchesAssess(t *testing.T) {
 		t.Errorf("a project folder = %q, want safe", batch[4].Level)
 	}
 }
+
+func TestGuardBlocksVolumeRoots(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("drive roots are covered by filesystemRoot")
+	}
+	for _, p := range []string{"/Volumes/Backup", "/mnt/data", "/media/me", "/media/me/USB", "/run/media/me/USB"} {
+		if _, blocked := Guard(p); !blocked {
+			t.Errorf("Guard(%q) allowed removing a volume root", p)
+		}
+	}
+	for _, p := range []string{"/Volumes/Backup/app/node_modules", "/mnt/data/project", "/media/me/USB/build"} {
+		if reason, blocked := Guard(p); blocked {
+			t.Errorf("Guard(%q) blocked: %s", p, reason)
+		}
+	}
+}
+
+func TestGuardBlocksMountsAnywhere(t *testing.T) {
+	dir := t.TempDir()
+	share := filepath.Join(dir, "project", "remote")
+	if err := os.MkdirAll(filepath.Join(share, "data"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	old := listMounts
+	listMounts = func() []string { return []string{share} }
+	defer func() { listMounts = old }()
+
+	for _, p := range []string{share, filepath.Dir(share)} {
+		if reason, blocked := Guard(p); !blocked || reason != "mountPoint" {
+			t.Errorf("Guard(%q) = %q %v, want mountPoint", p, reason, blocked)
+		}
+	}
+	for _, p := range []string{filepath.Join(share, "data"), filepath.Join(dir, "other")} {
+		if reason, blocked := Guard(p); blocked {
+			t.Errorf("Guard(%q) blocked: %s", p, reason)
+		}
+	}
+}

@@ -104,22 +104,48 @@ func (e *BlockedError) Error() string { return "protected location (" + e.Reason
 // go (open files on Windows, permissions) are kept and reported as one error;
 // the bytes freed are what actually left the folder.
 func emptyDir(dir string, before int64, mode string) (freed int64, err error) {
+	// Work on the real path, the one the mount table knows.
+	if real, rerr := filepath.EvalSymlinks(dir); rerr == nil {
+		dir = real
+	}
 	ents, err := os.ReadDir(dir)
 	if err != nil {
 		return 0, err
 	}
+	mounts := safety.Mounts()
+
+	// remove deletes path and reports how many entries could not go. A mounted
+	// filesystem is left alone, as are the folders leading to one.
+	var remove func(path string) int
+	remove = func(path string) int {
+		switch {
+		case mounts.At(path):
+			return 0
+		case mounts.Below(path):
+			subs, err := os.ReadDir(path)
+			if err != nil {
+				return 1
+			}
+			kept := 0
+			for _, e := range subs {
+				kept += remove(filepath.Join(path, e.Name()))
+			}
+			return kept
+		}
+		var err error
+		if mode == ModePermanent {
+			err = os.RemoveAll(path)
+		} else {
+			_, err = trash.MoveToTrash(path)
+		}
+		if err != nil {
+			return 1
+		}
+		return 0
+	}
 	kept := 0
 	for _, e := range ents {
-		child := filepath.Join(dir, e.Name())
-		var cerr error
-		if mode == ModePermanent {
-			cerr = os.RemoveAll(child)
-		} else {
-			_, cerr = trash.MoveToTrash(child)
-		}
-		if cerr != nil {
-			kept++
-		}
+		kept += remove(filepath.Join(dir, e.Name()))
 	}
 	freed = before - scanner.Sizes([]string{dir})[0]
 	if freed < 0 {
@@ -199,7 +225,11 @@ func (d *Deleter) Delete(items []Item, mode string) Result {
 			// location is never removed.
 			var err error
 			freed := size
-			if reason, blocked := safety.Guard(path); blocked {
+			guard := safety.Guard
+			if keepRoot[path] {
+				guard = safety.GuardContents
+			}
+			if reason, blocked := guard(path); blocked {
 				err = &BlockedError{Reason: reason}
 			} else if _, err = os.Lstat(path); err == nil {
 				// RemoveAll succeeds on a missing path; the Lstat above reports it
