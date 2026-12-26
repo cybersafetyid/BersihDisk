@@ -39,14 +39,12 @@ die() { echo "✘ $*" >&2; exit 1; }
 
 # ---- Toolchain ---------------------------------------------------------------
 
-# Wails CLI: explicit WAILS, else the patched CLI from `make install-wails-fix`
-# (the published v2.12.0 fails on Go >= 1.24), else whatever is on PATH.
+# Wails CLI: explicit WAILS, else whatever is on PATH, else GOPATH/bin.
 resolve_wails() {
 	if [ -n "${WAILS:-}" ]; then echo "$WAILS"; return; fi
-	if [ -x "$HOME/.local/bin/wails-fixed" ]; then echo "$HOME/.local/bin/wails-fixed"; return; fi
 	if command -v wails >/dev/null 2>&1; then command -v wails; return; fi
 	if [ -x "$(go env GOPATH)/bin/wails" ]; then echo "$(go env GOPATH)/bin/wails"; return; fi
-	die "wails CLI not found — run 'make install-wails-fix' or 'go install github.com/wailsapp/wails/v2/cmd/wails@v2.12.0'"
+	die "wails CLI not found — run 'go install github.com/wailsapp/wails/v2/cmd/wails@v2.17.4'"
 }
 
 case "$(uname -s)" in
