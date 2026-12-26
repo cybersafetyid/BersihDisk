@@ -24,6 +24,7 @@ import brandLogo from "./assets/brand/logo.svg";
 import { useAppliedSettings } from "./hooks/useAppliedSettings";
 import { useI18n } from "./i18n/i18n";
 import { formatSize, formatNumber } from "./lib/format";
+import { iconBase64 } from "./lib/appIcons";
 import { isInside } from "./lib/paths";
 import { itemFor } from "./lib/risk";
 import * as api from "./backend";
@@ -138,6 +139,14 @@ export default function App() {
     api.appIconSupported().then(setIconSupported).catch(() => setIconSupported(false));
   }, [notify, t]);
 
+  // The OS forgets a runtime icon when the app quits: put the chosen one back.
+  useEffect(() => {
+    if (!iconSupported || settings.icon === "default") return;
+    iconBase64(settings.icon).then(api.setAppIcon).catch(() => {});
+    // Only once per launch; choosing another icon applies it from the settings page.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [iconSupported]);
+
   // Backend event listeners.
   useEffect(() => {
     const off1 = api.onScanProgress((prog) => setScanProgress(prog));
@@ -172,8 +181,7 @@ export default function App() {
       // The analyzer re-measures the folder in view when this key changes.
       setRefreshKey((n) => n + 1);
       // What is left may have shrunk (a child was deleted): re-measure it.
-      let left: string[] = [];
-      if (!fromAnalyze) left = (resultRef.current?.items ?? []).filter((i) => !isGone(i.path)).map((i) => i.path);
+      const left = (resultRef.current?.items ?? []).filter((i) => !isGone(i.path)).map((i) => i.path);
       if (left.length > 0) {
         api.measurePaths(left).then((sizes) => {
           const fresh = new Map(left.map((p, i) => [p, sizes[i]]));
