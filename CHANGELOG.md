@@ -10,6 +10,23 @@ each release is tagged `vX.Y.Z`.
 
 [Riwayat versi Bahasa Indonesia →](#catatan-versi-bahasa-indonesia)
 
+## [1.3.0] - 2026-12-26
+
+### Added
+
+- drive scan: measured folders are remembered while you drill around, with a
+  Rescan button (`d578183`)
+- drive scan: progress percentage and measured size; unreadable folders and
+  unexplained used space are reported instead of counting as empty (`d578183`)
+
+### Fixed
+
+- drive scan: results and selections survive switching tabs and folder levels
+  (`d578183`)
+- sizes are the space files occupy on disk (macOS/Linux), so sparse, compressed
+  and not-yet-downloaded cloud files are no longer overcounted (`9f55d4d`)
+- no more empty space below pages without an action bar (`5d0688b`)
+
 ## [1.2.0] - 2026-12-26
 
 ### Changed
