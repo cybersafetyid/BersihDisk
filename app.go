@@ -544,9 +544,18 @@ func (a *App) StartUpdateDownload(rawURL, _ string) string {
 
 	go func() {
 		path, err := updater.Download(ctx, rawURL, digest, func(p updater.Progress) {
-			wailsruntime.EventsEmit(a.ctx, "update:progress", p)
+			if ctx.Err() == nil {
+				wailsruntime.EventsEmit(a.ctx, "update:progress", p)
+			}
 		})
 		a.mu.Lock()
+		// Cancelled, or replaced by a newer download: not a failure to report,
+		// and the cancel function now stored is not this download's.
+		if ctx.Err() != nil {
+			a.mu.Unlock()
+			return
+		}
+		cancel()
 		a.updateCancel = nil
 		if err == nil {
 			a.updateFile = path

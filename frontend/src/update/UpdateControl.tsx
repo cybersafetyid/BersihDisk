@@ -97,6 +97,13 @@ export function UpdateControl({ onNotify, auto, openSignal }: Props) {
     await api.startUpdateDownload(info.url, info.digest);
   };
 
+  // A cancelled download reports nothing, so the dialog resets itself here.
+  const cancelDownload = async () => {
+    await api.cancelUpdate();
+    setProgress(null);
+    setPhase("idle");
+  };
+
   const install = async () => {
     try {
       await api.installUpdate(file);
@@ -179,7 +186,7 @@ export function UpdateControl({ onNotify, auto, openSignal }: Props) {
             <div className="modal-actions">
               {phase === "downloading" ? (
                 <>
-                  <button className="btn btn-ghost" onClick={() => void api.cancelUpdate()}>{t("common.cancel")}</button>
+                  <button className="btn btn-ghost" onClick={() => void cancelDownload()}>{t("common.cancel")}</button>
                   <button className="btn btn-primary" disabled>{t("update.downloading")}</button>
                 </>
               ) : phase === "ready" ? (
