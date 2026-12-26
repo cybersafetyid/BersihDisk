@@ -18,6 +18,19 @@ func (winApps) ID() string { return "apps" }
 
 var msiInstall = regexp.MustCompile(`(?i)msiexec(\.exe)?\s+/I\s*(\{[0-9A-F-]+\})`)
 
+var programPath = regexp.MustCompile(`(?i)^[a-z]:\\.*?\.exe(\s|$)`)
+
+// quoteProgram quotes the program of an uninstall command whose vendor wrote a
+// path with spaces but no quotes, which would otherwise stop at the first space.
+func quoteProgram(line string) string {
+	m := programPath.FindString(line)
+	exe := strings.TrimRight(m, " \t")
+	if !strings.Contains(exe, " ") {
+		return line
+	}
+	return `"` + exe + `"` + line[len(exe):]
+}
+
 // uninstallLine picks what to run: the quiet form when the vendor provides one,
 // and turns an MSI "/I" (install/repair) entry into "/X" (uninstall).
 func uninstallLine(a regApp) string {
@@ -25,7 +38,7 @@ func uninstallLine(a regApp) string {
 	if line == "" {
 		line = a.Uninstall
 	}
-	return msiInstall.ReplaceAllString(line, "MsiExec.exe /X$2")
+	return quoteProgram(msiInstall.ReplaceAllString(line, "MsiExec.exe /X$2"))
 }
 
 func (winApps) List(_ context.Context, h Host) ([]Installed, error) {
