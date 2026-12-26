@@ -35,7 +35,7 @@ func Open(path string) error {
 		if st.IsDir() {
 			cmd = exec.Command("explorer", path)
 		} else {
-			cmd = exec.Command("explorer", "/select,"+path)
+			cmd = selectInExplorer(path)
 		}
 	default:
 		target := path
