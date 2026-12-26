@@ -132,7 +132,7 @@ unggah data.
 **Keamanan** — lihat [Keamanan](#-keamanan)
 
 - **Tingkat risiko** — tiap hasil _aman_, _hati-hati_, _berbahaya_, atau _dilindungi_, lengkap dengan alasannya; hasil berisiko tidak pernah tercentang otomatis dan butuh centang "Saya mengerti"
-- **Penjaga keras** — folder home, folder data pribadi, kredensial (`~/.ssh`, `~/.aws`, …), dan pohon sistem operasi tidak bisa dihapus, dan dicek ulang di dalam deleter. Disk dan share jaringan yang terpasang tidak pernah dihapus, di mana pun dipasang
+- **Penjaga keras** — folder home, folder data pribadi, kredensial (`~/.ssh`, `~/.aws`, …), dan pohon sistem operasi tidak bisa dihapus, dan dicek ulang di dalam deleter. Folder induk data aplikasi dan sinkronisasi cloud (`Application Support`, `Containers`, iCloud Drive, OneDrive, Dropbox, …) tidak bisa dihapus utuh, hanya isinya. Disk dan share jaringan yang terpasang tidak pernah dihapus, di mana pun dipasang
 - **Pemeriksaan konteks** — `node_modules` di dalam bundle aplikasi, ekstensi editor, `nvm`/`pyenv`, atau folder `lib/` global berstatus berbahaya; yang tanpa `package.json` di sebelahnya berstatus hati-hati
 
 **Uninstall** — lihat [Uninstaller](#-uninstaller)

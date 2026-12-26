@@ -129,7 +129,7 @@ animated. No accounts, no server, no upload.
 **Safety** — see [Safety](#-safety)
 
 - **Risk grading** — every result is _safe_, _caution_, _danger_ or _protected_, with the reason in plain words; risky results are never ticked automatically and need an "I understand" acknowledgement
-- **Hard guard** — home folder, personal data folders, credentials (`~/.ssh`, `~/.aws`, …) and operating-system trees can never be deleted, enforced again inside the deleter. Mounted disks and network shares are never deleted, wherever they are mounted
+- **Hard guard** — home folder, personal data folders, credentials (`~/.ssh`, `~/.aws`, …) and operating-system trees can never be deleted, enforced again inside the deleter. Whole app-data and cloud-sync folders (`Application Support`, `Containers`, iCloud Drive, OneDrive, Dropbox, …) cannot be removed, only what is inside them. Mounted disks and network shares are never deleted, wherever they are mounted
 - **Context checks** — a `node_modules` inside an app bundle, an editor extension, `nvm`/`pyenv`, or a global `lib/` folder is danger; one without a `package.json` beside it is caution
 
 **Uninstall** — see [Uninstaller](#-uninstaller)
