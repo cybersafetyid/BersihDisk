@@ -33,6 +33,8 @@ func TestVetDeleteEnforcesTheAssessment(t *testing.T) {
 		scanner.Item{Path: "/p/blocked", Level: safety.Blocked, Reasons: []string{"credentials"}},
 		scanner.Item{Path: cache, Level: safety.Safe, KeepRoot: true},
 	)
+	// On Windows the absolute path carries a drive letter.
+	a.mounts = append(a.mounts, filepath.VolumeName(cache)+string(filepath.Separator))
 
 	// Safe items go through in the requested mode.
 	items, denied, mode := a.vetDelete(DeleteRequest{Paths: []string{"/p/safe"}, Mode: deleter.ModePermanent})
