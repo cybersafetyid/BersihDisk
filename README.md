@@ -534,7 +534,7 @@ Still true from the start:
 - A skip-list keeps the walker out of system locations on every platform: `.Trash`,
   `$Recycle.Bin`, `System Volume Information`, `Windows`, `Program Files`,
   `Library`, `/usr`, `/etc`, and friends.
-- Symlinks are never followed. Local disks mounted inside a chosen drive are searched; network shares are not, unless you pick the share itself.
+- Symlinks are never followed. Local disks mounted inside a chosen drive are searched; network shares are not, unless the share is listed as a drive and you pick it.
 - Generic directory names (`build`, `target`, `bin`, `coverage`) require a content filter.
 - Permanent mode always shows a red warning modal with a second confirmation.
 - Categories that cost a large re-download or are unrecoverable are opt-in
