@@ -261,6 +261,7 @@ export default function App() {
   // Open the shared confirmation for the cleaner's selection.
   const openCleanConfirm = () => {
     const paths = [...selectedItems];
+    setDeleteMode("trash");
     setPending({
       paths,
       sizes: paths.map((x) => knownSizes.get(x) ?? 0),
@@ -273,6 +274,7 @@ export default function App() {
 
   // Open the same confirmation for a selection made in the drive analyzer.
   const openAnalyzeConfirm = (paths: string[], sizes: number[], analyzeRisks: RiskEntry[], totalBytes: number) => {
+    setDeleteMode("trash");
     setPending({ paths, sizes, risks: analyzeRisks, totalBytes, count: paths.length, origin: "analyze" });
   };
 
