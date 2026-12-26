@@ -102,8 +102,6 @@ Section "uninstall"
 
     RMDir /r "$AppData\${PRODUCT_EXECUTABLE}" # Remove the WebView2 DataPath
 
-    RMDir /r $INSTDIR
-
     Delete "$SMPROGRAMS\${INFO_PRODUCTNAME}.lnk"
     Delete "$DESKTOP\${INFO_PRODUCTNAME}.lnk"
 
@@ -111,4 +109,9 @@ Section "uninstall"
     !insertmacro wails.unassociateCustomProtocols
 
     !insertmacro wails.deleteUninstaller
+
+    # Only our own files: the user may have installed into a folder that holds
+    # other things. RMDir without /r removes it only when it is empty.
+    Delete "$INSTDIR\${PRODUCT_EXECUTABLE}"
+    RMDir "$INSTDIR"
 SectionEnd
