@@ -66,7 +66,7 @@ export function ConfirmModal({ itemCount, totalBytes, mode, onMode, onConfirm, o
           <div>
             <h2>{effective === "permanent" ? t("confirm.titlePermanent") : t("confirm.titleTrash")}</h2>
             <p className="modal-summary">
-              <strong>{formatNumber(itemCount)}</strong> {p("plurals.folder", itemCount)} ·{" "}
+              <strong>{formatNumber(itemCount)}</strong> {p("plurals.item", itemCount)} ·{" "}
               <strong>{formatSize(totalBytes)}</strong> {t("confirm.willFree")}
             </p>
           </div>

@@ -176,7 +176,7 @@ export function UninstallPage({ onNotify, onFreed }: Props) {
                         aria-label={t("tree.revealAria")}
                         onClick={(e) => {
                           e.stopPropagation();
-                          api.reveal(i.path!).catch(() => {});
+                          api.reveal(i.path!).catch((err) => onNotify(t("toast.revealFailed"), String(err), "error"));
                         }}
                       >
                         <Icon name="folder-open" size={11} />
