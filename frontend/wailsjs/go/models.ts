@@ -6,6 +6,8 @@ export namespace browser {
 	    isDir: boolean;
 	    isLink: boolean;
 	    size: number;
+	    level: string;
+	    reasons?: string[];
 	
 	    static createFrom(source: any = {}) {
 	        return new Entry(source);
@@ -18,6 +20,8 @@ export namespace browser {
 	        this.isDir = source["isDir"];
 	        this.isLink = source["isLink"];
 	        this.size = source["size"];
+	        this.level = source["level"];
+	        this.reasons = source["reasons"];
 	    }
 	}
 
