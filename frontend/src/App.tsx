@@ -93,6 +93,8 @@ export default function App() {
   const deleteOrigin = useRef<"results" | "analyze">("results");
   // Bumped after a delete so open folders in the results reload their contents.
   const [refreshKey, setRefreshKey] = useState(0);
+  // What the last delete removed, for the analyzer to take out of its chart.
+  const [removed, setRemoved] = useState<string[]>([]);
   const [deleteProgress, setDeleteProgress] = useState<DeleteProgress | null>(null);
   // The scroll container is <main>; a long page (results, analyzer, uninstall)
   // shows a "back to top" button once it has scrolled far enough.
@@ -179,6 +181,7 @@ export default function App() {
       setSelectedItems((prev) => new Set([...prev].filter((p) => !isGone(p))));
       setResult((prev) => (prev ? withoutItems(prev, isGone) : prev));
       // The analyzer re-measures the folder in view when this key changes.
+      setRemoved(gone);
       setRefreshKey((n) => n + 1);
       // What is left may have shrunk (a child was deleted): re-measure it.
       const left = (resultRef.current?.items ?? []).filter((i) => !isGone(i.path)).map((i) => i.path);
@@ -394,6 +397,7 @@ export default function App() {
           <AnalyzePage
             drives={drives}
             refreshKey={refreshKey}
+            removed={removed}
             onNotify={notify}
             onReveal={revealPath}
             onDelete={openAnalyzeConfirm}
