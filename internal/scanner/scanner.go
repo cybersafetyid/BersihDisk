@@ -381,9 +381,10 @@ func descendJobs(ents []os.DirEntry, parent walkJob) []walkJob {
 			if dev, ok := fsDevice(child); ok && dev != parent.dev {
 				continue // another filesystem is mounted here; stay on this drive
 			}
-			if parent.mounted[child] {
-				continue // already counted where its files normally appear
-			}
+		}
+		// Not tied to the device check: Windows reports no device at all.
+		if parent.mounted[child] {
+			continue // already counted where its files normally appear
 		}
 		out = append(out, walkJob{
 			dir:    child,
