@@ -213,7 +213,11 @@ func fixedSets() (exact, tree []guardEntry) {
 	addExact("userData", inHome(
 		"Documents", "Desktop", "Downloads", "Pictures", "Music", "Movies", "Videos",
 		"Public", "Library", "Applications", ".config", ".local", ".local/share",
-		"AppData", "AppData/Local", "AppData/Roaming",
+		"AppData", "AppData/Local", "AppData/Roaming", "AppData/LocalLow", "AppData/Local/Programs",
+		// Containers of many apps' data, and synced folders: clean what is inside.
+		"Library/Application Support", "Library/Containers", "Library/Group Containers",
+		"Library/Preferences", "Library/Mobile Documents", "Library/CloudStorage",
+		"OneDrive", "Dropbox",
 	)...)
 	addTree("credentials", inHome(
 		".ssh", ".gnupg", ".aws", ".azure", ".kube", ".config/gcloud", ".config/gh",
