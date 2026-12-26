@@ -88,7 +88,6 @@ export default function App() {
   const [pending, setPending] = useState<PendingDelete | null>(null);
   const [deleteMode, setDeleteMode] = useState<DeleteMode>("trash");
   const lastMode = useRef<DeleteMode>("trash");
-  const lastPaths = useRef<string[]>([]);
   // Which screen started the running delete, so the flow returns there.
   const deleteOrigin = useRef<"results" | "analyze">("results");
   // Bumped after a delete so open folders in the results reload their contents.
@@ -164,13 +163,12 @@ export default function App() {
       // Stay on the screen the delete started from so the user can pick more;
       // only what is gone leaves the list.
       setStage(fromAnalyze ? "analyze" : "results");
-      const failed = new Set((r.failures ?? []).map((f) => f.path));
-      const gone = lastPaths.current.filter((p) => !failed.has(p));
+      const gone = r.deleted ?? [];
       const isGone = (p: string) => gone.some((g) => p === g || isInside(p, g));
-      if (!fromAnalyze) {
-        setSelectedItems((prev) => new Set([...prev].filter((p) => !isGone(p))));
-        setResult((prev) => (prev ? withoutItems(prev, isGone) : prev));
-      }
+      // Both screens share the disk, so the cleaner's list is updated even when
+      // the delete started from the analyzer.
+      setSelectedItems((prev) => new Set([...prev].filter((p) => !isGone(p))));
+      setResult((prev) => (prev ? withoutItems(prev, isGone) : prev));
       // The analyzer re-measures the folder in view when this key changes.
       setRefreshKey((n) => n + 1);
       // What is left may have shrunk (a child was deleted): re-measure it.
@@ -282,7 +280,6 @@ export default function App() {
     if (!pending) return;
     const { paths, sizes, origin } = pending;
     lastMode.current = mode;
-    lastPaths.current = paths;
     deleteOrigin.current = origin;
     setPending(null);
     // The cleaner hides its results behind the progress screen; the analyzer keeps

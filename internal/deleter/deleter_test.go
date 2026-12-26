@@ -2,6 +2,7 @@
 package deleter
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -158,5 +159,29 @@ func TestDeleteKeepRootEmptiesButKeepsFolder(t *testing.T) {
 	}
 	if res.Bytes <= 0 {
 		t.Errorf("freed = %d, want > 0", res.Bytes)
+	}
+}
+
+func TestCancelStopsPendingItems(t *testing.T) {
+	root := t.TempDir()
+	var items []Item
+	for i := 0; i < 40; i++ {
+		p := filepath.Join(root, fmt.Sprint(i))
+		if err := os.Mkdir(p, 0o755); err != nil {
+			t.Fatal(err)
+		}
+		items = append(items, Item{Path: p, Size: 1})
+	}
+	var d *Deleter
+	d = New(func(Progress) { d.Cancel() })
+	res := d.Delete(items, ModePermanent)
+
+	left, err := os.ReadDir(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// Only the workers already holding a slot may finish.
+	if len(res.Deleted) > 4 || len(res.Deleted)+len(left) != len(items) {
+		t.Errorf("deleted %d, left %d of %d after cancel", len(res.Deleted), len(left), len(items))
 	}
 }

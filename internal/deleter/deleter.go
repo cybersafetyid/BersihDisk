@@ -55,7 +55,10 @@ type Result struct {
 	Failed   int       `json:"failed"`
 	Bytes    int64     `json:"bytes"` // total bytes freed
 	Failures []Failure `json:"failures"`
-	Duration float64   `json:"duration"` // seconds
+	// Deleted lists the paths that are gone. A cancelled run leaves some paths in
+	// neither list, so "not failed" does not mean removed.
+	Deleted  []string `json:"deleted"`
+	Duration float64  `json:"duration"` // seconds
 }
 
 // Deleter executes deletions with cancel support.
@@ -134,7 +137,7 @@ func (d *Deleter) Delete(items []Item, mode string) Result {
 		mode = ModeTrash
 	}
 	start := time.Now()
-	res := Result{Failures: []Failure{}}
+	res := Result{Failures: []Failure{}, Deleted: []string{}}
 
 	// Deduplicate paths, then drop any path inside another selected path: the
 	// parent removes it, so deleting both would race and count its bytes twice.
@@ -186,6 +189,11 @@ func (d *Deleter) Delete(items []Item, mode string) Result {
 			defer wg.Done()
 			sem <- struct{}{}
 			defer func() { <-sem }()
+			// Checked here, not only at spawn time: every worker is started at once
+			// and then waits for a slot, which is where a cancel has to stop it.
+			if d.isClosed() {
+				return
+			}
 
 			// The last line of defence: whatever asked for this path, a protected
 			// location is never removed.
@@ -214,6 +222,7 @@ func (d *Deleter) Delete(items []Item, mode string) Result {
 			bytesFree.Add(freed)
 			if err == nil {
 				okCount.Add(1)
+				res.Deleted = append(res.Deleted, path)
 			} else {
 				failCount.Add(1)
 				res.Failures = append(res.Failures, Failure{Path: path, Message: err.Error(), Hint: safety.PermissionHint(runtime.GOOS, err)})

@@ -477,7 +477,7 @@ func (a *App) StartDelete(req DeleteRequest) string {
 
 	go func() {
 		items, denied, mode := a.vetDelete(req)
-		res := deleter.Result{Failures: []deleter.Failure{}}
+		res := deleter.Result{Failures: []deleter.Failure{}, Deleted: []string{}}
 		if len(items) > 0 {
 			res = d.Delete(items, mode)
 		}
