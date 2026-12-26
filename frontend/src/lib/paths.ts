@@ -1,4 +1,4 @@
-// paths.ts — path helpers shared by the selection maths.
+// paths.ts: path helpers shared by the selection maths.
 
 /** Normalises Windows separators so comparisons work on every platform. */
 function toSlash(p: string): string {

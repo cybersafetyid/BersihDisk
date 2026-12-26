@@ -1,5 +1,5 @@
 #!/bin/sh
-# changelog.sh — build a Keep a Changelog entry from Conventional Commit subjects.
+# changelog.sh: build a Keep a Changelog entry from Conventional Commit subjects.
 #
 #   changelog.sh VERSION                 print the entry for VERSION to stdout
 #   changelog.sh --write VERSION         prepend that entry into CHANGELOG.md
@@ -27,7 +27,7 @@ fi
 
 command -v git >/dev/null 2>&1 || { echo "git is not installed" >&2; exit 1; }
 git rev-parse --is-inside-work-tree >/dev/null 2>&1 || {
-	echo "not a git repository — run 'git init' and commit before generating a changelog" >&2
+	echo "not a git repository - run 'git init' and commit before generating a changelog" >&2
 	exit 1
 }
 git rev-parse --verify HEAD >/dev/null 2>&1 || {
@@ -82,7 +82,7 @@ git log --no-merges --reverse --pretty=format:'%s%x1f%h' "$RANGE" |
 		else if (subject ~ /^remove|^rm/)                                                group = "Removed"
 		else if (subject ~ /^deprecat/)                                                  group = "Deprecated"
 
-		line = "- " (breaking ? "**Breaking** — " : "") text " (`" hash "`)"
+		line = "- " (breaking ? "**Breaking:** " : "") text " (`" hash "`)"
 		if (!(line in seen)) { seen[line] = 1; buckets[group] = buckets[group] line "\n" }
 	}
 	END {
@@ -106,7 +106,7 @@ if [ ! -f "$CHANGELOG" ]; then
 fi
 
 if grep -q "^## \[${VERSION}\]" "$CHANGELOG"; then
-	echo "⚠ v${VERSION} is already listed in ${CHANGELOG} — left untouched" >&2
+	echo "⚠ v${VERSION} is already listed in ${CHANGELOG}: left untouched" >&2
 	exit 0
 fi
 

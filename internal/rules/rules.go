@@ -359,7 +359,7 @@ func mavenTargetFilter(entries []string) bool {
 }
 
 // dotnetFilter: .NET "bin"/"obj" contains Debug/Release/.dll. A bare .exe is not
-// enough — hand-made tool folders named "bin" hold those too.
+// enough, hand-made tool folders named "bin" hold those too.
 func dotnetFilter(entries []string) bool {
 	for _, e := range entries {
 		l := strings.ToLower(e)
@@ -395,7 +395,7 @@ func swiftPMFilter(entries []string) bool {
 }
 
 // coverageFilter: a "coverage" folder counts only when it holds a coverage
-// report — the name alone is too generic.
+// report; the name alone is too generic.
 func coverageFilter(entries []string) bool {
 	for _, e := range entries {
 		switch strings.ToLower(e) {
@@ -664,7 +664,7 @@ func All() []Rule {
 			Risk:  safety.Caution, // the IDE's Local History lives here too
 			homePaths: []string{
 				"unix:Library/Caches/JetBrains",
-				// One folder per IDE — never the parent: Toolbox keeps the installed IDEs there.
+				// One folder per IDE; never the parent: Toolbox keeps the installed IDEs there.
 				"win:AppData/Local/JetBrains/*",
 				".cache/JetBrains",
 			},
@@ -730,7 +730,7 @@ func All() []Rule {
 		{
 			ID:   CatUv,
 			Icon: IconUv,
-			// uv's (Astral) download cache — wheels and build artifacts re-fetch.
+			// uv's (Astral) download cache; wheels and build artifacts re-fetch.
 			homePaths: []string{
 				".cache/uv",
 				"unix:Library/Caches/uv",

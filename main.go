@@ -49,7 +49,7 @@ func main() {
 	}
 
 	err := wails.Run(&options.App{
-		Title:            "BersihDisk — Pembersih Disk",
+		Title:            "BersihDisk - Pembersih Disk",
 		Width:            win.Width,
 		Height:           win.Height,
 		MinWidth:         minWidth,

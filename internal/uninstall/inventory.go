@@ -302,7 +302,7 @@ func manualRemove(path string) string {
 }
 
 // Execute runs the chosen steps of a stored plan, in plan order: commands first,
-// then files, profiles, registry and PATH. A failed command stops the run —
+// then files, profiles, registry and PATH. A failed command stops the run,
 // deleting leftovers of a tool that refused to uninstall would break it.
 func (inv *Inventory) Execute(ctx context.Context, req Request, emit func(Progress)) (Result, error) {
 	inv.mu.Lock()

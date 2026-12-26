@@ -1,4 +1,4 @@
-// ConfirmModal.tsx — confirmation dialog before deletion. Anything above "safe"
+// ConfirmModal.tsx: confirmation dialog before deletion. Anything above "safe"
 // is listed with the reasons and needs an explicit acknowledgement; a "danger"
 // selection can only go to the Trash.
 import { useEffect, useState } from "react";

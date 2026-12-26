@@ -1,4 +1,4 @@
-// ThemeSwitch.tsx — three-state theme toggle driven by the settings store.
+// ThemeSwitch.tsx: three-state theme toggle driven by the settings store.
 import { Icon } from "./Icon";
 import { useSettings, updateSettings } from "../lib/settings";
 import { useI18n } from "../i18n/i18n";

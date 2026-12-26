@@ -1,4 +1,4 @@
-// Toast.tsx — auto-dismissing toast notifications.
+// Toast.tsx: auto-dismissing toast notifications.
 import { useEffect } from "react";
 import { useI18n } from "../i18n/i18n";
 import { Icon } from "./Icon";

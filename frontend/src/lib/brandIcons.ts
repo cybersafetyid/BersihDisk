@@ -1,4 +1,4 @@
-// brandIcons.ts — curated simple-icons imports (official brand SVGs, CC0).
+// brandIcons.ts: curated simple-icons imports (official brand SVGs, CC0).
 // Importing only what we use keeps the bundle small (~3k icons otherwise).
 import {
   siNodedotjs,

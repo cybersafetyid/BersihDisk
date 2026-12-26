@@ -1,4 +1,4 @@
-// settings/sections.ts — the settings sections, shared by the menu and the page.
+// settings/sections.ts: the settings sections, shared by the menu and the page.
 export type Section =
   | "language" | "appearance" | "icon" | "updates" | "cache"
   | "about" | "system" | "app" | "privacy" | "terms" | "feedback" | "donate";
@@ -24,7 +24,7 @@ export const sections: SectionMeta[] = [
   { key: "donate", icon: "heart", group: "legal" },
 ];
 
-/** Sections shown on this platform — the icon picker needs runtime support. */
+/** Sections shown on this platform; the icon picker needs runtime support. */
 export function visibleSections(iconSupported: boolean): SectionMeta[] {
   return sections.filter((s) => s.key !== "icon" || iconSupported);
 }

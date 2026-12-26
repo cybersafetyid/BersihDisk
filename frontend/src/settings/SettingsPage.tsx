@@ -1,4 +1,4 @@
-// SettingsPage.tsx — the settings screen: a section list plus one pane each.
+// SettingsPage.tsx: the settings screen, a section list plus one pane each.
 import { useCallback, useEffect, useState } from "react";
 import { Icon } from "../common/Icon";
 import { formatSize } from "../lib/format";
@@ -279,7 +279,7 @@ export function SettingsPage({ section, onSection, onClose, onNotify, iconSuppor
               <p className="settings-lead">{t("about.body")}</p>
               <div className="info-table-card">
                 <Row label={t("appinfo.name")} value={t("app.title")} />
-                <Row label={t("settings.versionLabel")} value={version || "—"} />
+                <Row label={t("settings.versionLabel")} value={version || "-"} />
                 <Row label={t("settings.authorLabel")} value={APP_AUTHOR} />
                 <Row label={t("settings.techLabel")} value={APP_TECH} />
                 <Row label={t("settings.licenseLabel")} value={t("settings.licenseValue")} />
@@ -294,9 +294,9 @@ export function SettingsPage({ section, onSection, onClose, onNotify, iconSuppor
                   <Row label={t("sysinfo.os")} value={machine.os} />
                   <Row label={t("sysinfo.arch")} value={machine.arch} />
                   <Row label={t("sysinfo.cpus")} value={String(machine.cpuCores)} />
-                  <Row label={t("sysinfo.memory")} value={machine.memoryBytes > 0 ? formatSize(machine.memoryBytes) : "—"} />
-                  <Row label={t("sysinfo.hostname")} value={machine.hostname || "—"} />
-                  <Row label={t("sysinfo.user")} value={machine.user || "—"} />
+                  <Row label={t("sysinfo.memory")} value={machine.memoryBytes > 0 ? formatSize(machine.memoryBytes) : "-"} />
+                  <Row label={t("sysinfo.hostname")} value={machine.hostname || "-"} />
+                  <Row label={t("sysinfo.user")} value={machine.user || "-"} />
                   <Row label={t("sysinfo.home")} value={machine.home} />
                   <Row label={t("sysinfo.goVersion")} value={machine.goVersion} />
                 </div>
@@ -310,7 +310,7 @@ export function SettingsPage({ section, onSection, onClose, onNotify, iconSuppor
                 <div className="info-table-card">
                   <Row label={t("appinfo.name")} value={t("app.title")} />
                   <Row label={t("appinfo.version")} value={install.version} />
-                  <Row label={t("appinfo.size")} value={install.bytes > 0 ? formatSize(install.bytes) : "—"} />
+                  <Row label={t("appinfo.size")} value={install.bytes > 0 ? formatSize(install.bytes) : "-"} />
                   <Row label={t("appinfo.bundle")} value={install.path} />
                   <Row label={t("appinfo.dataDir")} value="localStorage" />
                 </div>
@@ -356,7 +356,7 @@ export function SettingsPage({ section, onSection, onClose, onNotify, iconSuppor
                   <button
                     className="btn btn-primary"
                     onClick={() => openLink(
-                      `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`BersihDisk ${version} — ${machine?.os ?? ""}/${machine?.arch ?? ""}`)}`,
+                      `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`BersihDisk ${version} - ${machine?.os ?? ""}/${machine?.arch ?? ""}`)}`,
                     )}
                   >
                     {t("settings.feedbackOpen")}

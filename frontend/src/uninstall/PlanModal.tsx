@@ -1,4 +1,4 @@
-// PlanModal.tsx — review, confirm and watch the uninstall of one package.
+// PlanModal.tsx: review, confirm and watch the uninstall of one package.
 // Phases: loading the plan → review (steps, warnings, mode, acknowledgement) →
 // running → result. The backend runs only the steps of the plan it produced.
 import { useEffect, useMemo, useState } from "react";

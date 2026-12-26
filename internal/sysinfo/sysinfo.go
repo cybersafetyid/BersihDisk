@@ -83,8 +83,8 @@ func AppSizeOnDisk() (path string, bytes int64, err error) {
 	return path, bytes, err
 }
 
-// ClearCache removes the scratch files the app itself created — update downloads
-// in the OS temp directory — and reports what was freed.
+// ClearCache removes the scratch files the app itself created, update downloads
+// in the OS temp directory, and reports what was freed.
 func ClearCache() (files int, bytes int64, err error) {
 	patterns := []string{
 		filepath.Join(os.TempDir(), "bersihdisk-update-*"),

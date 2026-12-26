@@ -1,4 +1,4 @@
-// SettingsMenu.tsx — gear button in the header that opens the settings menu.
+// SettingsMenu.tsx: gear button in the header that opens the settings menu.
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "../common/Icon";
 import { useI18n } from "../i18n/i18n";

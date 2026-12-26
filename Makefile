@@ -1,24 +1,24 @@
 # =============================================================================
-# BersihDisk — Makefile
+# BersihDisk: Makefile
 # Run / build / test / release / version management for the Wails app.
 #
-#   make help            — list all targets
-#   make run             — build & launch the app (current OS)
-#   make dev             — live-reload development mode
-#   make build           — production build for the current OS
-#   make build-all       — cross-compile for macOS / Windows / Linux
-#   make test            — Go unit tests + frontend typecheck
-#   make bump patch|minor|major — bump the version (or: make bump VER=1.2.3)
-#   make package         — build + package THIS OS into dist/ (dmg / exe+zip / deb+tar.gz)
-#   make release         — local dry run: verify + package this OS (publishes nothing)
-#   make changelog       — write the CHANGELOG entry and commit "chore: release X"
-#   make publish         — release commit + tag v<VERSION> + push; GitHub Actions
+#   make help             list all targets
+#   make run              build & launch the app (current OS)
+#   make dev              live-reload development mode
+#   make build            production build for the current OS
+#   make build-all        cross-compile for macOS / Windows / Linux
+#   make test             Go unit tests + frontend typecheck
+#   make bump patch|minor|major  bump the version (or: make bump VER=1.2.3)
+#   make package          build + package THIS OS into dist/ (dmg / exe+zip / deb+tar.gz)
+#   make release          local dry run: verify + package this OS (publishes nothing)
+#   make changelog        write the CHANGELOG entry and commit "chore: release X"
+#   make publish          release commit + tag v<VERSION> + push; GitHub Actions
 #                          builds every OS and creates the release
 #
 # Releasing: make bump patch → make publish. `publish` writes the CHANGELOG entry,
 # commits "chore: release <version>", tags, and pushes the branch and the tag.
 # CI (.github/workflows/release.yml) runs scripts/package.sh on macOS, Windows and
-# Linux — the same script as `make package` — then scripts/publish.sh.
+# Linux (the same script as `make package`) then scripts/publish.sh.
 # =============================================================================
 
 # ---- Configuration ----------------------------------------------------------
@@ -129,7 +129,7 @@ build-linux:
 	$(WAILS) build -platform linux/amd64 -tags webkit2_41 -ldflags "$(LDFLAGS)" -m
 	@echo "✔ Built: build/bin/"
 
-## build-all: build every platform (cross toolchains required — CI packages each OS natively instead)
+## build-all: build every platform (cross toolchains required, CI packages each OS natively instead)
 build-all: build-darwin build-windows build-linux
 
 ## frontend: build only the frontend bundle
@@ -205,7 +205,7 @@ BUMP_ARG   := $(if $(filter bump,$(firstword $(MAKECMDGOALS))),$(word 2,$(MAKECM
 BUMP_LEVEL := $(filter patch minor major,$(BUMP_ARG))
 ifneq ($(BUMP_ARG),)
 ifeq ($(BUMP_LEVEL),)
-$(error Unknown bump level '$(BUMP_ARG)' — use: make bump patch|minor|major, or make bump VER=1.2.3)
+$(error Unknown bump level '$(BUMP_ARG)'. Use: make bump patch|minor|major, or make bump VER=1.2.3)
 endif
 VER ?= $(shell awk -F. -v level=$(BUMP_LEVEL) 'BEGIN { OFS = "." } \
 	level == "major" { print $$1 + 1, 0, 0 } \
@@ -213,7 +213,7 @@ VER ?= $(shell awk -F. -v level=$(BUMP_LEVEL) 'BEGIN { OFS = "." } \
 	level == "patch" { print $$1, $$2, $$3 + 1 }' $(VERSION_FILE))
 endif
 
-## bump: set the version — make bump patch|minor|major, or make bump VER=1.2.3 (VERSION, wails.json, package.json)
+## bump: set the version; make bump patch|minor|major, or make bump VER=1.2.3 (VERSION, wails.json, package.json)
 bump:
 ifndef VER
 	$(error Usage: make bump patch|minor|major   or   make bump VER=1.2.3)
@@ -255,16 +255,16 @@ endif
 package:
 	WAILS="$(WAILS)" VERSION="$(VERSION)" REPO="$(REPO)" DIST="$(DIST)" bash scripts/package.sh
 
-## release: local dry run — verify + package THIS OS, exactly what CI builds (publishes nothing)
+## release: local dry run, verify + package THIS OS, exactly what CI builds (publishes nothing)
 release: verify package
 
 ## changelog: write the CHANGELOG entry for VERSION, then commit everything as "chore: release <VERSION>" (COMMIT=0 to skip the commit)
 changelog:
 	@$(CHANGELOG_SH) --write $(VERSION)
 	@if [ "$(COMMIT)" = "0" ]; then \
-		echo "ℹ COMMIT=0 — leaving the changes uncommitted"; \
+		echo "ℹ COMMIT=0, leaving the changes uncommitted"; \
 	elif [ -z "$$(git status --porcelain --untracked-files=no)" ]; then \
-		echo "✔ Nothing to commit — v$(VERSION) is already committed"; \
+		echo "✔ Nothing to commit, v$(VERSION) is already committed"; \
 	else \
 		echo "▶ git commit -am \"chore: release $(VERSION)\":"; \
 		git status --short --untracked-files=no; \
@@ -291,7 +291,7 @@ release-notes:
 		> $(DIST_DIR)/$(APP_TITLE)-v$(VERSION)-notes.md
 	@echo "✔ Notes: $(DIST_DIR)/$(APP_TITLE)-v$(VERSION)-notes.md"
 
-## publish: release commit, tag v$(VERSION), push branch + tag — GitHub Actions then builds macOS/Windows/Linux and creates the release (WATCH=0 to not wait)
+## publish: release commit, tag v$(VERSION), push branch + tag, GitHub Actions then builds macOS/Windows/Linux and creates the release (WATCH=0 to not wait)
 publish: verify
 	@command -v $(GH) >/dev/null 2>&1 || { echo "✘ $(GH) not found (brew install gh && gh auth login)"; exit 1; }
 	@# The release commit: a missing CHANGELOG entry, or uncommitted changes such as the
@@ -306,7 +306,7 @@ publish: verify
 	fi
 	@# A tag that lags HEAD (made by an earlier run, before the last commits) would release
 	@# stale code. Retag it, or stop. An unpushed tag is moved freely; one already on origin
-	@# is moved only with RETAG=1 (which force-pushes it) — e.g. after a failed release.
+	@# is moved only with RETAG=1 (which force-pushes it), e.g. after a failed release.
 	@if git rev-parse -q --verify "refs/tags/v$(VERSION)" >/dev/null && \
 		{ [ -z "$$(git ls-remote origin -t "refs/tags/v$(VERSION)" | cut -f1)" ] || [ "$(RETAG)" = "1" ]; } && \
 		[ "$$(git rev-list -n1 v$(VERSION))" != "$$(git rev-parse HEAD)" ]; then \
@@ -327,19 +327,19 @@ publish: verify
 	fi; \
 	remote_head=$$(git ls-remote origin -h "refs/heads/$$branch" | cut -f1); \
 	if [ -z "$$remote_head" ] || ! git merge-base --is-ancestor "$$tag_commit" "$$remote_head"; then \
-		echo "▶ origin/$$branch does not contain the tagged commit — pushing $$branch"; \
+		echo "▶ origin/$$branch does not contain the tagged commit, pushing $$branch"; \
 		$(GIT_PUSH) origin "$$branch"; \
 	fi; \
 	remote_tag=$$(git ls-remote origin "refs/tags/v$(VERSION)^{}" | cut -f1); \
 	if [ "$$remote_tag" = "$$tag_commit" ]; then \
-		echo "▶ v$(VERSION) is already on origin — re-running the release workflow"; \
+		echo "▶ v$(VERSION) is already on origin, re-running the release workflow"; \
 		$(GH) workflow run release.yml -R $(REPO) -f tag=v$(VERSION) -f ref=v$(VERSION); \
 	else \
 		if [ -n "$$remote_tag" ] && [ "$(RETAG)" != "1" ]; then \
 			echo "✘ v$(VERSION) on origin points at $${remote_tag}, not the commit to release ($$tag_commit)."; \
 			echo "  Move it with: make publish RETAG=1   (force-pushes the tag; use only for an unreleased version)"; exit 1; \
 		fi; \
-		echo "▶ Pushing annotated tag v$(VERSION) — this starts the Release workflow"; \
+		echo "▶ Pushing annotated tag v$(VERSION), this starts the Release workflow"; \
 		$(GIT_PUSH) $(if $(filter 1,$(RETAG)),--force) origin "refs/tags/v$(VERSION)"; \
 	fi
 	@if [ "$(WATCH)" != "0" ]; then \
@@ -353,7 +353,7 @@ publish: verify
 	fi
 	@echo "✔ https://github.com/$(REPO)/releases/tag/v$(VERSION)"
 
-## publish-local: upload the artifacts built on THIS machine (dist/) to the release — an escape hatch, CI is the normal path
+## publish-local: upload the artifacts built on THIS machine (dist/) to the release, an escape hatch, CI is the normal path
 publish-local: release-notes
 	@VERSION="$(VERSION)" REPO="$(REPO)" DIST="$(DIST_DIR)" GH="$(GH)" bash scripts/publish.sh $(PUBLISH_FLAGS)
 

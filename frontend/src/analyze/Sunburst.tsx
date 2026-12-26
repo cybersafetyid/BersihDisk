@@ -1,4 +1,4 @@
-// Sunburst.tsx — a DaisyDisk-style radial map of disk usage. Concentric rings
+// Sunburst.tsx: a DaisyDisk-style radial map of disk usage. Concentric rings
 // show the path from the drive root (outermost) down to the folder in view
 // (innermost); each segment is a child sized by the space it occupies. Click a
 // folder segment to drill into it, a file segment to select it.
@@ -73,7 +73,7 @@ function anchorSpan(ring: Ring, a0: number, a1: number, path: string): [number, 
 }
 
 // ringSpans computes, for each ring, the angular slice its folder covers inside
-// its parent — this is what makes the rings nest instead of overlapping.
+// its parent; this is what makes the rings nest instead of overlapping.
 function ringSpans(rings: Ring[]): { a0: number; a1: number }[] {
   const spans: { a0: number; a1: number }[] = [];
   let cur = { a0: START, a1: START + TWO_PI };
@@ -135,7 +135,7 @@ export function Sunburst({ rings, selected, onDrill, onSelect, onHover, onUp }: 
   const activate = (seg: Segment, ringIndex: number) => {
     const e = seg.entry;
     // The "other" aggregate has no entry to act on, and a skipped folder was never
-    // measured — neither should drill or select.
+    // measured; neither should drill or select.
     if (!e || e.skipped) return;
     if (e.isDir) onDrill(e, ringIndex);
     else onSelect(e);
@@ -188,7 +188,7 @@ export function Sunburst({ rings, selected, onDrill, onSelect, onHover, onUp }: 
               >
                 <title>
                   {e
-                    ? `${e.name} — ${formatSize(e.size)} (${Math.round((e.size / (ring.totalBytes || 1)) * 100)}%)`
+                    ? `${e.name}: ${formatSize(e.size)} (${Math.round((e.size / (ring.totalBytes || 1)) * 100)}%)`
                     : t("analyze.other")}
                 </title>
               </path>

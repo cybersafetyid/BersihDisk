@@ -1,4 +1,4 @@
-// useAppliedSettings.ts — pushes persisted settings onto the document: theme,
+// useAppliedSettings.ts: pushes persisted settings onto the document: theme,
 // accent colour, interface language and window title.
 import { useEffect } from "react";
 import { useSettings } from "../lib/settings";

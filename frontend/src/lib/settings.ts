@@ -1,4 +1,4 @@
-// settings.ts — persisted app settings, shared as one external store so theme,
+// settings.ts: persisted app settings, shared as one external store so theme,
 // language and accent stay in sync everywhere without prop drilling.
 import { useSyncExternalStore } from "react";
 import type { Lang, Theme } from "./types";

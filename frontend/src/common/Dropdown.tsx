@@ -1,4 +1,4 @@
-// Dropdown.tsx — a button that opens a small action menu (custom, so it looks the
+// Dropdown.tsx: a button that opens a small action menu (custom, so it looks the
 // same on every OS, unlike a native <select>). Closes on outside click, Escape or
 // choosing an item; arrow keys move between items; the menu animates out.
 import { useEffect, useRef, useState } from "react";

@@ -1,4 +1,4 @@
-// AppLoader.tsx — modern & elegant application startup progress screen.
+// AppLoader.tsx: modern & elegant application startup progress screen.
 import { useI18n } from "../i18n/i18n";
 import brandLogo from "../assets/brand/logo.svg";
 

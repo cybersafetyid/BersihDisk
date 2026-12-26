@@ -1,4 +1,4 @@
-// app.go — binding layer between the Go backend and the React frontend via Wails.
+// app.go: binding layer between the Go backend and the React frontend via Wails.
 package main
 
 import (
@@ -188,7 +188,7 @@ func NewApp() *App {
 // startup is called by Wails when the app starts.
 func (a *App) startup(ctx context.Context) {
 	a.ctx = ctx
-	// Wails has no start position option, so a saved position is applied here — only
+	// Wails has no start position option, so a saved position is applied here, only
 	// when it still lies on the primary screen (a monitor may have been unplugged).
 	if a.win.Maximised || a.win.Fullscreen {
 		return
@@ -355,10 +355,10 @@ type AnalyzeOutcome struct {
 // "analyze:finished". It replaces any listing still running.
 //
 // Entries are remembered for the session, so a folder shown here can be deleted
-// through StartDelete — which still re-checks the risk before anything is removed.
+// through StartDelete, which still re-checks the risk before anything is removed.
 func (a *App) StartAnalyze(path string) string {
 	// Refuse to analyze (and therefore offer for deletion) any location outside a
-	// detected drive — the frontend cannot pick an arbitrary workspace.
+	// detected drive; the frontend cannot pick an arbitrary workspace.
 	if !withinDrive(path, a.knownMounts()) {
 		wailsruntime.EventsEmit(a.ctx, "analyze:finished", AnalyzeOutcome{
 			Result: analyzer.Result{Path: filepath.Clean(path)},
@@ -545,7 +545,7 @@ func (a *App) CheckUpdate() (updater.Info, error) {
 // on the "update:progress" event and the result on "update:finished".
 //
 // Only the asset that CheckUpdate returned can be fetched, and its digest is the
-// one from that check — the arguments are not trusted to choose either.
+// one from that check; the arguments are not trusted to choose either.
 func (a *App) StartUpdateDownload(rawURL, _ string) string {
 	a.mu.Lock()
 	if rawURL == "" || rawURL != a.release.URL {

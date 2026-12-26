@@ -1,4 +1,4 @@
-// Unit tests for the rules package — matchers, content filters, path helpers.
+// Unit tests for the rules package: matchers, content filters, path helpers.
 package rules
 
 import (

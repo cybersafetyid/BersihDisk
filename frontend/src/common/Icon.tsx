@@ -1,4 +1,4 @@
-// Icon.tsx — SVG icon component.
+// Icon.tsx: SVG icon component.
 // Brand icons come from simple-icons (official logos of each tool, used under
 // the CC0 license). UI icons come from lucide-react (ISC license).
 import { brandIcons } from "../lib/brandIcons";

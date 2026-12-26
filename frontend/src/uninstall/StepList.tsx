@@ -1,4 +1,4 @@
-// StepList.tsx — the reviewable steps of an uninstall plan, grouped by kind, each
+// StepList.tsx: the reviewable steps of an uninstall plan, grouped by kind, each
 // with its own checkbox, risk badge, size and (for admin-only steps) the command
 // to run by hand. Supports deep inspection into folder paths and their children.
 import { useState } from "react";
@@ -220,7 +220,7 @@ export function StepList({ steps, selected, onToggle, results }: Props) {
                   {res ? (
                     <span className={`step-status status-${res.status}`}>{t(`uninstall.status.${res.status}`)}</span>
                   ) : results ? (
-                    <span className="step-status">—</span>
+                    <span className="step-status">-</span>
                   ) : (
                     <input
                       type="checkbox"

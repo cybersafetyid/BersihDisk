@@ -1,4 +1,4 @@
-// appIcons.ts — icon variants offered in settings, plus the encoder the backend
+// appIcons.ts: icon variants offered in settings, plus the encoder the backend
 // needs to apply one to the running app.
 import type { IconKey } from "./settings";
 import citrusIcon from "../assets/icons/citrus.png";

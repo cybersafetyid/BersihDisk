@@ -1,4 +1,4 @@
-/* style.css — BersihDisk: design tokens, themes, components, animations. */
+/* style.css: BersihDisk: design tokens, themes, components, animations. */
 
 /* ---------- Design tokens ---------- */
 :root {
@@ -10,7 +10,7 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* fast start, long soft landing */
 }
 
-/* Dark theme — neutral matte black (no navy tint) */
+/* Dark theme: neutral matte black (no navy tint) */
 [data-theme="dark"] {
   color-scheme: dark;
   --bg: #0d0d0d;
@@ -50,7 +50,7 @@
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
 }
 
-/* Accent variants — declared after the themes so they win at equal specificity.
+/* Accent variants, declared after the themes so they win at equal specificity.
    Chosen to stay legible on both the light and the dark surface. */
 [data-accent="blue"] { --accent: #4f8cff; --accent-2: #6ba1ff; --accent-text: #ffffff; }
 [data-accent="violet"] { --accent: #8b5cf6; --accent-2: #a78bfa; --accent-text: #ffffff; }

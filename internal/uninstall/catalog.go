@@ -8,7 +8,7 @@ import (
 
 // tool describes a developer toolchain that is not a package of some manager: a
 // version manager, SDK or CLI installed by a script. Adding one is adding one
-// entry — detection, native uninstall, leftovers, shell lines and PATH entries
+// entry; detection, native uninstall, leftovers, shell lines and PATH entries
 // are all data.
 type tool struct {
 	id, name, icon string

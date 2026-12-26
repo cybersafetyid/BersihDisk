@@ -13,7 +13,7 @@ import (
 type entry struct{ Name, Version string }
 
 // cliSpec describes a package manager well enough to list and uninstall its
-// packages. Adding a manager is adding one spec — no new code path.
+// packages. Adding a manager is adding one spec: no new code path.
 type cliSpec struct {
 	id, icon string
 	kind     Kind

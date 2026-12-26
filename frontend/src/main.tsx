@@ -1,4 +1,4 @@
-// main.tsx — React entry.
+// main.tsx: React entry.
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";

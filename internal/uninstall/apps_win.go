@@ -10,7 +10,7 @@ import (
 )
 
 // winApps lists what Windows shows under "Installed apps". The vendor's own
-// uninstaller does the removal — it knows its files — and the leftovers are
+// uninstaller does the removal (it knows its files) and the leftovers are
 // swept afterwards.
 type winApps struct{}
 

@@ -6,8 +6,8 @@
 //     or a rule says: filesystem roots, the home folder, personal data folders,
 //     credentials, and operating-system trees.
 //   - Assess grades everything else (safe / caution / danger) from the path's
-//     surroundings — inside an app bundle, inside a language runtime, in a global
-//     package folder — so the UI can warn before something that is not a
+//     surroundings (inside an app bundle, inside a language runtime, in a global
+//     package folder) so the UI can warn before something that is not a
 //     regenerable cache is removed.
 //
 // Reasons are stable codes (no prose); the frontend translates them.
@@ -117,7 +117,7 @@ var listMounts = mounts.List
 
 // protectedSets builds the guard lists for the current user.
 //
-//	exact: the folder itself, and any folder above it, is off limits — but its
+//	exact: the folder itself, and any folder above it, is off limits, but its
 //	       contents are not (a project inside ~/Documents is still cleanable).
 //	tree:  nothing inside may be deleted either.
 func protectedSets() (exact, tree []guardEntry) {
@@ -310,7 +310,7 @@ func isVolumeRoot(p string) bool {
 }
 
 // Guard reports whether path must never be deleted, with the reason code. A
-// symlink is checked twice — as written and where it points — so a link into a
+// symlink is checked twice, as written and where it points, so a link into a
 // protected folder cannot be used to get around the lists.
 func Guard(path string) (reason string, blocked bool) {
 	exact, tree := protectedSets()
@@ -379,8 +379,8 @@ var installPrefixes = [][]string{
 	{"opt"}, {"usr", "local"}, {"home", "linuxbrew"}, {"nix"}, {"snap"},
 }
 
-// Context grades a path from where it sits. It never returns Blocked — that is
-// Guard's job — and returns an empty assessment for an ordinary project path.
+// Context grades a path from where it sits. It never returns Blocked, that is
+// Guard's job, and returns an empty assessment for an ordinary project path.
 func Context(path string) Assessment {
 	var a Assessment
 	comps := components(path)

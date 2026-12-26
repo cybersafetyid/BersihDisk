@@ -339,7 +339,7 @@
   pointer-events: none; z-index: 10;
 }
 
-/* List: one row per category — icon, name + description, badges, check. */
+/* List: one row per category: icon, name + description, badges, check. */
 .category-grid.as-list { grid-template-columns: 1fr; gap: 8px; }
 .as-list .category-card {
   display: grid;

@@ -1,4 +1,4 @@
-// DeleteProgress.tsx — overlay shown while deletion is running.
+// DeleteProgress.tsx: overlay shown while deletion is running.
 import { formatSize } from "../lib/format";
 import { useI18n } from "../i18n/i18n";
 import type { DeleteProgress } from "../lib/types";

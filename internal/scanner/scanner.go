@@ -153,7 +153,7 @@ var SkipList = []string{
 }
 
 // rootOnlySkip are SkipList names that are system folders only directly under a
-// filesystem root ("/dev", "C:\Windows"). Elsewhere they are ordinary names —
+// filesystem root ("/dev", "C:\Windows"). Elsewhere they are ordinary names,
 // ~/dev/app/node_modules must still be found.
 var rootOnlySkip = map[string]struct{}{
 	"volumes": {}, "system": {}, "private": {}, "cores": {}, "dev": {}, "net": {},
@@ -188,7 +188,7 @@ func skipMatch(dir, lower string) bool {
 
 // scanWorkers sizes the walker pool. A scan is syscall-bound (open + readdir +
 // lstat per entry), so throughput comes from several reads being in flight at
-// once — but measured on an 8-core machine, 16 and 24 walkers were slower than
+// once; but measured on an 8-core machine, 16 and 24 walkers were slower than
 // one per core, so the pool is capped there.
 func scanWorkers() int {
 	n := runtime.NumCPU()
@@ -213,8 +213,8 @@ type ruleHit struct {
 // buildNameIndex maps lowercased final directory names to the rules searching for
 // them. The walker tests this against every directory on the drive, so it replaces
 // a per-directory loop over all rules and all of their patterns. Ties are broken
-// by specificity first — "app/build" claims an app/build directory rather than
-// leaving it to the looser "build" of another category — and then by rule order.
+// by specificity first, "app/build" claims an app/build directory rather than
+// leaving it to the looser "build" of another category, and then by rule order.
 func buildNameIndex(active []rules.Rule) map[string][]ruleHit {
 	idx := make(map[string][]ruleHit)
 	for i := range active {
@@ -388,7 +388,7 @@ func walkPool(spec walkSpec) {
 }
 
 // readDir lists a directory without the lexical sort os.ReadDir applies. Neither
-// phase depends on entry order — results are sorted once at the end — and the
+// phase depends on entry order (results are sorted once at the end) and the
 // sort showed up in the scan's CPU profile.
 func readDir(path string) ([]os.DirEntry, error) {
 	f, err := os.Open(path)
@@ -402,7 +402,7 @@ func readDir(path string) ([]os.DirEntry, error) {
 // descendJobs turns directory entries into child jobs of parent. The tag is
 // inherited so a measured subtree stays attributed to its own candidate, and
 // symlinks are not followed: DirEntry.IsDir is false for them, which is how the
-// walk has always treated a link — following one could also leave the drive.
+// walk has always treated a link; following one could also leave the drive.
 func descendJobs(ents []os.DirEntry, parent walkJob) []walkJob {
 	var out []walkJob
 	for _, e := range ents {
@@ -660,7 +660,7 @@ func (s *Scanner) Scan(roots []string, ruleIDs []string) Result {
 						// A cache moved behind a symlink (DerivedData onto a second
 						// drive is the common case) holds its space at the target, and
 						// deleting the link would break the tool instead of freeing the
-						// disk — so measure and offer the target, and keep the link in
+						// disk; so measure and offer the target, and keep the link in
 						// the UI as the reason it showed up.
 						if tgt, terr := filepath.EvalSymlinks(abs); terr == nil {
 							if tst, terr2 := os.Stat(tgt); terr2 == nil && tst.IsDir() {

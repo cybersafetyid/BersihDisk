@@ -1,4 +1,4 @@
-// ResultsPanel.tsx — scan results: accordion per category, folder browsing with
+// ResultsPanel.tsx: scan results: accordion per category, folder browsing with
 // real sizes, multi-select, and per-item handoff to the OS file manager.
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { MouseEvent } from "react";

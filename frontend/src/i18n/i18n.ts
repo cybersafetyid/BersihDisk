@@ -1,4 +1,4 @@
-// i18n.ts — translation lookup over the locale catalogs. Keys are dotted paths;
+// i18n.ts: translation lookup over the locale catalogs. Keys are dotted paths;
 // a missing key returns the key itself so the mistake is visible in the UI.
 import { useMemo } from "react";
 import type { Lang } from "../lib/types";

@@ -1,4 +1,4 @@
-// UninstallPage.tsx — everything installed that BersihDisk knows how to remove:
+// UninstallPage.tsx: everything installed that BersihDisk knows how to remove:
 // applications, runtimes/SDKs and packages of the package managers. Picking one
 // opens its plan for review; nothing is removed from this page directly.
 import { useCallback, useEffect, useMemo, useState } from "react";

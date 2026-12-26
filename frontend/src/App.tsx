@@ -1,4 +1,4 @@
-// App.tsx — main flow: drives → categories → scan → results → confirm → delete,
+// App.tsx: main flow (drives → categories → scan → results → confirm → delete),
 // plus the settings screen. Every string comes from the locale catalog.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
@@ -227,7 +227,7 @@ export default function App() {
       api.detectDrives().then(setDrives).catch(() => {});
       // Name the first failures so the user can see which paths stayed and why.
       const failures = (r.failures ?? []).slice(0, 3).map(
-        (f) => `${f.path}: ${f.message}${f.hint ? ` — ${t(`safety.hint.${f.hint}`)}` : ""}`,
+        (f) => `${f.path}: ${f.message}${f.hint ? ` - ${t(`safety.hint.${f.hint}`)}` : ""}`,
       );
       const more = r.failed > failures.length ? ` (+${r.failed - failures.length})` : "";
       notify(
@@ -259,8 +259,8 @@ export default function App() {
 
   const cancelScan = () => api.cancelScan();
 
-  // Sizes of everything the UI has measured — scan results plus folders the user
-  // opened — so an arbitrary selection can be totalled and a delete can report
+  // Sizes of everything the UI has measured (scan results plus folders the user
+  // opened) so an arbitrary selection can be totalled and a delete can report
   // what it actually freed.
   const [knownSizes, setKnownSizes] = useState<Map<string, number>>(new Map());
   // Risk of opened entries that is their own, on top of the item they sit in.

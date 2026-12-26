@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# package.sh — build BersihDisk for THIS operating system and package it into dist/.
+# package.sh: build BersihDisk for THIS operating system and package it into dist/.
 #
 # The same script runs on a developer machine (`make package`) and in CI
 # (.github/workflows/release.yml), so a local build and a released build are made
@@ -44,7 +44,7 @@ resolve_wails() {
 	if [ -n "${WAILS:-}" ]; then echo "$WAILS"; return; fi
 	if command -v wails >/dev/null 2>&1; then command -v wails; return; fi
 	if [ -x "$(go env GOPATH)/bin/wails" ]; then echo "$(go env GOPATH)/bin/wails"; return; fi
-	die "wails CLI not found — run 'go install github.com/wailsapp/wails/v2/cmd/wails@v2.17.4'"
+	die "wails CLI not found, run 'go install github.com/wailsapp/wails/v2/cmd/wails@v2.17.4'"
 }
 
 case "$(uname -s)" in
@@ -54,7 +54,7 @@ case "$(uname -s)" in
 	*) die "unsupported OS: $(uname -s)" ;;
 esac
 
-# zip_dir DIR OUT.zip — zip the directory DIR (its own name is kept as the top
+# zip_dir DIR OUT.zip: zip the directory DIR (its own name is kept as the top
 # folder). Git Bash on Windows ships no `zip`, so PowerShell does it there.
 zip_dir() {
 	local dir="$1" out="$2"
@@ -83,10 +83,10 @@ package_macos() {
 	if [ "$SKIP_BUILD" -eq 0 ]; then
 		"$WAILS_BIN" build -platform darwin/universal -ldflags "$LDFLAGS" -m -clean
 	fi
-	[ -d "$app" ] || die "$app missing — the build failed"
+	[ -d "$app" ] || die "$app missing: the build failed"
 
 	# Ad-hoc signature: arm64 will not run unsigned code, and a deep signature keeps
-	# the bundle consistent. It is not notarisation — see README (first launch).
+	# the bundle consistent. It is not notarisation; see README (first launch).
 	codesign --force --deep --sign - "$app"
 	codesign --verify --deep --strict "$app"
 
@@ -110,8 +110,8 @@ package_windows() {
 		# The trash library is cgo, so the Windows build needs a C compiler (mingw-w64).
 		CGO_ENABLED=1 "$WAILS_BIN" build -platform windows/amd64 -ldflags "$LDFLAGS" -m -nsis -clean
 	fi
-	[ -f "build/bin/$BIN.exe" ] || die "build/bin/$BIN.exe missing — the build failed"
-	[ -f "build/bin/$BIN-amd64-installer.exe" ] || die "NSIS installer missing — is makensis installed?"
+	[ -f "build/bin/$BIN.exe" ] || die "build/bin/$BIN.exe missing; the build failed"
+	[ -f "build/bin/$BIN-amd64-installer.exe" ] || die "NSIS installer missing; is makensis installed?"
 
 	cp "build/bin/$BIN-amd64-installer.exe" "$setup"
 	local stage
@@ -134,7 +134,7 @@ package_linux() {
 		# (4.0 was dropped from Ubuntu 24.04).
 		"$WAILS_BIN" build -platform linux/amd64 -tags webkit2_41 -ldflags "$LDFLAGS" -m -clean
 	fi
-	[ -f "build/bin/$BIN" ] || die "build/bin/$BIN missing — the build failed"
+	[ -f "build/bin/$BIN" ] || die "build/bin/$BIN missing; the build failed"
 
 	local stage
 	stage="$(mktemp -d)"
@@ -146,7 +146,7 @@ package_linux() {
 	tar -czf "$tgz" -C "$stage" "$NAME-linux-x86_64"
 
 	# .deb
-	command -v dpkg-deb >/dev/null 2>&1 || { echo "⚠ dpkg-deb not found — skipped the .deb (tar.gz only)"; rm -rf "$stage"; echo "✔ $tgz"; return; }
+	command -v dpkg-deb >/dev/null 2>&1 || { echo "⚠ dpkg-deb not found, skipped the .deb (tar.gz only)"; rm -rf "$stage"; echo "✔ $tgz"; return; }
 	local root="$stage/deb"
 	install -Dm755 "build/bin/$BIN" "$root/usr/bin/$BIN"
 	# The rounded logo, not build/appicon.png (an opaque square made for macOS).

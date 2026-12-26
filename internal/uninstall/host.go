@@ -125,7 +125,7 @@ type ExecRunner struct {
 var _ Runner = (*ExecRunner)(nil)
 
 // searchPath is the PATH a GUI app should use. An app started from Finder or the
-// Start menu inherits a minimal PATH, without Homebrew, nvm or cargo — so the
+// Start menu inherits a minimal PATH, without Homebrew, nvm or cargo; so the
 // login shell is asked for the PATH the user's terminal has.
 func (r *ExecRunner) searchPath() string {
 	r.once.Do(func() {

@@ -1,4 +1,4 @@
-// DriveSelector.tsx — multi-select drive cards with capacity bars and modern metrics.
+// DriveSelector.tsx: multi-select drive cards with capacity bars and modern metrics.
 import { Icon } from "../common/Icon";
 import { formatSize } from "../lib/format";
 import { useI18n } from "../i18n/i18n";

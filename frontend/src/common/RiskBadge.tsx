@@ -1,4 +1,4 @@
-// RiskBadge.tsx — the level of a location as a small badge with a tooltip that
+// RiskBadge.tsx: the level of a location as a small badge with a tooltip that
 // lists why. Safe items show nothing: the warning is the exception.
 import { Icon } from "./Icon";
 import { useI18n } from "../i18n/i18n";

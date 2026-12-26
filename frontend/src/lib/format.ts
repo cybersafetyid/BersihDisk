@@ -1,4 +1,4 @@
-// format.ts — display formatting utilities, localised to the active language.
+// format.ts: display formatting utilities, localised to the active language.
 import type { Lang } from "./types";
 
 const UNITS = ["B", "KB", "MB", "GB", "TB"];

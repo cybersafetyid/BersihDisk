@@ -6,7 +6,7 @@
 // or a credentials directory is flagged (or blocked) before it can be selected.
 //
 // Sizes are the recursive apparent size of each child, measured with the
-// scanner's shared pool of walkers — one pass over a folder's subtree instead of
+// scanner's shared pool of walkers, one pass over a folder's subtree instead of
 // one walk per child. Symlinks are never followed (that could leave the drive or
 // loop), the walk can be cancelled, and virtual/pseudo filesystems and the
 // operating system's own trash folders are skipped so a whole-drive scan stays

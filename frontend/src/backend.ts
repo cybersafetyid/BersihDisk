@@ -1,4 +1,4 @@
-// backend.ts — wrapper around the generated Wails bindings (frontend/wailsjs)
+// backend.ts: wrapper around the generated Wails bindings (frontend/wailsjs)
 // with our own types so the frontend stays decoupled from codegen details.
 import * as BackendRaw from "../wailsjs/go/main/App";
 import { EventsOn } from "../wailsjs/runtime/runtime";

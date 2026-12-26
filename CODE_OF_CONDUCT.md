@@ -139,7 +139,7 @@ For answers to common questions about this code of conduct, see the FAQ at
 
 ## Bahasa Indonesia
 
-### Ikrar Kami — Our Pledge (ringkasan)
+### Ikrar Kami - Our Pledge (ringkasan)
 
 Kami menjadikan partisipasi di komunitas BersihDisk sebagai pengalaman yang
 bebas dari pelecehan untuk semua orang, tanpa memandang usia, bentuk tubuh,

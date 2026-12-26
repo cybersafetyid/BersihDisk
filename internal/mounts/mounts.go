@@ -1,5 +1,5 @@
 // Package mounts reads the operating system's mount table, so a disk or share
-// mounted anywhere — not only in the usual places — can be recognised.
+// mounted anywhere, not only in the usual places, can be recognised.
 package mounts
 
 import (

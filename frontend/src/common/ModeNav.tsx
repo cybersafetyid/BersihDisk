@@ -1,4 +1,4 @@
-// ModeNav.tsx — the two jobs of the app: clean caches, uninstall software.
+// ModeNav.tsx: the two jobs of the app: clean caches, uninstall software.
 import { Icon } from "./Icon";
 import { useI18n } from "../i18n/i18n";
 

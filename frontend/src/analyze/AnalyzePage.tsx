@@ -1,4 +1,4 @@
-// AnalyzePage.tsx — the "scan drive" view: pick a drive, see what takes up the
+// AnalyzePage.tsx: the "scan drive" view: pick a drive, see what takes up the
 // most space as a DaisyDisk-style chart, drill into folders, and hand the biggest
 // items to the same guarded delete flow the cleaner uses. Sensitive locations
 // keep their risk badge and a blocked one can never be selected.
@@ -202,7 +202,7 @@ export function AnalyzePage({ drives, active, refreshKey, removed, onNotify, onR
     api.cancelAnalyze().catch(() => {
       // Only if the binding itself fails do we drop the in-flight listing. On the
       // normal path the backend stops, finishes the listing as partial, and emits
-      // it — the finished handler then renders the partial result with its badge.
+      // it; the finished handler then renders the partial result with its badge.
       pending.current = null;
       setAnalyzing(false);
       setProgress(null);

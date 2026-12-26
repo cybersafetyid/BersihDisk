@@ -29,7 +29,7 @@ func TestAppLocationAndSize(t *testing.T) {
 		t.Fatal(err)
 	}
 	if path == "" || bytes <= 0 {
-		t.Errorf("AppSizeOnDisk() = %q, %d — the test binary itself has size", path, bytes)
+		t.Errorf("AppSizeOnDisk() = %q, %d; the test binary itself has size", path, bytes)
 	}
 }
 

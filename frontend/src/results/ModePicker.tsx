@@ -1,4 +1,4 @@
-// ModePicker.tsx — the Trash / Permanent choice, shared by every destructive dialog.
+// ModePicker.tsx: the Trash / Permanent choice, shared by every destructive dialog.
 import { Icon } from "../common/Icon";
 import { useI18n } from "../i18n/i18n";
 import type { DeleteMode } from "./ConfirmModal";

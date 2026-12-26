@@ -1,4 +1,4 @@
-/* index.css — style entry: import order matters (tokens first). */
+/* index.css: style entry: import order matters (tokens first). */
 @import "./tokens.css";
 @import "./layout.css";
 @import "./cards.css";

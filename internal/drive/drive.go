@@ -57,7 +57,7 @@ func sortByRoot(out []Info) {
 // keeping the first occurrence. Run it after sortByRoot so the canonical mount
 // point (the system root, or the real device mount) is the one that survives.
 // This is what stops a stale, never-mounted mount-point directory such as
-// /Volumes/ExternalSSD from showing up as a second copy of the system drive —
+// /Volumes/ExternalSSD from showing up as a second copy of the system drive,
 // statfs on it reports the parent volume's identity and capacities.
 // Entries with an unknown identity are always kept.
 func uniqueVolumes(in []Info) []Info {

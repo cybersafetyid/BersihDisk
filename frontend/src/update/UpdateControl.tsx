@@ -1,4 +1,4 @@
-// UpdateControl.tsx — header entry point and dialog for in-app updates that come
+// UpdateControl.tsx: header entry point and dialog for in-app updates that come
 // from the project's GitHub Releases.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Icon } from "../common/Icon";
@@ -136,7 +136,7 @@ export function UpdateControl({ onNotify, auto, openSignal }: Props) {
         <div
           className="modal-backdrop"
           onClick={(e) => {
-            // Only a click on the dimmed area itself closes the dialog — clicks on
+            // Only a click on the dimmed area itself closes the dialog; clicks on
             // its children bubble here too and must not.
             if (e.target === e.currentTarget && phase !== "downloading") setOpen(false);
           }}

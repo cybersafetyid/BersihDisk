@@ -1,4 +1,4 @@
-// AppLogo.tsx — an application's real icon, fetched only when its row scrolls
+// AppLogo.tsx: an application's real icon, fetched only when its row scrolls
 // into view (a machine can list hundreds of apps and each icon is a conversion
 // on the backend). Falls back to the generic icon when there is none.
 import { useEffect, useRef, useState } from "react";

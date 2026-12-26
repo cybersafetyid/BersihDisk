@@ -12,6 +12,10 @@ each release is tagged `vX.Y.Z`.
 
 ## [1.3.0] - 2026-12-26
 
+### Changed
+
+- plainer punctuation in the window title, interface text and documentation
+
 ### Added
 
 - drive scan: measured folders are remembered while you drill around, with a
@@ -147,7 +151,7 @@ git history of the repository; every release after it is generated from commits.
 - Two-phase scan engine: a walking *find* phase with a system-folder skip-list,
   then a concurrent *measure* phase, both reporting live progress and supporting
   cancellation
-- 24 cleanup categories — Node.js, Go, Rust, Gradle, Maven, C/C++, Python, .NET,
+- 24 cleanup categories: Node.js, Go, Rust, Gradle, Maven, C/C++, Python, .NET,
   frontend build cache, Xcode & iOS, Android, Docker & Buildx, Homebrew,
   PHP & Composer, Python package cache, Flutter & Pub, Terraform, NuGet,
   JetBrains, Electron & browser cache, temp & system cache, AI/ML cache,
@@ -195,9 +199,9 @@ git history of the repository; every release after it is generated from commits.
 Rilis publik pertama. Entri ini ditulis manual karena mendahului riwayat git
 repo; rilis setelahnya dibuat otomatis dari commit oleh `make changelog`.
 
-- **Mesin scan dua fase** — fase cari dengan skip-list folder sistem, lalu fase
+- **Mesin scan dua fase**: fase cari dengan skip-list folder sistem, lalu fase
   ukur secara concurrent, keduanya melaporkan progress dan bisa dibatalkan
-- **24 kategori pembersihan** — Node.js, Go, Rust, Gradle, Maven, C/C++, Python,
+- **24 kategori pembersihan**: Node.js, Go, Rust, Gradle, Maven, C/C++, Python,
   .NET, build cache frontend, Xcode & iOS, Android, Docker & Buildx, Homebrew,
   PHP & Composer, cache paket Python, Flutter & Pub, Terraform, NuGet, JetBrains,
   Electron & cache browser, temp & cache sistem, cache AI/ML, Ruby & Gems,
@@ -207,12 +211,12 @@ repo; rilis setelahnya dibuat otomatis dari commit oleh `make changelog`.
 - **Filter konten** sehingga folder generik `build/`, `target/`, `bin/`, `obj/`
   hanya mengenali artefak sungguhan, bukan kode sumber
 - **Hapus massal** dengan multi-select dan pintasan "Pilih semua" / "Pilih ≥ 100 MB"
-- **Dua mode hapus** — Tempat Sampah yang bisa dipulihkan (go-trash) atau
+- **Dua mode hapus**: Tempat Sampah yang bisa dipulihkan (go-trash) atau
   Permanen di balik modal konfirmasi ganda
 - **Telusuri isi folder** dengan ukuran tiap anak dihitung paralel, tanpa
   menghitung ganda anak dari folder yang terpilih
 - **Buka di Finder / Explorer** dari baris hasil maupun anak folder
-- **Pembaruan dalam aplikasi** — cek GitHub Releases, catatan rilis, unduhan
+- **Pembaruan dalam aplikasi**: cek GitHub Releases, catatan rilis, unduhan
   dengan progress + kecepatan, verifikasi SHA-256 bila tersedia, lalu serahkan
   berkas ke OS
 - **UI bilingual** (Inggris, Bahasa Indonesia) yang bisa diganti saat berjalan

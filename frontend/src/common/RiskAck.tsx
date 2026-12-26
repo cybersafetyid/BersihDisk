@@ -1,4 +1,4 @@
-// RiskAck.tsx — the "I understand" checkbox that gates any deletion above safe.
+// RiskAck.tsx: the "I understand" checkbox that gates any deletion above safe.
 import { useI18n } from "../i18n/i18n";
 
 interface Props {

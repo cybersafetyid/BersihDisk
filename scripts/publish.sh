@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# publish.sh — attach the artifacts in dist/ to the GitHub release for VERSION.
+# publish.sh: attach the artifacts in dist/ to the GitHub release for VERSION.
 #
 # Shared by `make publish` and CI (.github/workflows/release.yml). The release is
 # created when it does not exist and updated in place when it does, so re-running
@@ -41,7 +41,7 @@ artifacts=()
 for f in "$DIST/$NAME"-*.dmg "$DIST/$NAME"-*.exe "$DIST/$NAME"-*.zip "$DIST/$NAME"-*.deb "$DIST/$NAME"-*.tar.gz; do
 	[ -f "$f" ] && artifacts+=("$f")
 done
-[ "${#artifacts[@]}" -gt 0 ] || die "no $NAME artifacts in $DIST/ — run 'make package' (or the release workflow) first"
+[ "${#artifacts[@]}" -gt 0 ] || die "no $NAME artifacts in $DIST/; run 'make package' (or the release workflow) first"
 
 # Checksums for humans; GitHub also exposes a sha256 digest per asset, which is
 # what the in-app updater verifies.

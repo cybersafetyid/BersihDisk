@@ -181,7 +181,7 @@ func pathMentions(sub string) *regexp.Regexp {
 }
 
 // sources matches `. file`, `source file`, `eval "$(...)"` and the guarded forms
-// installers write — `[ -s file ] && . file`, `[[ -r file ]] && . file` (nvm) —
+// installers write; `[ -s file ] && . file`, `[[ -r file ]] && . file` (nvm)
 // for lines mentioning sub.
 func sources(sub string) *regexp.Regexp {
 	q := regexp.QuoteMeta(sub)

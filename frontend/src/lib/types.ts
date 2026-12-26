@@ -1,4 +1,4 @@
-// types.ts — data types following the backend JSON structs.
+// types.ts: data types following the backend JSON structs.
 
 export interface DriveUI {
   name: string;

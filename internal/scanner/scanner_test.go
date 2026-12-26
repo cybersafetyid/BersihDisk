@@ -281,8 +281,8 @@ func TestScanPrefersSpecificMultiSegmentPattern(t *testing.T) {
 	}
 }
 
-// A cache moved behind a symlink is measured at its real location — that is where
-// the disk actually goes — and the link is kept so the UI can explain it.
+// A cache moved behind a symlink is measured at its real location, that is where
+// the disk actually goes; and the link is kept so the UI can explain it.
 func TestScanResolvesSymlinkedHomeCache(t *testing.T) {
 	if runtime.GOOS == "windows" {
 		t.Skip("the Xcode home paths are macOS-only, and Windows symlinks need extra privileges")

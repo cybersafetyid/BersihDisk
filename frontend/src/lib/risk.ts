@@ -1,4 +1,4 @@
-// risk.ts — helpers over the backend's risk levels, shared by the cleaner and
+// risk.ts: helpers over the backend's risk levels, shared by the cleaner and
 // the uninstaller so both treat "needs a warning" the same way.
 import { isInside } from "./paths";
 import type { Level, ScanItem } from "./types";

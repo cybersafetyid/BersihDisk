@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="assets/logo.png" alt="BersihDisk logo — a blue disk platter with a bright sweep wiping its surface" width="128" height="128" />
+<img src="assets/logo.png" alt="BersihDisk logo: a blue disk platter with a bright sweep wiping its surface" width="128" height="128" />
 
 # BersihDisk
 
 **Pembersih disk untuk developer** · **Disk cleaner for developers**
 
-Membersihkan gigabyte yang ditinggalkan toolchain-mu: `node_modules`, build artifact, cache paket, cache model AI, dan file temp — dengan UI bilingual modern dan langkah hapus yang kamu kendalikan.
+Membersihkan gigabyte yang ditinggalkan toolchain-mu: `node_modules`, build artifact, cache paket, cache model AI, dan file temp, dengan UI bilingual modern dan langkah hapus yang kamu kendalikan.
 
 [![release](https://img.shields.io/github/v/release/cybersafetyid/BersihDisk?style=flat-square&color=4f8cff&label=release&logo=github&logoColor=white)](https://github.com/cybersafetyid/BersihDisk/releases)
 [![downloads](https://img.shields.io/github/downloads/cybersafetyid/BersihDisk/total?style=flat-square&color=34d399&label=downloads)](https://github.com/cybersafetyid/BersihDisk/releases)
@@ -38,7 +38,7 @@ Membersihkan gigabyte yang ditinggalkan toolchain-mu: `node_modules`, build arti
 <br />
 
 <p align="center">
-  <img src="assets/screenshots/00-hero-window.png" alt="Tampilan Utama BersihDisk — Pembersih Disk & Uninstaller untuk Developer" width="850" />
+  <img src="assets/screenshots/00-hero-window.png" alt="Tampilan Utama BersihDisk: Pembersih Disk & Uninstaller untuk Developer" width="850" />
 </p>
 
 > Dokumentasi ini tersedia dalam dua bahasa: **[English](README.md)** dan **Bahasa Indonesia** (berkas ini).
@@ -56,7 +56,7 @@ Lihat bagaimana BersihDisk menjaga ruang penyimpanan perangkat developer tetap l
 Pilih drive yang terpasang dan pindai 29 kategori sampah developer (`node_modules`, Go module cache, Cargo build cache, Gradle, Xcode DerivedData, Docker buildx, model AI/ML, dan banyak lagi).
 
 <p align="center">
-  <img src="assets/screenshots/01-cleaner-dashboard.png" alt="Dashboard BersihDisk — Pemilihan Drive dan Kategori" width="820" />
+  <img src="assets/screenshots/01-cleaner-dashboard.png" alt="Dashboard BersihDisk: Pemilihan Drive dan Kategori" width="820" />
 </p>
 
 ### 2. Engine Scan Dua Fase Berperforma Tinggi
@@ -104,15 +104,15 @@ Pilih penghapusan ke **Tempat Sampah** (bawaan, aman & bisa dipulihkan) atau **P
 ## Tentang
 
 BersihDisk adalah pembersih disk **dan uninstaller** desktop untuk developer. Satu mesin yang dipakai
-membangun perangkat lunak menumpuk cache dengan cepat — `node_modules` di tiap
+membangun perangkat lunak menumpuk cache dengan cepat: `node_modules` di tiap
 proyek, modul cache Go dan Cargo, repositori Gradle dan Maven, layer buildx
-Docker, bobot model HuggingFace, DerivedData Xcode — dan sebagian besarnya bisa
+Docker, bobot model HuggingFace, DerivedData Xcode, dan sebagian besarnya bisa
 dibangun ulang. BersihDisk mencari direktori itu di semua drive yang terpasang,
 menampilkan isinya, lalu hanya menghapus apa yang kamu centang. Setiap hasil diberi
-tingkat risiko, sehingga folder yang hanya _terlihat_ seperti sampah — `node_modules`
-global, bundle aplikasi, gem Ruby yang kamu pasang sendiri — ditandai (atau ditolak)
-sebelum sempat merusak sesuatu. Bagian kedua aplikasi mencopot tool utuh — Node,
-Rust, Python, Docker, VS Code, dan kawan-kawan — beserta cache, konfigurasi, baris
+tingkat risiko, sehingga folder yang hanya _terlihat_ seperti sampah (`node_modules`
+global, bundle aplikasi, gem Ruby yang kamu pasang sendiri) ditandai (atau ditolak)
+sebelum sempat merusak sesuatu. Bagian kedua aplikasi mencopot tool utuh (Node,
+Rust, Python, Docker, VS Code, dan kawan-kawan) beserta cache, konfigurasi, baris
 profil shell, entri PATH, dan kunci registry yang ditinggalkannya.
 
 Aplikasi desktop native (Go + Wails) dengan antarmuka web (React + TypeScript):
@@ -123,41 +123,41 @@ unggah data.
 
 **Deteksi**
 
-- **Scan multi-drive** — macOS (`/Volumes`), Windows (A:–Z: via WinAPI), Linux (`/proc/mounts`), lengkap dengan kapasitas terpakai/bebas
-- **Engine dua fase** — fase _cari_ (walking directory tree dengan skip-list proteksi folder sistem) lalu fase _ukur_ (menghitung ukuran secara concurrent), dengan progress live dan batal
-- **Filter konten cerdas** — folder `build`/`target`/`bin`/`obj` generik hanya dihitung artefak jika isinya bukan kode sumber
-- **Telusuri isi folder** — hasil scan bisa dibuka isinya (lazy, ukuran tiap anak dihitung paralel) sehingga file/folder di dalamnya dipilih satu per satu; anak dari folder yang ikut terpilih tidak dihitung ganda
-- **Peta pemakaian drive** — mode _Pindai drive_ mengukur seluruh isi drive dari yang terbesar dan menampilkannya sebagai diagram matahari gaya DaisyDisk yang bisa di-hover dan ditelusuri; tiap entri tetap membawa tingkat risikonya, jadi folder sistem, home, atau kredensial ditandai — atau dikunci — sebelum bisa dipilih. Pemilihan massal di sana hanya mencentang cache yang bisa dibuat ulang. Ukuran yang ditampilkan adalah ruang yang benar-benar terpakai di disk (macOS/Linux), folder yang sudah diukur diingat selama Anda menelusuri sampai Anda menekan _Pindai ulang_, dan folder yang tidak bisa dibaca dilaporkan, bukan dianggap kosong
+- **Scan multi-drive**: macOS (`/Volumes`), Windows (A:–Z: via WinAPI), Linux (`/proc/mounts`), lengkap dengan kapasitas terpakai/bebas
+- **Engine dua fase**: fase _cari_ (walking directory tree dengan skip-list proteksi folder sistem) lalu fase _ukur_ (menghitung ukuran secara concurrent), dengan progress live dan batal
+- **Filter konten cerdas**: folder `build`/`target`/`bin`/`obj` generik hanya dihitung artefak jika isinya bukan kode sumber
+- **Telusuri isi folder**: hasil scan bisa dibuka isinya (lazy, ukuran tiap anak dihitung paralel) sehingga file/folder di dalamnya dipilih satu per satu; anak dari folder yang ikut terpilih tidak dihitung ganda
+- **Peta pemakaian drive**: mode _Pindai drive_ mengukur seluruh isi drive dari yang terbesar dan menampilkannya sebagai diagram matahari gaya DaisyDisk yang bisa di-hover dan ditelusuri; tiap entri tetap membawa tingkat risikonya, jadi folder sistem, home, atau kredensial ditandai, atau dikunci, sebelum bisa dipilih. Pemilihan massal di sana hanya mencentang cache yang bisa dibuat ulang. Ukuran yang ditampilkan adalah ruang yang benar-benar terpakai di disk (macOS/Linux), folder yang sudah diukur diingat selama Anda menelusuri sampai Anda menekan _Pindai ulang_, dan folder yang tidak bisa dibaca dilaporkan, bukan dianggap kosong
 
-**Keamanan** — lihat [Keamanan](#-keamanan)
+**Keamanan**: lihat [Keamanan](#-keamanan)
 
-- **Tingkat risiko** — tiap hasil _aman_, _hati-hati_, _berbahaya_, atau _dilindungi_, lengkap dengan alasannya; hasil berisiko tidak pernah tercentang otomatis dan butuh centang "Saya mengerti"
-- **Penjaga keras** — folder home, folder data pribadi, kredensial (`~/.ssh`, `~/.aws`, …), dan pohon sistem operasi tidak bisa dihapus, dan dicek ulang di dalam deleter. Folder induk data aplikasi dan sinkronisasi cloud (`Application Support`, `Containers`, iCloud Drive, OneDrive, Dropbox, …) tidak bisa dihapus utuh, hanya isinya. Disk dan share jaringan yang terpasang tidak pernah dihapus, di mana pun dipasang
-- **Pemeriksaan konteks** — `node_modules` di dalam bundle aplikasi, ekstensi editor, `nvm`/`pyenv`, atau folder `lib/` global berstatus berbahaya; yang tanpa `package.json` di sebelahnya berstatus hati-hati
+- **Tingkat risiko**: tiap hasil _aman_, _hati-hati_, _berbahaya_, atau _dilindungi_, lengkap dengan alasannya; hasil berisiko tidak pernah tercentang otomatis dan butuh centang "Saya mengerti"
+- **Penjaga keras**: folder home, folder data pribadi, kredensial (`~/.ssh`, `~/.aws`, …), dan pohon sistem operasi tidak bisa dihapus, dan dicek ulang di dalam deleter. Folder induk data aplikasi dan sinkronisasi cloud (`Application Support`, `Containers`, iCloud Drive, OneDrive, Dropbox, …) tidak bisa dihapus utuh, hanya isinya. Disk dan share jaringan yang terpasang tidak pernah dihapus, di mana pun dipasang
+- **Pemeriksaan konteks**: `node_modules` di dalam bundle aplikasi, ekstensi editor, `nvm`/`pyenv`, atau folder `lib/` global berstatus berbahaya; yang tanpa `package.json` di sebelahnya berstatus hati-hati
 
-**Uninstall** — lihat [Uninstaller](#-uninstaller)
+**Uninstall**: lihat [Uninstaller](#-uninstaller)
 
-- **Aplikasi, runtime, dan paket** — aplikasi macOS, _Installed apps_ Windows, launcher & Flatpak Linux; toolchain Node/Python/Rust/Go/Ruby/Java; paket npm, pip, pipx, cargo, Homebrew, RubyGems, Scoop, dan `go install`
-- **Bersih, bukan sekadar dicopot** — perintah uninstall bawaan tool dulu, lalu cache, konfigurasi, baris profil shell, entri PATH Windows, dan kunci registry — setiap langkah bisa ditinjau dan dicentang satu per satu
+- **Aplikasi, runtime, dan paket**: aplikasi macOS, _Installed apps_ Windows, launcher & Flatpak Linux; toolchain Node/Python/Rust/Go/Ruby/Java; paket npm, pip, pipx, cargo, Homebrew, RubyGems, Scoop, dan `go install`
+- **Bersih, bukan sekadar dicopot**: perintah uninstall bawaan tool dulu, lalu cache, konfigurasi, baris profil shell, entri PATH Windows, dan kunci registry. Setiap langkah bisa ditinjau dan dicentang satu per satu
 
 **Pembersihan**
 
-- **29 kategori** dengan ikon merek resmi — lihat [Kategori pembersihan](#-kategori-pembersihan)
-- **Bulk delete** — multi-select, pintasan "Pilih semua" / "Pilih ≥ 100 MB", konfirmasi sebelum eksekusi
-- **Dua mode hapus** — **Tempat Sampah** (default, bisa dipulihkan, lintas-platform via [go-trash](https://github.com/laurent22/go-trash)) atau **Permanen** (`os.RemoveAll`, dikunci modal merah dengan konfirmasi ganda)
-- **Buka di Finder / Explorer** — di tiap baris hasil dan tiap anak folder
+- **29 kategori** dengan ikon merek resmi, lihat [Kategori pembersihan](#-kategori-pembersihan)
+- **Bulk delete**: multi-select, pintasan "Pilih semua" / "Pilih ≥ 100 MB", konfirmasi sebelum eksekusi
+- **Dua mode hapus**: **Tempat Sampah** (default, bisa dipulihkan, lintas-platform via [go-trash](https://github.com/laurent22/go-trash)) atau **Permanen** (`os.RemoveAll`, dikunci modal merah dengan konfirmasi ganda)
+- **Buka di Finder / Explorer**: di tiap baris hasil dan tiap anak folder
 
 **Antarmuka**
 
-- **UI bilingual** — Inggris dan Bahasa Indonesia, diganti saat aplikasi berjalan dan tersimpan
+- **UI bilingual**: Inggris dan Bahasa Indonesia, diganti saat aplikasi berjalan dan tersimpan
 - **Tema Gelap / Terang / Sistem** pada hitam doff netral, plus warna aksen kustom dan pemilih ikon aplikasi saat berjalan
 - Animasi di seluruh aplikasi (stagger fade-in, pop, shimmer, indeterminate progress), skeleton loading, toast, modal konfirmasi
 
 **Pemeliharaan**
 
-- **Pembaruan dalam aplikasi** — memeriksa GitHub Releases, menampilkan catatan rilis, mengunduh dengan progress + kecepatan, memverifikasi SHA-256 bila tersedia, lalu tombol Install yang menyerahkan berkas ke OS (`.dmg`/`.pkg`/`.zip`, `.exe`/`.msi`)
-- **Panel Pengaturan** — bahasa, tema, warna aksen, ikon, pembaruan otomatis, bersihkan cache, email masukan, kebijakan privasi, dan syarat & ketentuan
-- **Info sistem & aplikasi** — OS, arsitektur, core CPU, memori, ukuran aplikasi, dan folder data
+- **Pembaruan dalam aplikasi**: memeriksa GitHub Releases, menampilkan catatan rilis, mengunduh dengan progress + kecepatan, memverifikasi SHA-256 bila tersedia, lalu tombol Install yang menyerahkan berkas ke OS (`.dmg`/`.pkg`/`.zip`, `.exe`/`.msi`)
+- **Panel Pengaturan**: bahasa, tema, warna aksen, ikon, pembaruan otomatis, bersihkan cache, email masukan, kebijakan privasi, dan syarat & ketentuan
+- **Info sistem & aplikasi**: OS, arsitektur, core CPU, memori, ukuran aplikasi, dan folder data
 
 ## 🧹 Kategori pembersihan
 
@@ -173,26 +173,26 @@ sel kosong berarti semua lokasinya aman.
 | 2   | Go                     | `~/go/pkg/mod`, cache unduhan, build cache                                                                    | Default    |                                                                        |
 | 3   | Rust                   | `target/` (filter konten), `~/.cargo/registry`                                                                | Default    |                                                                        |
 | 4   | Gradle                 | artefak `build/` (filter) + `~/.gradle/caches`                                                                | Default    |                                                                        |
-| 5   | Maven                  | `~/.m2/repository`, `target/` (filter)                                                                        | Default    | hati-hati — `~/.m2/repository` bisa berisi artefak hasil install lokal |
+| 5   | Maven                  | `~/.m2/repository`, `target/` (filter)                                                                        | Default    | hati-hati: `~/.m2/repository` bisa berisi artefak hasil install lokal |
 | 6   | C / C++                | `CMakeFiles`, `cmake-build-*`                                                                                 | Default    |                                                                        |
-| 7   | Python                 | `__pycache__`, `.pytest_cache`, `.mypy_cache`, `.ruff_cache`, venv                                            | Default    | hati-hati — virtualenv                                                 |
+| 7   | Python                 | `__pycache__`, `.pytest_cache`, `.mypy_cache`, `.ruff_cache`, venv                                            | Default    | hati-hati: virtualenv                                                 |
 | 8   | .NET                   | `bin/`, `obj/` (filter Debug/Release/.dll)                                                                    | Default    |                                                                        |
 | 9   | Build cache frontend   | `.next`, `.nuxt`, `.turbo`, `.vite`, `.parcel-cache`, `.svelte-kit`, `.astro`, `coverage`, `storybook-static` | Default    |                                                                        |
 | 10  | Xcode & iOS            | DerivedData, iOS/watchOS DeviceSupport, iOS Device Logs, CoreSimulator, `.build` SwiftPM                      | Default    |                                                                        |
 | 11  | Android                | `app/build` (pola multi-segmen), `.cxx`, build-cache                                                          | Default    |                                                                        |
-| 12  | Docker & Buildx        | `~/.docker/buildx`, cache & log Docker Desktop (tidak pernah disk image WSL Windows)                          | Default    | hati-hati — definisi builder buildx                                    |
+| 12  | Docker & Buildx        | `~/.docker/buildx`, cache & log Docker Desktop (tidak pernah disk image WSL Windows)                          | Default    | hati-hati: definisi builder buildx                                    |
 | 13  | Homebrew               | `Library/Caches/Homebrew`, `~/.cache/homebrew`                                                                | Default    |                                                                        |
 | 14  | PHP & Composer         | `~/.composer/cache`, `~/.cache/composer`                                                                      | Default    |                                                                        |
 | 15  | Cache paket Python     | wheel cache pip / Poetry, `~/.conda/pkgs`                                                                     | Default    |                                                                        |
-| 16  | Flutter & Pub          | `~/.pub-cache/hosted`, engine cache, `.dart_tool`                                                             | Default    | hati-hati — tool yang diaktifkan global                                |
+| 16  | Flutter & Pub          | `~/.pub-cache/hosted`, engine cache, `.dart_tool`                                                             | Default    | hati-hati: tool yang diaktifkan global                                |
 | 17  | Terraform              | `.terraform/`, plugin cache                                                                                   | Default    |                                                                        |
 | 18  | .NET NuGet             | `~/.nuget/packages`, HTTP cache                                                                               | Default    |                                                                        |
-| 19  | JetBrains              | cache indeks IDE (tidak pernah folder Toolbox tempat IDE terpasang)                                           | **opt-in** | hati-hati — termasuk Local History                                     |
+| 19  | JetBrains              | cache indeks IDE (tidak pernah folder Toolbox tempat IDE terpasang)                                           | **opt-in** | hati-hati: termasuk Local History                                     |
 | 20  | Electron & browser uji | binary Electron, Playwright, Cypress, Puppeteer                                                               | **opt-in** | hati-hati                                                              |
-| 21  | Temp & cache sistem    | `~/.cache`, `%TEMP%`, CrashDumps                                                                              | **opt-in** | hati-hati — dikosongkan, foldernya tidak dihapus                       |
-| 22  | Cache AI/ML            | HuggingFace, PyTorch, Ollama, Whisper                                                                         | **opt-in** | hati-hati — unduhan sangat besar                                       |
-| 23  | Ruby & Gems            | `~/.gem`, cache bundler                                                                                       | **opt-in** | **berbahaya** — `~/.gem` berisi gem terpasang                          |
-| 24  | Emulator & simulator   | AVD Android, data iOS Simulator                                                                               | **opt-in** | **berbahaya** — AVD dan simulator menyimpan data aplikasi              |
+| 21  | Temp & cache sistem    | `~/.cache`, `%TEMP%`, CrashDumps                                                                              | **opt-in** | hati-hati: dikosongkan, foldernya tidak dihapus                       |
+| 22  | Cache AI/ML            | HuggingFace, PyTorch, Ollama, Whisper                                                                         | **opt-in** | hati-hati: unduhan sangat besar                                       |
+| 23  | Ruby & Gems            | `~/.gem`, cache bundler                                                                                       | **opt-in** | **berbahaya**: `~/.gem` berisi gem terpasang                          |
+| 24  | Emulator & simulator   | AVD Android, data iOS Simulator                                                                               | **opt-in** | **berbahaya**: AVD dan simulator menyimpan data aplikasi              |
 | 25  | Manajer paket Node     | store npm `_cacache`/`_npx`, pnpm/yarn/bun, header node-gyp                                                   | Default    |                                                                        |
 | 26  | Cache Deno             | modul unduhan dan hasil kompilasi (bukan data `localStorage`/KV)                                               | Default    |                                                                        |
 | 27  | Cache uv               | cache unduhan & build uv (dipisah dari pip)                                                                   | Default    |                                                                        |
@@ -202,7 +202,7 @@ sel kosong berarti semua lokasinya aman.
 ## 🗑 Uninstaller
 
 Pindah ke **Uninstall** di header. BersihDisk mendaftar apa yang terpasang, dan
-memilih satu entri membuka **rencananya** — tidak ada yang dijalankan dari daftar itu.
+memilih satu entri membuka **rencananya**. Tidak ada yang dijalankan dari daftar itu.
 
 | Kelompok      | Ditemukan lewat                                                                                                                                                                                                                                                           | Dicopot dengan                                                                                                                                                                                                                      |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -213,43 +213,43 @@ memilih satu entri membuka **rencananya** — tidak ada yang dijalankan dari daf
 **Arti "bersih".** Satu rencana bisa berisi lima jenis langkah, semuanya tampil
 sebelum kamu konfirmasi:
 
-1. **Perintah** — uninstall bawaan. Bila gagal, proses berhenti: sisa dari tool yang
+1. **Perintah**: uninstall bawaan. Bila gagal, proses berhenti: sisa dari tool yang
    menolak dicopot tidak pernah dihapus. Di Windows, proses juga menunggu sampai
    uninstaller benar-benar selesai menghapus aplikasinya, paling lama lima menit.
-2. **File & folder** — cache, data, konfigurasi; default dipindah ke Tempat Sampah.
+2. **File & folder**: cache, data, konfigurasi; default dipindah ke Tempat Sampah.
    Lokasi yang ditemukan lewat pengenal pasti (bundle ID, folder milik tool)
    tercentang dari awal; tebakan berbasis nama, file konfigurasi yang mungkin berisi
    token, dan apa pun yang mungkin hasil kerjamu (`~/go/src`, Xcode Archives, volume
    Docker, pengaturan dan ekstensi VS Code serta Cursor) **tidak dicentang** dan diberi peringatan.
-3. **Konfigurasi shell** — baris persis yang ditambahkan installer ke `~/.zshrc`,
+3. **Konfigurasi shell**: baris persis yang ditambahkan installer ke `~/.zshrc`,
    `~/.bashrc`, `~/.profile`, konfigurasi fish, dan sejenisnya (`. "$HOME/.cargo/env"`,
    `export NVM_DIR=…`, blok `# >>> conda initialize >>>`). Berkas dicadangkan di
    sebelahnya sebagai `*.bersihdisk-<waktu>.bak` sebelum ditulis ulang.
-4. **Registry Windows** — kunci uninstall yang tertinggal; kunci diekspor ke berkas
+4. **Registry Windows**: kunci uninstall yang tertinggal; kunci diekspor ke berkas
    `.reg` di `%AppData%\BersihDisk\backups` sebelum dihapus. Hanya `HKCU` yang
    diubah otomatis.
-5. **PATH** — entri PATH pengguna Windows yang menunjuk ke tool yang dicopot.
+5. **PATH**: entri PATH pengguna Windows yang menunjuk ke tool yang dicopot.
 
 **Hak administrator.** BersihDisk tidak pernah menaikkan hak sendiri. Langkah yang
 membutuhkannya (`/usr/local/go`, `/usr/local/share/dotnet`, kunci registry seluruh
 mesin) ditampilkan bersama perintah persis untuk disalin dan dijalankan sendiri,
 dan dilaporkan sebagai _manual_.
 
-**Rincian platform** — setiap pilihan berasal dari dokumentasi resmi vendor/tool
+**Rincian platform**: setiap pilihan berasal dari dokumentasi resmi vendor/tool
 (lihat [Dasar riset](#dasar-riset)):
 
 |                 | macOS                                                                                                                                                                                         | Windows                                                                                                                                                                                            | Linux                                                                                                                                             |
 | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daftar aplikasi | bundle `.app`, bundle ID lewat `plutil`                                                                                                                                                       | Kunci registry Uninstall di **tiga** tempat: `HKLM`, `HKLM\WOW6432Node`, dan `HKCU` (instalasi per-pengguna seperti Chrome, Teams, Zoom) — bukan `Win32_Product` yang memicu konfigurasi ulang MSI | launcher `$XDG_DATA_HOME/applications`, Flatpak, Snap                                                                                             |
+| Daftar aplikasi | bundle `.app`, bundle ID lewat `plutil`                                                                                                                                                       | Kunci registry Uninstall di **tiga** tempat: `HKLM`, `HKLM\WOW6432Node`, dan `HKCU` (instalasi per-pengguna seperti Chrome, Teams, Zoom), bukan `Win32_Product` yang memicu konfigurasi ulang MSI | launcher `$XDG_DATA_HOME/applications`, Flatpak, Snap                                                                                             |
 | Uninstall       | bundle dipindah; binary `uninstall` bawaan Docker ditampilkan (meminta password)                                                                                                              | `QuietUninstallString` bila ada, jika tidak `UninstallString`; MSI `/I{GUID}` diubah jadi `/X{GUID}`; dijalankan lewat `start /wait` agar UAC muncul normal                                        | `flatpak uninstall --delete-data`; `apt purge` (bukan `remove` yang menyisakan config), `snap remove --purge`                                     |
-| Sisa            | lokasi `~/Library` dari bundle ID bersifat pasti; tebakan nama tidak dicentang; **Group Containers hanya dihapus bila ID grupnya milik aplikasi itu**, karena macOS membaginya antar aplikasi | `%APPDATA%`, `%LOCALAPPDATA%`, `%PROGRAMDATA%` sesuai dokumentasi vendor (VS Code, Docker, Android Studio); kunci registry dicadangkan ke `.reg` dulu                                              | `$XDG_CONFIG_HOME`, `$XDG_DATA_HOME`, `$XDG_CACHE_HOME`, `$XDG_STATE_HOME` — dihormati bila dipindah pengguna, default spesifikasi XDG bila tidak |
-| PATH            | baris profil shell, dicadangkan                                                                                                                                                               | PATH pengguna ditulis **langsung di registry**, tipe `REG_EXPAND_SZ` dipertahankan, lalu `WM_SETTINGCHANGE` disiarkan — bukan `setx` yang memotong di 1024 karakter                                | baris profil shell (`.profile`, `.bashrc`, fish), dicadangkan                                                                                     |
-| Jebakan         | menghapus `~/Library/Containers/*` gagal dengan _Operation not permitted_ bahkan dengan `sudo` sampai aplikasi punya **Full Disk Access** — BersihDisk mendeteksi dan memberi tahu            | aplikasi Store/MSIX tidak ada di registry Uninstall sama sekali                                                                                                                                    | daftar "user installed" `dnf` bisa berisi semuanya setelah `system-upgrade`; periksa dulu                                                         |
+| Sisa            | lokasi `~/Library` dari bundle ID bersifat pasti; tebakan nama tidak dicentang; **Group Containers hanya dihapus bila ID grupnya milik aplikasi itu**, karena macOS membaginya antar aplikasi | `%APPDATA%`, `%LOCALAPPDATA%`, `%PROGRAMDATA%` sesuai dokumentasi vendor (VS Code, Docker, Android Studio); kunci registry dicadangkan ke `.reg` dulu                                              | `$XDG_CONFIG_HOME`, `$XDG_DATA_HOME`, `$XDG_CACHE_HOME`, `$XDG_STATE_HOME`, dihormati bila dipindah pengguna, default spesifikasi XDG bila tidak |
+| PATH            | baris profil shell, dicadangkan                                                                                                                                                               | PATH pengguna ditulis **langsung di registry**, tipe `REG_EXPAND_SZ` dipertahankan, lalu `WM_SETTINGCHANGE` disiarkan, bukan `setx` yang memotong di 1024 karakter                                | baris profil shell (`.profile`, `.bashrc`, fish), dicadangkan                                                                                     |
+| Jebakan         | menghapus `~/Library/Containers/*` gagal dengan _Operation not permitted_ bahkan dengan `sudo` sampai aplikasi punya **Full Disk Access**. BersihDisk mendeteksi dan memberi tahu            | aplikasi Store/MSIX tidak ada di registry Uninstall sama sekali                                                                                                                                    | daftar "user installed" `dnf` bisa berisi semuanya setelah `system-upgrade`; periksa dulu                                                         |
 
 **Cakupan platform.** macOS diuji menyeluruh. Kode registry Windows dan launcher
 Linux ditulis mengikuti tata letak terdokumentasi tiap platform serta dicakup unit
 test dan kompilasi lintas-platform di CI, tetapi belum sebanyak dipakai di mesin
-sungguhan — tinjau rencana sebelum konfirmasi, seperti biasa. Paket sistem yang
+sungguhan; tinjau rencana sebelum konfirmasi, seperti biasa. Paket sistem yang
 dikelola `apt`/`dnf`/`snap` butuh root dan diserahkan ke tool tersebut.
 
 ## 📚 Dasar riset
@@ -261,19 +261,19 @@ komunitas, bukan ditebak. Koreksi hasil riset: home Cargo di Windows adalah
 `~/Library/Caches/Yarn`, cache `pip` masuk kategori pip, dan clean uninstall VS Code
 juga menghapus `~/.vscode-shared`.
 
-- [Docker Desktop — uninstall](https://docs.docker.com/desktop/uninstall/) (daftar berkas per OS, catatan Full Disk Access macOS)
-- [VS Code — uninstall / clean uninstall](https://code.visualstudio.com/docs/setup/uninstall)
-- [conda — uninstall](https://docs.conda.io/projects/conda/en/latest/user-guide/install/macos.html#uninstalling-anaconda-or-miniconda)
-- [nvm — manual uninstall](https://github.com/nvm-sh/nvm#manual-uninstall), [rustup](https://rust-lang.github.io/rustup/installation/index.html), [Cargo home](https://doc.rust-lang.org/cargo/guide/cargo-home.html)
-- [Homebrew Cask Cookbook — `zap`](https://docs.brew.sh/Cask-Cookbook#stanza-zap)
+- [Docker Desktop: uninstall](https://docs.docker.com/desktop/uninstall/) (daftar berkas per OS, catatan Full Disk Access macOS)
+- [VS Code: uninstall / clean uninstall](https://code.visualstudio.com/docs/setup/uninstall)
+- [conda: uninstall](https://docs.conda.io/projects/conda/en/latest/user-guide/install/macos.html#uninstalling-anaconda-or-miniconda)
+- [nvm: manual uninstall](https://github.com/nvm-sh/nvm#manual-uninstall), [rustup](https://rust-lang.github.io/rustup/installation/index.html), [Cargo home](https://doc.rust-lang.org/cargo/guide/cargo-home.html)
+- [Homebrew Cask Cookbook: `zap`](https://docs.brew.sh/Cask-Cookbook#stanza-zap)
 - [XDG Base Directory Specification](https://specifications.freedesktop.org/basedir/latest/)
-- [Windows Installer — kunci registry Uninstall](https://learn.microsoft.com/en-us/windows/win32/msi/uninstall-registry-key), [winget `uninstall`](https://learn.microsoft.com/en-us/windows/package-manager/winget/uninstall), [`Remove-AppxPackage`](https://learn.microsoft.com/en-us/powershell/module/appx/remove-appxpackage)
+- [Windows Installer: kunci registry Uninstall](https://learn.microsoft.com/en-us/windows/win32/msi/uninstall-registry-key), [winget `uninstall`](https://learn.microsoft.com/en-us/windows/package-manager/winget/uninstall), [`Remove-AppxPackage`](https://learn.microsoft.com/en-us/powershell/module/appx/remove-appxpackage)
 - [Cache npm](https://docs.npmjs.com/cli/v8/commands/npm-cache/), [cache Yarn](https://classic.yarnpkg.com/lang/en/docs/cli/cache/)
 - Komunitas: Stack Overflow soal `UninstallString`/`QuietUninstallString` dan hive `HKCU`, laporan pemotongan `setx`, `pkgutil --forget`, dan tulisan soal kepemilikan Group Containers.
 
 **Sengaja tidak dilakukan:** menaikkan hak akses. `osascript … with administrator
 privileges`, `pkexec`, dan UAC berskrip adalah pola yang ditandai alat keamanan,
-dan perintah salah sebagai root tidak bisa dibatalkan — jadi langkah khusus root
+dan perintah salah sebagai root tidak bisa dibatalkan, jadi langkah khusus root
 ditampilkan untuk kamu jalankan sendiri.
 
 ## 🚀 Mulai menggunakan
@@ -312,8 +312,8 @@ make verify          # gerbang CI: gofmt, vet, tes Go, typecheck frontend
 
 `make package` menjalankan `scripts/package.sh`, yang membangun dan mengemas **OS
 tempat ia dijalankan** (Wails tidak bisa cross-compile aplikasi cgo). Prasyarat
-tambahan: macOS — Xcode command line tools; Windows — MinGW-w64 gcc, NSIS
-(`choco install nsis`), Git Bash, `make`; Linux —
+tambahan: macOS: Xcode command line tools; Windows: MinGW-w64 gcc, NSIS
+(`choco install nsis`), Git Bash, `make`; Linux:
 `sudo apt install libgtk-3-dev libwebkit2gtk-4.1-dev dpkg-dev`. Di Windows tanpa
 `make`, jalankan `bash scripts/package.sh` dari Git Bash (skrip yang sama).
 
@@ -341,7 +341,7 @@ Perintah harian lewat `make` (lihat `make help`):
 | `make tag`                          | buat git tag anotasi `v<versi>` pada HEAD                                                |
 | `make release-notes`                | tulis `dist/BersihDisk-v<versi>-notes.md` dari entri                                     |
 | `make publish`                      | tag `v<versi>` lalu dorong: GitHub Actions membangun tiga OS dan membuat release         |
-| `make publish-local`                | unggah artefak hasil build mesin ini (`dist/`) — jalur darurat                           |
+| `make publish-local`                | unggah artefak hasil build mesin ini (`dist/`), jalur darurat                           |
 | `make install-deps` / `make doctor` | pasang dependensi frontend / cek toolchain                                               |
 | `make clean` / `distclean`          | bersihkan build / + `node_modules`                                                       |
 
@@ -352,7 +352,7 @@ metadata bundle melalui `{{.Info.ProductVersion}}` di `build/darwin/Info.plist`.
 **Menerbitkan rilis yang bisa memperbarui diri:**
 
 ```bash
-make bump patch        # atau minor | major, atau VER=1.2.3 — VERSION, wails.json, package.json
+make bump patch        # atau minor | major, atau VER=1.2.3 (VERSION, wails.json, package.json
 make publish           # release commit + tag + push; GitHub Actions sisanya
 ```
 
@@ -391,13 +391,13 @@ macOS `universal` cocok untuk keduanya) dan ekstensi terbaik (`.dmg` › `.exe` 
 **Pembaruan dalam aplikasi** hanya mengunduh asset dari hasil pengecekan, lewat
 HTTPS dari `github.com`/`githubusercontent.com` (tiap redirect dicek), dan menolak
 memasang bila SHA-256 `digest` dari GitHub tidak cocok. Lalu ia membuka
-installer — `.dmg` di macOS, installer NSIS di Windows (dengan UAC), `.deb` di Linux —
+installer (`.dmg` di macOS, installer NSIS di Windows (dengan UAC), `.deb` di Linux),
 dan di macOS serta Windows aplikasi menutup diri, karena aplikasi yang sedang berjalan
 tidak bisa diganti (Finder melaporkan "item sedang digunakan").
 
 ## 🏗 Arsitektur
 
-Struktur berkas sama dengan [versi Inggris](README.md#-architecture) — nama paket,
+Struktur berkas sama dengan [versi Inggris](README.md#-architecture), nama paket,
 folder, dan fungsi memang berbahasa Inggris. Alur kerjanya:
 
 UI pilih drive & kategori → `StartScan` (goroutine async) → event
@@ -431,7 +431,7 @@ profil/PATH/registry), `browser` (daftar isi folder beserta ukuran rekursif),
 ## 🔒 Keamanan
 
 Alat yang menghapus berkas harus layak dipercaya, jadi jalur destruktifnya
-dibuat sempit, dan _backend_ — bukan UI — yang menegakkan setiap aturan berikut.
+dibuat sempit, dan _backend_, bukan UI, yang menegakkan setiap aturan berikut.
 
 **Setiap hasil membawa tingkat risiko**, ditentukan di Go dan ditampilkan dengan alasannya:
 
@@ -439,29 +439,29 @@ dibuat sempit, dan _backend_ — bukan UI — yang menegakkan setiap aturan beri
 | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
 | **Aman**       | dibangun ulang otomatis, tidak ada yang hilang                                                                                                                                     | tercentang dari awal, satu konfirmasi                                                |
 | **Hati-hati**  | butuh unduh ulang atau mungkin berisi sesuatu yang unik (`~/.m2/repository`, virtualenv, folder tanpa file proyek di sebelahnya)                                                   | tidak pernah dicentang otomatis, tampil dengan alasan, butuh centang "Saya mengerti" |
-| **Berbahaya**  | bisa merusak aplikasi/tool terpasang atau menghapus data (`node_modules` global, apa pun di dalam `.app`, ekstensi editor, instalasi `nvm`/`pyenv`, `~/.gem`, perangkat simulator) | seperti hati-hati, ditambah **hanya Tempat Sampah** — Permanen dimatikan             |
+| **Berbahaya**  | bisa merusak aplikasi/tool terpasang atau menghapus data (`node_modules` global, apa pun di dalam `.app`, ekstensi editor, instalasi `nvm`/`pyenv`, `~/.gem`, perangkat simulator) | seperti hati-hati, ditambah **hanya Tempat Sampah**; Permanen dimatikan             |
 | **Dilindungi** | tidak pernah dihapus: root filesystem, folder home, `Documents`/`Desktop`/…, `~/.ssh`, `~/.aws`, `~/.kube`, `/System`, `/usr/bin`, `C:\Windows`, `Program Files`                   | tampil abu-abu, checkbox mati, ditolak lagi oleh deleter                             |
 
 Cara tingkat risiko dihasilkan (`internal/safety`, `internal/rules`):
 
-- **Penjaga keras** — path dicek apa adanya _dan_ setelah symlink diurai, sehingga
+- **Penjaga keras**: path dicek apa adanya _dan_ setelah symlink diurai, sehingga
   link ke `~/.ssh` tidak bisa menyelundupkannya. Deleter memanggil penjaga yang
   sama, jadi bug di tempat lain pun tidak bisa menghapus path terlindungi.
-- **Konteks** — sekitar sebuah temuan lebih penting daripada namanya: di dalam
+- **Konteks**: sekitar sebuah temuan lebih penting daripada namanya: di dalam
   bundle aplikasi, `extensions/` editor, version manager, folder global
   `lib/node_modules`, atau prefix package manager (`/opt/homebrew`, `/usr/local`).
-- **Penanda proyek** — `node_modules` butuh `package.json` di sebelahnya, `target/`
+- **Penanda proyek**: `node_modules` butuh `package.json` di sebelahnya, `target/`
   butuh `Cargo.toml` atau `pom.xml`, `bin/obj` butuh `.csproj`, dan seterusnya.
   Tanpa itu item berstatus _hati-hati_, tidak dihapus diam-diam.
-- **Petunjuk aturan** — lokasi tertentu dinaikkan di atas kategorinya
+- **Petunjuk aturan**: lokasi tertentu dinaikkan di atas kategorinya
   (`.m2/repository`, `~/.gem`, `.android/avd`, builder buildx, `.pub-cache/hosted`).
-- **Penegakan di server** — `StartDelete` hanya menerima path dari scan terakhir,
+- **Penegakan di server**: `StartDelete` hanya menerima path dari scan terakhir,
   menurunkan ulang tingkatnya, menolak yang dilindungi, dan menolak apa pun di atas
   aman kecuali persetujuan ikut dikirim. Berbahaya memaksa Tempat Sampah apa pun
   mode yang diminta.
-- **Wadah dikosongkan, bukan dihapus** — `%TEMP%` dan `~/.cache` tetap ada;
+- **Wadah dikosongkan, bukan dihapus**: `%TEMP%` dan `~/.cache` tetap ada;
   entri yang sedang dipakai dibiarkan dan dilaporkan.
-- **Path yang sempit** — aturan Docker Windows hanya menyasar `Docker\log` (disk
+- **Path yang sempit**: aturan Docker Windows hanya menyasar `Docker\log` (disk
   image WSL berisi semua image dan volume ada di sebelahnya); JetBrains menyasar
   satu folder per IDE dan tidak pernah Toolbox, tempat IDE terpasang berada.
 
@@ -486,7 +486,7 @@ administrator ditampilkan, tidak pernah dijalankan.
 
 BersihDisk berjalan sepenuhnya di komputermu: tanpa akun, tanpa server, tanpa
 telemetri pemakaian. Hasil scan hanya ada di memori selama sesi. Akses jaringan
-hanya dipakai fitur pembaruan — satu permintaan baca ke `api.github.com` untuk
+hanya dipakai fitur pembaruan: satu permintaan baca ke `api.github.com` untuk
 informasi rilis publik, lalu unduhan aset rilis dari `github.com`, tanpa data
 pribadi. Preferensi (bahasa, tema, warna aksen, ikon, pembaruan otomatis)
 disimpan di penyimpanan lokal. Teks lengkap ada di **Pengaturan → Kebijakan
@@ -526,18 +526,18 @@ datang bersama test-nya.
 | `make: wails: No such file`                                                       | `go install github.com/wailsapp/wails/v2/cmd/wails@v2.17.4`                                           |
 | macOS menolak aplikasi ("pengembang tidak dikenal")                               | klik kanan → _Buka_, atau `xattr -dr com.apple.quarantine /Applications/BersihDisk.app`               |
 | Scan melewatkan folder di drive eksternal                                         | cek pilihan drive; walking tidak mengikuti symlink dan tidak memasuki share jaringan                                      |
-| Folder yang seharusnya terdeteksi tidak muncul                                    | filter konten menolaknya — buka issue dengan path dan isi level teratasnya                            |
+| Folder yang seharusnya terdeteksi tidak muncul                                    | filter konten menolaknya, buka issue dengan path dan isi level teratasnya                            |
 | Port 34115 sudah dipakai                                                          | instance `wails dev` lain memegangnya; hentikan atau ganti port dev server                            |
 
 ## 📑 Changelog & rilis
 
 [CHANGELOG.md](CHANGELOG.md) mencatat setiap rilis dalam format
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) — terbaru di atas — dan
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) (terbaru di atas) dan
 proyek ini mengikuti [Semantic Versioning](https://semver.org/spec/v2.0.0.html):
 **MAJOR** untuk perubahan breaking, **MINOR** untuk kemampuan baru, **PATCH**
 untuk perbaikan.
 
-Entri dibuat dari subjek commit, bukan ditulis manual jauh setelahnya — itu
+Entri dibuat dari subjek commit, bukan ditulis manual jauh setelahnya. Itu
 sebabnya [conventional commits](CONTRIBUTING.md#8-pull-request-workflow)
 dipakai:
 
@@ -555,7 +555,7 @@ diff-nya. Workflow rilis mengunggah **entri CHANGELOG yang sudah dikurasi** seba
 notes release bila versinya sudah tercatat di sana, dan baru memakai hasil generate
 commit bila belum.
 
-Setiap rilis juga berupa **git tag anotasi** `vX.Y.Z` — tag itulah yang
+Setiap rilis juga berupa **git tag anotasi** `vX.Y.Z`; tag itulah yang
 dipakai pembaruan dalam aplikasi sebagai acuan, jadi versi tanpa tag belum
 menjadi rilis.
 
@@ -589,7 +589,7 @@ Covenant 2.1, dengan ringkasan Bahasa Indonesia). Laporan pelanggaran ke
 ## 💛 Sponsor & donasi
 
 BersihDisk gratis, open source, dan tanpa iklan. Donasi tidak membuka fitur apa
-pun — ia membeli waktu maintainer.
+pun. Ia membeli waktu maintainer.
 
 [![Sponsor di GitHub](https://img.shields.io/badge/GitHub%20Sponsors-donasi-ea4aaa?style=for-the-badge&logo=github-sponsors&logoColor=white)](https://github.com/sponsors/cybersafetyid)
 [![Saweria](https://img.shields.io/badge/Saweria-donasi-ff5722?style=for-the-badge)](https://saweria.co/cybersafetyid)

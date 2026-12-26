@@ -26,7 +26,7 @@ var apiBase = "https://api.github.com"
 
 // downloadHosts limits where an update may be fetched from. The asset URL comes
 // from a remote API response, so it is validated instead of being followed
-// blindly — this keeps a tampered or redirected feed from making the app fetch
+// blindly; this keeps a tampered or redirected feed from making the app fetch
 // and run arbitrary URLs.
 var downloadHosts = []string{"github.com", "githubusercontent.com"}
 
