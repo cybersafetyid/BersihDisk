@@ -34,8 +34,10 @@
 .content {
   flex: 1;
   overflow-y: auto;
-  padding: 26px 28px 110px;
+  padding: 26px 28px;
 }
+/* Only a page with the fixed action bar needs room for it at the bottom. */
+.content:has(.action-bar) { padding-bottom: 110px; }
 
 .section-header-row {
   display: flex;
@@ -86,11 +88,12 @@
   gap: 8px;
 }
 
-/* Back-to-top: floats above the fixed action bar on long pages. */
+/* Back-to-top: at the bottom centre, clear of the buttons at the end of each row;
+   above the fixed action bar, on the right, when there is one. */
 .to-top {
   position: fixed;
-  right: 26px;
-  bottom: 104px;
+  left: calc(50% - 21px);
+  bottom: 14px;
   width: 42px; height: 42px;
   display: grid; place-items: center;
   border: 1.5px solid var(--border);
@@ -103,6 +106,7 @@
   transition: all var(--duration) var(--ease);
   animation: pop 0.22s var(--ease);
 }
+.app:has(.action-bar) .to-top { left: auto; right: 26px; bottom: 104px; }
 .to-top:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
 
 /* ---------- Theme switch ---------- */
