@@ -644,7 +644,6 @@ func All() []Rule {
 			homePaths: []string{
 				".nuget/packages",
 				"unix:.local/share/NuGet",
-				"win:AppData/NuGet",
 				"win:AppData/Local/NuGet/v3-cache",
 			},
 		},

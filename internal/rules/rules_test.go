@@ -258,3 +258,12 @@ func TestCachePathsMatchVendorDocumentation(t *testing.T) {
 		t.Error("uv caches moved out of the pip category into uv")
 	}
 }
+
+// %APPDATA%\NuGet holds NuGet.Config with the user's feeds and credentials.
+func TestNuGetLeavesUserConfigAlone(t *testing.T) {
+	for _, p := range ByID(CatNuGet).homePaths {
+		if p == "win:AppData/NuGet" {
+			t.Fatal("the NuGet settings folder is offered for deletion")
+		}
+	}
+}
