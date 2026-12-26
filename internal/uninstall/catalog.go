@@ -156,10 +156,12 @@ func tools() []tool {
 		},
 		{
 			id: "go", name: "Go (SDK + GOPATH)", icon: "go", kind: KindRuntime,
-			detect: []string{"/usr/local/go", "~/go", "~/sdk"},
+			// ~/sdk is a folder people put other SDKs in too: only Go's own
+			// downloads (golang.org/dl) there are Go's.
+			detect: []string{"/usr/local/go", "~/go", "~/sdk/go*"},
 			paths: join(
 				[]Residue{admin("unix:/usr/local/go")},
-				residues("~/sdk", "~/go/bin", "~/go/pkg", "mac:~/Library/Caches/go-build", "linux:{XDG_CACHE_HOME}/go-build", "win:{LOCALAPPDATA}/go-build"),
+				residues("~/sdk/go*", "~/go/bin", "~/go/pkg", "mac:~/Library/Caches/go-build", "linux:{XDG_CACHE_HOME}/go-build", "win:{LOCALAPPDATA}/go-build"),
 				[]Residue{userData("~/go/src"), config("{XDG_CONFIG_HOME}/go")}),
 			profile: []*regexp.Regexp{pathMentions("/usr/local/go/bin"), pathMentions("GOPATH"), pathMentions("go env GOPATH"), exportsVar("GOPATH")},
 			warn:    []string{"gopathHoldsSource"},
@@ -192,8 +194,9 @@ func tools() []tool {
 		{
 			id: "dotnet", name: ".NET SDK (user data)", icon: "dotnet", kind: KindRuntime,
 			detect: []string{"~/.dotnet", "~/.nuget", "unix:/usr/local/share/dotnet"},
-			paths: join(residues("~/.dotnet", "~/.nuget", "~/.templateengine"),
-				[]Residue{admin("mac:/usr/local/share/dotnet")}),
+			// ~/.nuget/NuGet holds NuGet.Config with the user's feeds and credentials.
+			paths: join(residues("~/.dotnet", "~/.nuget/packages", "~/.templateengine"),
+				[]Residue{config("~/.nuget/NuGet"), admin("mac:/usr/local/share/dotnet")}),
 			profile: []*regexp.Regexp{pathMentions(".dotnet/tools"), exportsVar("DOTNET_ROOT"), pathMentions("DOTNET_ROOT")},
 			winPath: []string{"~/.dotnet/tools"},
 			warn:    []string{"removesGlobalPackages"},
