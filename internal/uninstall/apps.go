@@ -343,6 +343,22 @@ func execTarget(exec string) string {
 	return exec
 }
 
+// launcherOwns reports whether a file a launcher points at is clearly part of the
+// installed app: an AppImage, or an icon in an icon folder. Anything else may be
+// the user's own script or picture.
+func launcherOwns(h Host, p string) bool {
+	if strings.EqualFold(filepath.Ext(p), ".appimage") {
+		return true
+	}
+	dirs := append(h.Expand("{XDG_DATA_HOME}/icons"), h.Expand("~/.icons")...)
+	for _, dir := range dirs {
+		if strings.HasPrefix(p, dir+string(filepath.Separator)) {
+			return true
+		}
+	}
+	return false
+}
+
 func (linuxApps) List(_ context.Context, h Host) ([]Installed, error) {
 	if h.OS != "linux" || h.Home == "" {
 		return nil, ErrUnavailable
@@ -366,7 +382,11 @@ func (linuxApps) List(_ context.Context, h Host) ([]Installed, error) {
 		// A launcher's program and icon are removed only when they live in the home folder.
 		for _, p := range []string{execTarget(d.Exec), d.Icon} {
 			if filepath.IsAbs(p) && strings.HasPrefix(p, h.Home+string(filepath.Separator)) {
-				rec.Paths = append(rec.Paths, Residue{Spec: p, Exact: true})
+				res := Residue{Spec: p, Exact: true}
+				if !launcherOwns(h, p) {
+					res.Reason = "userData" // shown, but left unticked
+				}
+				rec.Paths = append(rec.Paths, res)
 			}
 		}
 		if usableName(d.Name) {
