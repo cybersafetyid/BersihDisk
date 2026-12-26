@@ -384,7 +384,13 @@ func (a *App) StartAnalyze(path string) string {
 			if a.analyzeItems == nil {
 				a.analyzeItems = make(map[string]scanner.Item)
 			}
-			for _, e := range res.Entries {
+			for i, e := range res.Entries {
+				// Show the same risk the delete will be judged by: a folder the
+				// last scan graded higher must not look safe here.
+				if it, ok := a.scanItems[filepath.Clean(e.Path)]; ok && safety.Worse(e.Level, it.Level) != e.Level {
+					e.Level, e.Reasons = it.Level, it.Reasons
+					res.Entries[i] = e
+				}
 				a.analyzeItems[filepath.Clean(e.Path)] = scanner.Item{
 					Path:    e.Path,
 					Size:    e.Size,
