@@ -534,7 +534,7 @@ Still true from the start:
 - A skip-list keeps the walker out of system locations on every platform: `.Trash`,
   `$Recycle.Bin`, `System Volume Information`, `Windows`, `Program Files`,
   `Library`, `/usr`, `/etc`, and friends.
-- Symlinks are never followed — the walk does not cross mounts or link targets.
+- Symlinks are never followed. Local disks mounted inside a chosen drive are searched; network shares are not, unless you pick the share itself.
 - Generic directory names (`build`, `target`, `bin`, `coverage`) require a content filter.
 - Permanent mode always shows a red warning modal with a second confirmation.
 - Categories that cost a large re-download or are unrecoverable are opt-in
@@ -592,7 +592,7 @@ highest, and new categories and catalog entries are expected to arrive with test
 | `wails dev` dies with `internal error: package "…" without types was imported` | Go ≥ 1.24 vs the published CLI: `make install-wails-fix`                                       |
 | `make: wails: No such file`                                                    | `go install github.com/wailsapp/wails/v2/cmd/wails@v2.12.0`, or use the patched binary         |
 | macOS blocks the app ("unidentified developer")                                | right-click the app → _Open_, or `xattr -dr com.apple.quarantine /Applications/BersihDisk.app` |
-| Scan misses folders under iCloud / external drives                             | check drive selection; the walk does not cross mount boundaries or symlinks                    |
+| Scan misses folders under iCloud / external drives                             | check drive selection; the walk does not follow symlinks or enter network shares                    |
 | A directory that should be cleanable is not listed                             | the content filter rejected it — open an issue with the path and its top-level contents        |
 | Port 34115 already in use                                                      | another `wails dev` instance owns it; quit it or change the dev server port                    |
 

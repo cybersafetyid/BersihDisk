@@ -11,3 +11,12 @@ func List() []string {
 	}
 	return parseMountinfo(string(data))
 }
+
+// Network returns the mount points of network shares.
+func Network() []string {
+	data, err := os.ReadFile("/proc/self/mountinfo")
+	if err != nil {
+		return nil
+	}
+	return parseNetworkMountinfo(string(data))
+}

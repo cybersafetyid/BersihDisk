@@ -481,8 +481,19 @@ func MeasureTree(paths []string, cancel <-chan struct{}, onVisit func(dir string
 	return treeSizes(paths, scanWorkers(), cancel, true, onVisit, nil)
 }
 
-// listMounts reads the mount table; tests replace it.
-var listMounts = mounts.List
+// listMounts and listNetwork read the mount table; tests replace them.
+var (
+	listMounts  = mounts.List
+	listNetwork = mounts.Network
+)
+
+func pathSet(paths []string) map[string]bool {
+	set := make(map[string]bool, len(paths))
+	for _, p := range paths {
+		set[p] = true
+	}
+	return set
+}
 
 // treeSizes walks every root with one pool and reports each root's apparent size.
 // onVisit observes progress (current directory), and onDone fires for a root only
@@ -494,10 +505,7 @@ func treeSizes(roots []string, workers int, cancel <-chan struct{}, sameFS bool,
 	jobs := make([]walkJob, len(roots))
 	var mounted map[string]bool
 	if sameFS {
-		mounted = map[string]bool{}
-		for _, m := range listMounts() {
-			mounted[m] = true
-		}
+		mounted = pathSet(listMounts())
 	}
 	for i, r := range roots {
 		jobs[i] = walkJob{dir: r, tag: i, mounted: mounted}
@@ -612,8 +620,11 @@ func (s *Scanner) Scan(roots []string, ruleIDs []string) Result {
 
 	// Phase 1: find target directories, walking every root with one pool.
 	rootsJobs := make([]walkJob, 0, len(roots))
+	// Local disks are searched wherever they are mounted (a separate /home is a
+	// mount too), network shares only when chosen as a drive themselves.
+	network := pathSet(listNetwork())
 	for _, r := range roots {
-		rootsJobs = append(rootsJobs, walkJob{dir: r})
+		rootsJobs = append(rootsJobs, walkJob{dir: r, mounted: network})
 	}
 	index := buildNameIndex(active)
 	workers := scanWorkers()
