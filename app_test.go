@@ -1,6 +1,7 @@
 package main
 
 import (
+	"path/filepath"
 	"testing"
 
 	"bersihdisk/internal/deleter"
@@ -10,6 +11,8 @@ import (
 
 func appWith(items ...scanner.Item) *App {
 	a := NewApp()
+	// Fixed mounts: the real drive list would differ per machine and OS.
+	a.mounts = []string{string(filepath.Separator)}
 	a.scanItems = map[string]scanner.Item{}
 	for _, it := range items {
 		a.scanItems[it.Path] = it

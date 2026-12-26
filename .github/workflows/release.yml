@@ -89,7 +89,7 @@ jobs:
       - name: Test
         run: |
           (cd frontend && npx tsc --noEmit && npm run build)
-          go test -tags webkit2_41 ./internal/... ./tools/...
+          go test -tags webkit2_41 ./...
 
       - name: Package
         run: bash scripts/package.sh
