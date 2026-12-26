@@ -9,12 +9,17 @@ import (
 
 // FileBytes is what deleting the file can free. A file with more than one hard
 // link (pnpm's node_modules, for one) keeps its data alive through the other
-// links, so it frees nothing.
+// links, so it frees nothing. A sparse, compressed or not-downloaded (cloud) file
+// occupies less than its length, so only the blocks it holds are counted.
 func FileBytes(info os.FileInfo) int64 {
-	if st, ok := info.Sys().(*syscall.Stat_t); ok && st.Nlink > 1 {
+	st, ok := info.Sys().(*syscall.Stat_t)
+	if !ok {
+		return info.Size()
+	}
+	if st.Nlink > 1 {
 		return 0
 	}
-	return info.Size()
+	return min(info.Size(), int64(st.Blocks)*512)
 }
 
 // fsDevice returns an identifier for the filesystem dir lives on, so a walk can
