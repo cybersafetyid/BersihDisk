@@ -61,8 +61,10 @@ export function PlanModal({ item, onClose }: Props) {
   const freed = chosen.reduce((sum, s) => (removable(s) ? sum + (s.size ?? 0) : sum), 0);
   const hasPaths = chosen.some(removable);
 
-  const toggle = (id: string) =>
+  const toggle = (id: string) => {
+    setAck(false); // the acknowledgement covered the previous selection
     setSelected((s) => { const n = new Set(s); n.has(id) ? n.delete(id) : n.add(id); return n; });
+  };
 
   const run = () => {
     if (!plan) return;
