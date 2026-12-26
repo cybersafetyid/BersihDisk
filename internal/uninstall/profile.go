@@ -48,7 +48,7 @@ func CleanProfile(content string, e ProfileEdit) (out string, removed []string) 
 			i = end
 			continue
 		}
-		if matchesAny(trimmed, e.Lines) {
+		if matchesAny(trimmed, e.Lines) && !addsOthers(trimmed, e.Lines) {
 			removed = append(removed, trimmed)
 			continue
 		}
@@ -76,6 +76,36 @@ func blockEnd(lines []string, i int, blocks []Block) int {
 func matchesAny(line string, res []*regexp.Regexp) bool {
 	for _, re := range res {
 		if re.MatchString(line) {
+			return true
+		}
+	}
+	return false
+}
+
+// pathLine splits a line that sets PATH into the part before the entries and the
+// entries: POSIX `PATH=a:b`, fish `set -gx PATH a b` and `fish_add_path a b`.
+var pathLine = regexp.MustCompile(`^\s*(?:(?:export\s+)?PATH=|set\s+(?:-\w+\s+)*PATH\s+|fish_add_path\s+(?:-\w+\s+)*)(.*)$`)
+
+// addsOthers reports whether a PATH line also adds folders that do not belong to
+// the tool. Removing such a line would take them off PATH too, so it stays: a
+// leftover entry for a missing folder is harmless.
+func addsOthers(line string, res []*regexp.Regexp) bool {
+	m := pathLine.FindStringSubmatch(line)
+	if m == nil {
+		return false
+	}
+	sep := " "
+	if strings.Contains(line, "PATH=") {
+		sep = ":"
+	}
+	value, _, _ := strings.Cut(m[1], " #")
+	for _, entry := range strings.Split(value, sep) {
+		entry = strings.Trim(entry, `"' `)
+		switch entry {
+		case "", "$PATH", "${PATH}":
+			continue
+		}
+		if !matchesAny("PATH="+entry, res) {
 			return true
 		}
 	}
@@ -119,11 +149,17 @@ func (j profileJob) apply() (removed int, err error) {
 	if err := os.WriteFile(backup, data, st.Mode().Perm()); err != nil {
 		return 0, fmt.Errorf("could not back up %s: %w", filepath.Base(j.file), err)
 	}
-	tmp := j.file + ".bersihdisk.tmp"
+	// A linked profile (dotfiles kept in a repository) is rewritten where it
+	// really lives; renaming over the link would replace it with a plain file.
+	target := j.file
+	if real, err := filepath.EvalSymlinks(j.file); err == nil {
+		target = real
+	}
+	tmp := target + ".bersihdisk.tmp"
 	if err := os.WriteFile(tmp, []byte(out), st.Mode().Perm()); err != nil {
 		return 0, err
 	}
-	if err := os.Rename(tmp, j.file); err != nil {
+	if err := os.Rename(tmp, target); err != nil {
 		os.Remove(tmp)
 		return 0, err
 	}
