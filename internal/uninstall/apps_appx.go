@@ -82,7 +82,7 @@ func (appxApps) List(ctx context.Context, h Host) ([]Installed, error) {
 
 	pkgs := make([]Installed, 0, len(entries))
 	for _, e := range entries {
-		argv := []string{ps, "-NoProfile", "-NonInteractive", "-Command", "Remove-AppxPackage -Package '" + strings.ReplaceAll(e.PackageFullName, "'", "''") + "'"}
+		argv := []string{ps, "-NoProfile", "-NonInteractive", "-Command", "Remove-AppxPackage -Package " + psQuote(e.PackageFullName)}
 		pkgs = append(pkgs, Installed{
 			ID: "appx:" + e.PackageFullName, Provider: "appx", Kind: KindApp, Name: e.Name,
 			Version: e.Version, Path: e.InstallLocation, Icon: "package",

@@ -99,12 +99,20 @@ func icnsToDataURL(ctx context.Context, h Host, icns string) (string, error) {
 	return fileToDataURL(out)
 }
 
+// psQuote makes s a single-quoted PowerShell string. PowerShell ends such a
+// string on typographic single quotes as well as ', so all of them are doubled.
+func psQuote(s string) string {
+	return "'" + psQuotes.Replace(s) + "'"
+}
+
+var psQuotes = strings.NewReplacer("'", "''", "\u2018", "\u2018\u2018", "\u2019", "\u2019\u2019",
+	"\u201a", "\u201a\u201a", "\u201b", "\u201b\u201b")
+
 // exeScript prints the executable's associated icon as base64 PNG. The path is
-// passed inside a single-quoted PowerShell string with quotes doubled, so it is
-// data, never code.
+// passed as a quoted PowerShell string, so it is data, never code.
 func exeScript(path string) string {
 	return "Add-Type -AssemblyName System.Drawing; " +
-		"$i=[System.Drawing.Icon]::ExtractAssociatedIcon('" + strings.ReplaceAll(path, "'", "''") + "'); " +
+		"$i=[System.Drawing.Icon]::ExtractAssociatedIcon(" + psQuote(path) + "); " +
 		"$m=New-Object IO.MemoryStream; $i.ToBitmap().Save($m,[Drawing.Imaging.ImageFormat]::Png); " +
 		"[Convert]::ToBase64String($m.ToArray())"
 }
