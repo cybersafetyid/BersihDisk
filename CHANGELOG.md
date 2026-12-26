@@ -10,6 +10,56 @@ each release is tagged `vX.Y.Z`.
 
 [Riwayat versi Bahasa Indonesia →](#catatan-versi-bahasa-indonesia)
 
+## [1.2.0] - 2026-12-26
+
+### Changed
+
+- run every package's tests in CI and release (`64cb659`)
+- check that Windows junction targets survive (`a46d25e`)
+- describe mount protection and cache-only bulk selection (`d74faf1`)
+- upgrade Vite to 6 and clear npm audit findings (`8bc2615`)
+- note that app-data and sync folders are kept whole (`57463d5`)
+- **Requirement:** macOS 12 Monterey or later is now needed (`76fe61c`)
+- check the mount table before touching a folder (`63bae1b`)
+- use the current screen size field (`986acce`)
+- clarify when a network share is scanned (`e961e39`)
+- upgrade to Go 1.26 and Wails 2.17 (`76fe61c`)
+- regenerate the bindings for folder entry risk (`3e2d926`)
+- use an absolute path for the folder child on Windows (`9f76566`)
+- list the drive of the folder child path on Windows (`4e2de41`)
+
+### Fixed
+
+- stop on cancel and report only what was removed (`7b5322e`)
+- never delete into mounted disks or network shares (`8b326d4`)
+- limit bulk selection to regenerable caches (`5c91ceb`)
+- show the risk grade the delete is judged by (`911cb91`)
+- show macOS bundles instead of launching them (`cc1c538`)
+- default every confirmation to Trash (`d87af2d`)
+- restore the chosen app icon on launch (`54d0655`)
+- keep chart colours when filtered and translate leftover labels (`2d3eeed`)
+- recognise project cache folders on Windows (`e9a8cfb`)
+- permanently delete read-only folders such as the Go module cache (`bb0fa8a`)
+- do not measure volumes mounted on the same device twice (`3ba9b44`)
+- stop offering the NuGet settings folder for deletion (`1aa99af`)
+- make the JetBrains cache opt-in because it holds Local History (`fbccb63`)
+- keep Deno localStorage and KV data (`9587ac4`)
+- protect whole app-data and cloud-sync folders (`e03c7ca`)
+- keep linked shell profiles and shared PATH lines (`6391ee1`)
+- quote typographic apostrophes in PowerShell strings (`3fec719`)
+- make the uninstaller delete only its own files (`e7cf707`)
+- select files with spaces in their path in Explorer (`25d1d5c`)
+- skip mount points where the device is unknown (`d8ed729`)
+- leave network shares out unless chosen as a drive (`7f5e42a`)
+- do not report a cancelled download as an error (`7b5e078`)
+- leave a launcher's own-looking script or picture unticked (`a0a801a`)
+- update parent folder sizes after a delete (`6099884`)
+- take only the Go and NuGet files out of shared folders (`f1eb292`)
+- run Windows uninstallers whose path has spaces but no quotes (`33bf5a9`)
+- ask for the risk acknowledgement again when steps change (`fcc9b38`)
+- count files as items, report reveal errors and reject unknown settings (`e58d129`)
+- close the known gaps left by the second audit (`c2a04eb`)
+
 ## [1.1.3] - 2026-10-07
 
 ### Changed
