@@ -648,8 +648,10 @@ func All() []Rule {
 			},
 		},
 		{
-			ID:   CatJetBrains,
-			Icon: IconJetBrains,
+			ID:    CatJetBrains,
+			Icon:  IconJetBrains,
+			OptIn: true,
+			Risk:  safety.Caution, // the IDE's Local History lives here too
 			homePaths: []string{
 				"unix:Library/Caches/JetBrains",
 				// One folder per IDE — never the parent: Toolbox keeps the installed IDEs there.
