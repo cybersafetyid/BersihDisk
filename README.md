@@ -16,8 +16,8 @@ Frees the gigabytes your toolchain leaves behind: `node_modules`, build artifact
 [![forks](https://img.shields.io/github/forks/cybersafetyid/BersihDisk?style=flat-square&color=6ba1ff&label=forks)](https://github.com/cybersafetyid/BersihDisk/forks)
 
 [![platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-1c1c1c?style=flat-square)](#-getting-started)
-[![go](https://img.shields.io/badge/Go-1.23%2B-00ADD8?style=flat-square&logo=go&logoColor=white)](https://go.dev)
-[![wails](https://img.shields.io/badge/Wails-v2.12-B00606?style=flat-square)](https://wails.io)
+[![go](https://img.shields.io/badge/Go-1.26%2B-00ADD8?style=flat-square&logo=go&logoColor=white)](https://go.dev)
+[![wails](https://img.shields.io/badge/Wails-v2.17-B00606?style=flat-square)](https://wails.io)
 [![react](https://img.shields.io/badge/React-18-1f2b3a?style=flat-square&logo=react&logoColor=61DAFB)](https://react.dev)
 [![typescript](https://img.shields.io/badge/TypeScript-4.6-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![vite](https://img.shields.io/badge/Vite-3-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev)
@@ -280,7 +280,7 @@ Grab the latest build for your platform from
 
 | OS                            | File                                            | Install                                            |
 | ----------------------------- | ----------------------------------------------- | -------------------------------------------------- |
-| macOS (Apple Silicon + Intel) | `BersihDisk-vX.Y.Z-macos-universal.dmg`         | open the `.dmg`, drag BersihDisk to _Applications_ |
+| macOS 12+ (Apple Silicon + Intel) | `BersihDisk-vX.Y.Z-macos-universal.dmg`         | open the `.dmg`, drag BersihDisk to _Applications_ |
 | Windows 10/11 (x64)           | `BersihDisk-vX.Y.Z-windows-x86_64-setup.exe`    | run the installer (asks for admin rights)          |
 | Windows, no install           | `BersihDisk-vX.Y.Z-windows-x86_64-portable.zip` | extract and run `BersihDisk.exe`                   |
 | Linux (Debian/Ubuntu, x64)    | `BersihDisk-vX.Y.Z-linux-x86_64.deb`            | `sudo apt install ./BersihDisk-*.deb`              |
@@ -296,7 +296,7 @@ WebKit2GTK 4.1 (`libgtk-3-0 libwebkit2gtk-4.1-0`, installed by the `.deb`).
 
 ### Build from source
 
-Prerequisites: **Go 1.23+**, **Node.js 18+**, **Wails CLI v2.12+**, plus per OS:
+Prerequisites: **Go 1.26+**, **Node.js 18+**, **Wails CLI v2.17+**, plus per OS:
 
 | OS      | Also needed                                                                                                                                     |
 | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -311,11 +311,6 @@ make doctor          # check the toolchain
 make install-deps    # npm install
 make dev             # hot-reload development window
 ```
-
-> **Go ≥ 1.24**: the published `wails` CLI bundles an old `golang.org/x/tools`
-> and aborts on Go's new export data (`internal error: package "…" without types
-was imported`). Build a patched CLI once — `make install-wails-fix` installs it
-> to `~/.local/bin/wails-fixed`, and the Makefile uses it automatically.
 
 ### Package a release build
 
@@ -363,7 +358,6 @@ same script.
 | `make publish-local`                  | upload the artifacts built on this machine (`dist/`) — escape hatch                        |
 | `make install-deps`                   | install frontend dependencies                                                              |
 | `make doctor`                         | verify the toolchain (go, node, wails)                                                     |
-| `make install-wails-fix`              | build the Go ≥ 1.24 compatible Wails CLI                                                   |
 | `make icons`                          | derive `build/appicon.png` + the in-app icon variants from `assets/logo.*`                 |
 | `make clean` / `distclean`            | remove build output / plus `node_modules`                                                  |
 
@@ -589,8 +583,7 @@ highest, and new categories and catalog entries are expected to arrive with test
 
 | Symptom                                                                        | Fix                                                                                            |
 | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
-| `wails dev` dies with `internal error: package "…" without types was imported` | Go ≥ 1.24 vs the published CLI: `make install-wails-fix`                                       |
-| `make: wails: No such file`                                                    | `go install github.com/wailsapp/wails/v2/cmd/wails@v2.12.0`, or use the patched binary         |
+| `make: wails: No such file`                                                    | `go install github.com/wailsapp/wails/v2/cmd/wails@v2.17.4`                                    |
 | macOS blocks the app ("unidentified developer")                                | right-click the app → _Open_, or `xattr -dr com.apple.quarantine /Applications/BersihDisk.app` |
 | Scan misses folders under iCloud / external drives                             | check drive selection; the walk does not follow symlinks or enter network shares                    |
 | A directory that should be cleanable is not listed                             | the content filter rejected it — open an issue with the path and its top-level contents        |

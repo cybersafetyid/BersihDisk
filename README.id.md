@@ -16,8 +16,8 @@ Membersihkan gigabyte yang ditinggalkan toolchain-mu: `node_modules`, build arti
 [![forks](https://img.shields.io/github/forks/cybersafetyid/BersihDisk?style=flat-square&color=6ba1ff&label=forks)](https://github.com/cybersafetyid/BersihDisk/forks)
 
 [![platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-1c1c1c?style=flat-square)](#-mulai-menggunakan)
-[![go](https://img.shields.io/badge/Go-1.23%2B-00ADD8?style=flat-square&logo=go&logoColor=white)](https://go.dev)
-[![wails](https://img.shields.io/badge/Wails-v2.12-B00606?style=flat-square)](https://wails.io)
+[![go](https://img.shields.io/badge/Go-1.26%2B-00ADD8?style=flat-square&logo=go&logoColor=white)](https://go.dev)
+[![wails](https://img.shields.io/badge/Wails-v2.17-B00606?style=flat-square)](https://wails.io)
 [![react](https://img.shields.io/badge/React-18-1f2b3a?style=flat-square&logo=react&logoColor=61DAFB)](https://react.dev)
 [![typescript](https://img.shields.io/badge/TypeScript-4.6-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![vite](https://img.shields.io/badge/Vite-3-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev)
@@ -282,7 +282,7 @@ ditampilkan untuk kamu jalankan sendiri.
 
 | OS                            | Berkas                                          | Pasang                                          |
 | ----------------------------- | ----------------------------------------------- | ----------------------------------------------- |
-| macOS (Apple Silicon + Intel) | `BersihDisk-vX.Y.Z-macos-universal.dmg`         | buka `.dmg`, seret BersihDisk ke _Applications_ |
+| macOS 12+ (Apple Silicon + Intel) | `BersihDisk-vX.Y.Z-macos-universal.dmg`         | buka `.dmg`, seret BersihDisk ke _Applications_ |
 | Windows 10/11 (x64)           | `BersihDisk-vX.Y.Z-windows-x86_64-setup.exe`    | jalankan installer (meminta hak admin)          |
 | Windows, tanpa install        | `BersihDisk-vX.Y.Z-windows-x86_64-portable.zip` | ekstrak lalu jalankan `BersihDisk.exe`          |
 | Linux (Debian/Ubuntu, x64)    | `BersihDisk-vX.Y.Z-linux-x86_64.deb`            | `sudo apt install ./BersihDisk-*.deb`           |
@@ -296,7 +296,7 @@ pembaruan dalam aplikasi tidak dikarantina). Di Windows, SmartScreen bisa
 menampilkan "publisher tidak dikenal": _More info_ → _Run anyway_. Linux butuh
 GTK 3 dan WebKit2GTK 4.1 (`libgtk-3-0 libwebkit2gtk-4.1-0`, otomatis lewat `.deb`).
 
-**Build dari sumber** (butuh Go 1.23+, Node.js 18+, Wails CLI v2.12+):
+**Build dari sumber** (butuh Go 1.26+, Node.js 18+, Wails CLI v2.17+):
 
 ```bash
 git clone https://github.com/cybersafetyid/BersihDisk.git
@@ -315,10 +315,6 @@ tambahan: macOS — Xcode command line tools; Windows — MinGW-w64 gcc, NSIS
 (`choco install nsis`), Git Bash, `make`; Linux —
 `sudo apt install libgtk-3-dev libwebkit2gtk-4.1-dev dpkg-dev`. Di Windows tanpa
 `make`, jalankan `bash scripts/package.sh` dari Git Bash (skrip yang sama).
-
-> **Catatan Go ≥ 1.24**: CLI `wails` resmi gagal mem-parsing export data Go baru.
-> Jalankan `make install-wails-fix` sekali; hasilnya di
-> `~/.local/bin/wails-fixed` dan otomatis dipakai Makefile.
 
 ## 🛠 Target Makefile
 
@@ -346,7 +342,6 @@ Perintah harian lewat `make` (lihat `make help`):
 | `make publish`                      | tag `v<versi>` lalu dorong: GitHub Actions membangun tiga OS dan membuat release         |
 | `make publish-local`                | unggah artefak hasil build mesin ini (`dist/`) — jalur darurat                           |
 | `make install-deps` / `make doctor` | pasang dependensi frontend / cek toolchain                                               |
-| `make install-wails-fix`            | build CLI wails yang kompatibel Go ≥ 1.24                                                |
 | `make clean` / `distclean`          | bersihkan build / + `node_modules`                                                       |
 
 **Versi tidak ada yang di-hardcode**: satu-satunya sumber adalah file **VERSION**,
@@ -527,8 +522,7 @@ datang bersama test-nya.
 
 | Gejala                                                                            | Solusi                                                                                                |
 | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `wails dev` gagal dengan `internal error: package "…" without types was imported` | Go ≥ 1.24 vs CLI resmi: `make install-wails-fix`                                                      |
-| `make: wails: No such file`                                                       | `go install github.com/wailsapp/wails/v2/cmd/wails@v2.12.0` atau pakai hasil `make install-wails-fix` |
+| `make: wails: No such file`                                                       | `go install github.com/wailsapp/wails/v2/cmd/wails@v2.17.4`                                           |
 | macOS menolak aplikasi ("pengembang tidak dikenal")                               | klik kanan → _Buka_, atau `xattr -dr com.apple.quarantine /Applications/BersihDisk.app`               |
 | Scan melewatkan folder di drive eksternal                                         | cek pilihan drive; walking tidak mengikuti symlink dan tidak memasuki share jaringan                                      |
 | Folder yang seharusnya terdeteksi tidak muncul                                    | filter konten menolaknya — buka issue dengan path dan isi level teratasnya                            |

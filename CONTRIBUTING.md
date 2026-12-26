@@ -28,7 +28,7 @@ that is missed) are always treated as high priority.
 
 ### 2. Development setup
 
-Prerequisites: **Go 1.23+**, **Node.js 18+**, and the **Wails CLI v2.12+**.
+Prerequisites: **Go 1.26+**, **Node.js 18+**, and the **Wails CLI v2.17+**.
 
 ```bash
 git clone https://github.com/cybersafetyid/BersihDisk.git
@@ -38,11 +38,10 @@ make install-deps  # npm install for the frontend
 make dev           # hot-reload development window
 ```
 
-`make doctor` prints what is missing. If you are on **Go ≥ 1.24**, the published
-`wails` binary fails to parse Go's new export data; build a patched CLI instead:
+`make doctor` prints what is missing. Install the Wails CLI with:
 
 ```bash
-make install-wails-fix   # writes ~/.local/bin/wails-fixed, Makefile picks it up automatically
+go install github.com/wailsapp/wails/v2/cmd/wails@v2.17.4
 ```
 
 ### 3. Daily commands
@@ -271,9 +270,8 @@ path that you do not want public.
 
 ## Cara berkontribusi (ringkasan Bahasa Indonesia)
 
-1. **Siapkan lingkungan**: butuh Go 1.23+, Node.js 18+, Wails CLI v2.12+.
-   Jalankan `make doctor`; jika memakai Go ≥ 1.24 jalankan
-   `make install-wails-fix`.
+1. **Siapkan lingkungan**: butuh Go 1.26+, Node.js 18+, Wails CLI v2.17+.
+   Jalankan `make doctor` untuk memeriksa toolchain.
 2. **Kode harian**: `make dev` (hot-reload), `make test`, dan `make check`
    (gerbang penuh: fmt, vet, test, build) sebelum push.
 3. **Konvensi**: seluruh kode dan komentar berbahasa Inggris; teks UI tidak

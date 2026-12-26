@@ -34,12 +34,9 @@ NPM           := npm
 GH            := gh
 GIT_PUSH      := git push
 
-# Wails CLI: the published v2.12.0 binary bundles an old golang.org/x/tools and
-# aborts on Go >= 1.24 ("internal error: package ... without types"), so prefer
-# the locally rebuilt CLI from `make install-wails-fix`; fall back to system wails.
+# Wails CLI: the one on PATH, else the one in GOPATH/bin.
 # Override with WAILS=<path> on the command line.
-WAILS_HOME    := $(HOME)/.local/bin/wails-fixed
-WAILS         ?= $(shell test -x $(WAILS_HOME) && echo $(WAILS_HOME) || command -v wails)
+WAILS         ?= $(shell command -v wails || echo "$$($(GO) env GOPATH)/bin/wails")
 
 # Version: from VERSION file (or override with VER=x.y.z on the command line).
 VERSION       := $(shell cat $(VERSION_FILE) 2>/dev/null || echo 0.0.0)
@@ -79,7 +76,7 @@ ICON_VARIANTS := frontend/src/assets/icons
         frontend frontend-dev test test-go test-frontend vet lint fmt tidy \
         check clean distclean bump patch minor major release release-version \
         changelog changelog-preview tag release-notes publish publish-local \
-        install-deps install-wails-fix doctor icons
+        install-deps doctor icons
 
 # =============================================================================
 # Run & Development
@@ -390,21 +387,7 @@ doctor:
 	@$(NPM) --version || echo "✘ npm missing"
 	@echo "Wails CLI : $(WAILS)"
 	@$(WAILS) version 2>/dev/null | head -1
-	@test "$(WAILS)" = "$(WAILS_HOME)" || \
-		echo "⚠ Using system wails; it fails on Go >= 1.24 — run: make install-wails-fix"
 	@uname -sm
-
-## install-wails-fix: rebuild the Go>=1.24-compatible Wails CLI into $(HOME)/.local/bin
-install-wails-fix:
-	@echo "▶ Building patched wails CLI (x/tools latest)..."
-	@dir=$$(mktemp -d) && cd $$dir && \
-	printf 'module wclifix\n\ngo 1.23.0\n' > go.mod && \
-	$(GO) get github.com/wailsapp/wails/v2/cmd/wails@v2.12.0 && \
-	$(GO) get golang.org/x/tools@latest && \
-	mkdir -p $$(dirname $(WAILS_HOME)) && \
-	$(GO) build -o $(WAILS_HOME) github.com/wailsapp/wails/v2/cmd/wails && \
-	rm -rf $$dir
-	@echo "✔ Installed: $(WAILS_HOME)"
 
 # =============================================================================
 # Help
