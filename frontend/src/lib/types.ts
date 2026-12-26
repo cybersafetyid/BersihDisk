@@ -168,6 +168,8 @@ export interface DeleteResult {
   failed: number;
   bytes: number;
   failures: FailureItem[];
+  /** Paths that are really gone; a cancelled run leaves others untouched. */
+  deleted: string[];
   duration: number;
 }
 
