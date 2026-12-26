@@ -10,6 +10,7 @@ const id = {
     loadingSubtitle: "Mendeteksi drive sistem dan kategori pembersihan…",
   },
   common: {
+    clear: "Hapus pencarian",
     cancel: "Batalkan",
     close: "Tutup",
     back: "Kembali",
