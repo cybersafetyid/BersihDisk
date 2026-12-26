@@ -498,7 +498,7 @@ const en = {
     },
     terraform: { name: "Terraform & Plugins", desc: "Provider cache and .terraform folders" },
     nuget: { name: ".NET NuGet Cache", desc: "NuGet packages that restore can bring back" },
-    jetbrains: { name: "JetBrains Cache", desc: "IDE index caches for IntelliJ, PyCharm, WebStorm, PhpStorm" },
+    jetbrains: { name: "JetBrains Cache", desc: "IDE index caches for IntelliJ, PyCharm, WebStorm, PhpStorm", risk: "Also erases the IDE's Local History, which cannot be restored" },
     webbuild: {
       name: "Frontend Build Cache",
       desc: ".next, .nuxt, .turbo, .vite, .parcel-cache, coverage, storybook-static",

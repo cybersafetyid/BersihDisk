@@ -499,7 +499,7 @@ const id = {
     },
     terraform: { name: "Terraform & Plugins", desc: "Provider cache dan folder .terraform" },
     nuget: { name: ".NET NuGet Cache", desc: "Paket NuGet yang bisa dipulihkan lewat restore" },
-    jetbrains: { name: "JetBrains Cache", desc: "Cache indeks IDE IntelliJ, PyCharm, WebStorm, PhpStorm" },
+    jetbrains: { name: "JetBrains Cache", desc: "Cache indeks IDE IntelliJ, PyCharm, WebStorm, PhpStorm", risk: "Ikut menghapus Local History milik IDE, yang tidak bisa dipulihkan" },
     webbuild: {
       name: "Frontend Build Cache",
       desc: ".next, .nuxt, .turbo, .vite, .parcel-cache, coverage, storybook-static",
