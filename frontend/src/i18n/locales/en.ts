@@ -293,6 +293,8 @@ const en = {
     uninstall: "Uninstall",
   },
   analyze: {
+    selectCache: "Select caches",
+    selectLargeCache: "Caches ≥ 100 MB",
     title: "Scan a drive",
     badge: "Disk Capacity Visualizer",
     lead: "See what actually fills a drive — its biggest folders and files, largest first. Open them, reveal them, or delete what you no longer need; sensitive locations are flagged before you can touch them.",

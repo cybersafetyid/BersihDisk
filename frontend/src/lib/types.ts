@@ -81,6 +81,8 @@ export interface AnalyzeEntry {
   reasons?: string[];
   /** A virtual/pseudo folder or the OS trash: listed but not measured. */
   skipped?: boolean;
+  /** Regenerable cache; bulk selection ticks nothing else. */
+  cache?: boolean;
 }
 
 export interface AnalyzeResult {
