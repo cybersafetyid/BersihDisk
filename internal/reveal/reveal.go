@@ -26,7 +26,7 @@ func Open(path string) error {
 	var cmd *exec.Cmd
 	switch runtime.GOOS {
 	case "darwin":
-		if st.IsDir() {
+		if st.IsDir() && !isBundle(path) {
 			cmd = exec.Command("open", path)
 		} else {
 			cmd = exec.Command("open", "-R", path)
@@ -53,6 +53,16 @@ func Open(path string) error {
 	}
 	go func() { _ = cmd.Wait() }()
 	return nil
+}
+
+// isBundle reports whether a macOS folder is a package that "open" would run
+// (an app, an installer) instead of showing.
+func isBundle(path string) bool {
+	switch strings.ToLower(filepath.Ext(path)) {
+	case ".app", ".pkg", ".mpkg", ".prefpane", ".workflow", ".plugin", ".bundle":
+		return true
+	}
+	return false
 }
 
 // Launch hands a downloaded file to the operating system so it can be installed:
