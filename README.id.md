@@ -127,12 +127,12 @@ unggah data.
 - **Engine dua fase** — fase _cari_ (walking directory tree dengan skip-list proteksi folder sistem) lalu fase _ukur_ (menghitung ukuran secara concurrent), dengan progress live dan batal
 - **Filter konten cerdas** — folder `build`/`target`/`bin`/`obj` generik hanya dihitung artefak jika isinya bukan kode sumber
 - **Telusuri isi folder** — hasil scan bisa dibuka isinya (lazy, ukuran tiap anak dihitung paralel) sehingga file/folder di dalamnya dipilih satu per satu; anak dari folder yang ikut terpilih tidak dihitung ganda
-- **Peta pemakaian drive** — mode _Pindai drive_ mengukur seluruh isi drive dari yang terbesar dan menampilkannya sebagai diagram matahari gaya DaisyDisk yang bisa di-hover dan ditelusuri; tiap entri tetap membawa tingkat risikonya, jadi folder sistem, home, atau kredensial ditandai — atau dikunci — sebelum bisa dipilih
+- **Peta pemakaian drive** — mode _Pindai drive_ mengukur seluruh isi drive dari yang terbesar dan menampilkannya sebagai diagram matahari gaya DaisyDisk yang bisa di-hover dan ditelusuri; tiap entri tetap membawa tingkat risikonya, jadi folder sistem, home, atau kredensial ditandai — atau dikunci — sebelum bisa dipilih. Pemilihan massal di sana hanya mencentang cache yang bisa dibuat ulang
 
 **Keamanan** — lihat [Keamanan](#-keamanan)
 
 - **Tingkat risiko** — tiap hasil _aman_, _hati-hati_, _berbahaya_, atau _dilindungi_, lengkap dengan alasannya; hasil berisiko tidak pernah tercentang otomatis dan butuh centang "Saya mengerti"
-- **Penjaga keras** — folder home, folder data pribadi, kredensial (`~/.ssh`, `~/.aws`, …), dan pohon sistem operasi tidak bisa dihapus, dan dicek ulang di dalam deleter
+- **Penjaga keras** — folder home, folder data pribadi, kredensial (`~/.ssh`, `~/.aws`, …), dan pohon sistem operasi tidak bisa dihapus, dan dicek ulang di dalam deleter. Disk dan share jaringan yang terpasang tidak pernah dihapus, di mana pun dipasang
 - **Pemeriksaan konteks** — `node_modules` di dalam bundle aplikasi, ekstensi editor, `nvm`/`pyenv`, atau folder `lib/` global berstatus berbahaya; yang tanpa `package.json` di sebelahnya berstatus hati-hati
 
 **Uninstall** — lihat [Uninstaller](#-uninstaller)
