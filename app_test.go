@@ -21,12 +21,17 @@ func appWith(items ...scanner.Item) *App {
 }
 
 func TestVetDeleteEnforcesTheAssessment(t *testing.T) {
+	// A child is graded on its own, so its path must be absolute on every OS.
+	cache, err := filepath.Abs("/p/cache")
+	if err != nil {
+		t.Fatal(err)
+	}
 	a := appWith(
 		scanner.Item{Path: "/p/safe", Level: safety.Safe},
 		scanner.Item{Path: "/p/warn", Level: safety.Caution},
 		scanner.Item{Path: "/p/danger", Level: safety.Danger},
 		scanner.Item{Path: "/p/blocked", Level: safety.Blocked, Reasons: []string{"credentials"}},
-		scanner.Item{Path: "/p/cache", Level: safety.Safe, KeepRoot: true},
+		scanner.Item{Path: cache, Level: safety.Safe, KeepRoot: true},
 	)
 
 	// Safe items go through in the requested mode.
@@ -58,7 +63,7 @@ func TestVetDeleteEnforcesTheAssessment(t *testing.T) {
 	}
 
 	// KeepRoot survives only for the container itself, not for a child inside it.
-	items, _, _ = a.vetDelete(DeleteRequest{Paths: []string{"/p/cache", "/p/cache/sub"}})
+	items, _, _ = a.vetDelete(DeleteRequest{Paths: []string{cache, filepath.Join(cache, "sub")}})
 	if !items[0].KeepRoot || items[1].KeepRoot {
 		t.Errorf("keepRoot flags = %v %v", items[0].KeepRoot, items[1].KeepRoot)
 	}
