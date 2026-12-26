@@ -52,7 +52,7 @@ func (winApps) List(_ context.Context, h Host) ([]Installed, error) {
 	var pkgs []Installed
 	for _, a := range apps {
 		rec := Recipe{
-			Commands: []Command{{Raw: uninstallLine(a), Label: uninstallLine(a)}},
+			Commands: []Command{{Raw: uninstallLine(a), Label: uninstallLine(a), Until: a.Key}},
 			Registry: []string{a.Key}, // left behind by an uninstaller that forgot to clean up
 		}
 		// Under Program Files the vendor's uninstaller owns the folder; the guard

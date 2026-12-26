@@ -55,6 +55,9 @@ type Command struct {
 	Label      string
 	NeedsAdmin bool
 	Optional   bool // shown but not pre-selected
+	// Until is the registry key the uninstaller removes. Some uninstallers
+	// return before they finish, so the run waits for it.
+	Until string
 }
 
 // Residue is one location an application leaves behind. Spec may hold ~, {ENV}
@@ -104,6 +107,8 @@ type Step struct {
 	profile profileJob
 	key     string
 	entries []string
+
+	until string // see Command.Until
 }
 
 // Plan is what uninstalling one package would do.

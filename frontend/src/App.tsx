@@ -26,9 +26,9 @@ import { useI18n } from "./i18n/i18n";
 import { formatSize, formatNumber } from "./lib/format";
 import { iconBase64 } from "./lib/appIcons";
 import { isInside } from "./lib/paths";
-import { itemFor } from "./lib/risk";
+import { itemFor, needsAck, worse } from "./lib/risk";
 import * as api from "./backend";
-import type { DriveUI, CategoryUI, ScanItem, ScanResult, ScanProgress, DeleteProgress } from "./lib/types";
+import type { DriveUI, CategoryUI, EntryInfo, ScanItem, ScanResult, ScanProgress, DeleteProgress } from "./lib/types";
 
 /** Totals as the scanner computes them: an item nested in another is counted once. */
 function tally(items: ScanItem[]): Pick<ScanResult, "items" | "totalBytes" | "itemCount"> {
@@ -141,6 +141,31 @@ export default function App() {
     api.appIconSupported().then(setIconSupported).catch(() => setIconSupported(false));
   }, [notify, t]);
 
+  // Disks come and go while the app is open: look again when the window gets
+  // focus, and every few seconds on the drive selection screen.
+  useEffect(() => {
+    const refresh = () => {
+      if (document.visibilityState !== "visible") return;
+      // An empty list means detection failed; keep what is shown.
+      api.detectDrives().then((d) => d.length > 0 && setDrives(d)).catch(() => {});
+    };
+    window.addEventListener("focus", refresh);
+    const timer = stage === "select" ? window.setInterval(refresh, 5000) : undefined;
+    return () => {
+      window.removeEventListener("focus", refresh);
+      window.clearInterval(timer);
+    };
+  }, [stage]);
+
+  // A drive that is gone must not stay selected.
+  useEffect(() => {
+    if (drives.length === 0) return;
+    setSelectedDrives((prev) => {
+      const next = new Set([...prev].filter((m) => drives.some((d) => d.mountPoint === m)));
+      return next.size === prev.size ? prev : next;
+    });
+  }, [drives]);
+
   // The OS forgets a runtime icon when the app quits: put the chosen one back.
   useEffect(() => {
     if (!iconSupported || settings.icon === "default") return;
@@ -236,7 +261,14 @@ export default function App() {
   // opened — so an arbitrary selection can be totalled and a delete can report
   // what it actually freed.
   const [knownSizes, setKnownSizes] = useState<Map<string, number>>(new Map());
-  const registerSizes = useCallback((entries: { path: string; size: number }[]) => {
+  // Risk of opened entries that is their own, on top of the item they sit in.
+  const [entryRisks, setEntryRisks] = useState<Map<string, EntryInfo>>(new Map());
+  const registerSizes = useCallback((entries: EntryInfo[]) => {
+    setEntryRisks((prev) => {
+      const next = new Map(prev);
+      for (const e of entries) next.set(e.path, e);
+      return next;
+    });
     setKnownSizes((prev) => {
       const next = new Map(prev);
       for (const e of entries) next.set(e.path, e.size);
@@ -262,12 +294,17 @@ export default function App() {
     const out: RiskEntry[] = [];
     for (const path of selectedItems) {
       const it = itemFor(result.items, path);
-      if (!it || (it.level !== "caution" && it.level !== "danger")) continue;
+      if (!it) continue;
+      // The stricter of the item's risk and the entry's own, as the backend judges it.
+      const own = path === it.path ? undefined : entryRisks.get(path);
+      const stricter = own?.level && worse(it.level, own.level) !== it.level;
+      const level = stricter ? own.level! : it.level;
+      if (!needsAck(level)) continue;
       const note = t(`categories.${it.category}.risk`);
-      out.push({ path, level: it.level, reasons: it.reasons, note: note !== `categories.${it.category}.risk` ? note : undefined });
+      out.push({ path, level, reasons: stricter ? own.reasons : it.reasons, note: note !== `categories.${it.category}.risk` ? note : undefined });
     }
     return out;
-  }, [result, selectedItems, t]);
+  }, [result, selectedItems, entryRisks, t]);
 
   // Open the shared confirmation for the cleaner's selection.
   const openCleanConfirm = () => {

@@ -7,6 +7,7 @@ import (
 	"path/filepath"
 	"sort"
 
+	"bersihdisk/internal/safety"
 	"bersihdisk/internal/scanner"
 )
 
@@ -17,6 +18,10 @@ type Entry struct {
 	IsDir  bool   `json:"isDir"`
 	IsLink bool   `json:"isLink"` // a symlink: deleting it frees nothing
 	Size   int64  `json:"size"`   // bytes; for a directory, its whole subtree
+	// Level and Reasons are the entry's own risk, which can be stricter than that
+	// of the scan result it was opened from.
+	Level   safety.Level `json:"level"`
+	Reasons []string     `json:"reasons,omitempty"`
 }
 
 // List returns the children of dir, largest first. Directory sizes are measured
@@ -52,6 +57,14 @@ func List(dir string) ([]Entry, error) {
 		for i, slot := range dirSlots {
 			out[slot].Size = sizes[i]
 		}
+	}
+
+	paths := make([]string, len(out))
+	for i := range out {
+		paths[i] = out[i].Path
+	}
+	for i, a := range safety.AssessBatch(paths) {
+		out[i].Level, out[i].Reasons = a.Level, a.Reasons
 	}
 
 	sort.Slice(out, func(i, j int) bool {

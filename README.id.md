@@ -214,12 +214,13 @@ memilih satu entri membuka **rencananya** — tidak ada yang dijalankan dari daf
 sebelum kamu konfirmasi:
 
 1. **Perintah** — uninstall bawaan. Bila gagal, proses berhenti: sisa dari tool yang
-   menolak dicopot tidak pernah dihapus.
+   menolak dicopot tidak pernah dihapus. Di Windows, proses juga menunggu sampai
+   uninstaller benar-benar selesai menghapus aplikasinya, paling lama lima menit.
 2. **File & folder** — cache, data, konfigurasi; default dipindah ke Tempat Sampah.
    Lokasi yang ditemukan lewat pengenal pasti (bundle ID, folder milik tool)
    tercentang dari awal; tebakan berbasis nama, file konfigurasi yang mungkin berisi
    token, dan apa pun yang mungkin hasil kerjamu (`~/go/src`, Xcode Archives, volume
-   Docker) **tidak dicentang** dan diberi peringatan.
+   Docker, pengaturan dan ekstensi VS Code serta Cursor) **tidak dicentang** dan diberi peringatan.
 3. **Konfigurasi shell** — baris persis yang ditambahkan installer ke `~/.zshrc`,
    `~/.bashrc`, `~/.profile`, konfigurasi fish, dan sejenisnya (`. "$HOME/.cargo/env"`,
    `export NVM_DIR=…`, blok `# >>> conda initialize >>>`). Berkas dicadangkan di
@@ -468,7 +469,7 @@ Tetap berlaku sejak awal:
 
 - Scan **tidak pernah** menghapus; penghapusan hanya menerima path eksplisit hasil scan
 - Skip-list menjauhkan walker dari lokasi sistem: `.Trash`, `$Recycle.Bin`, `System Volume Information`, `Windows`, `Program Files`, `Library`, `/usr`, `/etc`, dll.
-- Tidak mengikuti symlink. Disk lokal yang terpasang di dalam drive pilihan ikut dicari; share jaringan tidak, kecuali share itu tampil sebagai drive dan Anda pilih
+- Tidak mengikuti symlink. Disk lokal yang terpasang di dalam drive pilihan ikut dicari; share jaringan tidak, kecuali share itu tampil sebagai drive dan Anda pilih (berlaku juga di analyzer)
 - Nama folder generik (`build`, `target`, `bin`, `coverage`) wajib lolos filter konten
 - Mode permanen disertai modal peringatan merah + konfirmasi ganda
 - Kategori yang perlu unduh ulang besar atau tidak bisa dipulihkan bersifat opt-in

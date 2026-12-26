@@ -428,12 +428,18 @@ func (a *App) CancelAnalyze() {
 func (a *App) vetDelete(req DeleteRequest) (items []deleter.Item, denied []deleter.Failure, mode string) {
 	worst := safety.Safe
 	mounts := a.knownMounts()
+	// A child picked inside a result is graded again: it can be riskier than the
+	// folder that was scanned, or be protected on its own.
+	own := safety.AssessBatch(req.Paths)
 	for i, p := range req.Paths {
 		if !withinDrive(p, mounts) {
 			denied = append(denied, deleter.Failure{Path: p, Message: "outside a detected drive"})
 			continue
 		}
 		it, ok := a.itemFor(p)
+		if ok && filepath.Clean(p) != filepath.Clean(it.Path) && safety.Worse(it.Level, own[i].Level) != it.Level {
+			it.Level, it.Reasons = own[i].Level, own[i].Reasons
+		}
 		switch {
 		case !ok:
 			denied = append(denied, deleter.Failure{Path: p, Message: "not part of the scan result"})
