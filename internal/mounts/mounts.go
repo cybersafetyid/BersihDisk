@@ -8,6 +8,28 @@ import (
 	"unicode/utf16"
 )
 
+// networkFS are the Linux filesystem types that live on another machine.
+var networkFS = map[string]bool{
+	"nfs": true, "nfs4": true, "cifs": true, "smb3": true, "smbfs": true, "afs": true,
+	"ncpfs": true, "ceph": true, "glusterfs": true, "davfs": true,
+	"fuse.sshfs": true, "fuse.rclone": true, "fuse.davfs": true, "fuse.glusterfs": true,
+	"fuse.s3fs": true,
+}
+
+// parseNetworkMountinfo is parseMountinfo limited to network filesystems. The
+// type is the first field after the " - " separator.
+func parseNetworkMountinfo(content string) []string {
+	var out []string
+	for _, line := range strings.Split(content, "\n") {
+		before, after, ok := strings.Cut(line, " - ")
+		f, t := strings.Fields(before), strings.Fields(after)
+		if ok && len(f) >= 5 && len(t) >= 1 && networkFS[t[0]] {
+			out = append(out, unescape(f[4]))
+		}
+	}
+	return out
+}
+
 // splitMultiString splits the NUL-separated, doubly-terminated UTF-16 list
 // Windows returns.
 func splitMultiString(b []uint16) []string {

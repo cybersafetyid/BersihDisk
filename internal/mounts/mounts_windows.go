@@ -25,3 +25,7 @@ func List() []string {
 		}
 	}
 }
+
+// Network returns nothing: a mapped share is a drive of its own, which a walk of
+// another drive never enters.
+func Network() []string { return nil }

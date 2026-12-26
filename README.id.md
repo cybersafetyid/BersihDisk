@@ -473,7 +473,7 @@ Tetap berlaku sejak awal:
 
 - Scan **tidak pernah** menghapus; penghapusan hanya menerima path eksplisit hasil scan
 - Skip-list menjauhkan walker dari lokasi sistem: `.Trash`, `$Recycle.Bin`, `System Volume Information`, `Windows`, `Program Files`, `Library`, `/usr`, `/etc`, dll.
-- Tidak mengikuti symlink (walk tidak menyeberang mount/symlink)
+- Tidak mengikuti symlink. Disk lokal yang terpasang di dalam drive pilihan ikut dicari; share jaringan tidak, kecuali share itu sendiri yang dipilih
 - Nama folder generik (`build`, `target`, `bin`, `coverage`) wajib lolos filter konten
 - Mode permanen disertai modal peringatan merah + konfirmasi ganda
 - Kategori yang perlu unduh ulang besar atau tidak bisa dipulihkan bersifat opt-in
@@ -530,7 +530,7 @@ datang bersama test-nya.
 | `wails dev` gagal dengan `internal error: package "…" without types was imported` | Go ≥ 1.24 vs CLI resmi: `make install-wails-fix`                                                      |
 | `make: wails: No such file`                                                       | `go install github.com/wailsapp/wails/v2/cmd/wails@v2.12.0` atau pakai hasil `make install-wails-fix` |
 | macOS menolak aplikasi ("pengembang tidak dikenal")                               | klik kanan → _Buka_, atau `xattr -dr com.apple.quarantine /Applications/BersihDisk.app`               |
-| Scan melewatkan folder di drive eksternal                                         | cek pilihan drive; walking tidak menyeberang batas mount/symlink                                      |
+| Scan melewatkan folder di drive eksternal                                         | cek pilihan drive; walking tidak mengikuti symlink dan tidak memasuki share jaringan                                      |
 | Folder yang seharusnya terdeteksi tidak muncul                                    | filter konten menolaknya — buka issue dengan path dan isi level teratasnya                            |
 | Port 34115 sudah dipakai                                                          | instance `wails dev` lain memegangnya; hentikan atau ganti port dev server                            |
 
