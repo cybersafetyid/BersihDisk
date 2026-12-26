@@ -134,8 +134,10 @@ export function AnalyzePage({ drives, refreshKey, onNotify, onReveal, onDelete }
       return n;
     });
 
-  const safePaths = useMemo(
-    () => (current ? current.entries.filter((e) => e.level === "safe").map((e) => e.path) : []),
+  // Bulk selection ticks regenerable cache only: "safe" just means unprotected,
+  // which also covers documents and source code.
+  const cachePaths = useMemo(
+    () => (current ? current.entries.filter((e) => e.cache && e.level === "safe").map((e) => e.path) : []),
     [current],
   );
   const largePaths = useMemo(
@@ -406,14 +408,14 @@ export function AnalyzePage({ drives, refreshKey, onNotify, onReveal, onDelete }
                         onClick={() => selectMany(largePaths, true)}
                         disabled={largePaths.length === 0}
                       >
-                        {t("results.selectLarge")}
+                        {t("analyze.selectLargeCache")}
                       </button>
                       <button
                         className="btn btn-ghost btn-small"
-                        onClick={() => selectMany(safePaths, true)}
-                        disabled={safePaths.length === 0}
+                        onClick={() => selectMany(cachePaths, true)}
+                        disabled={cachePaths.length === 0}
                       >
-                        {t("results.selectAll")}
+                        {t("analyze.selectCache")}
                       </button>
                       <button
                         className="btn btn-ghost btn-small"

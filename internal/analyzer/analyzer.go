@@ -22,6 +22,7 @@ import (
 	"sync/atomic"
 	"time"
 
+	"bersihdisk/internal/rules"
 	"bersihdisk/internal/safety"
 	"bersihdisk/internal/scanner"
 )
@@ -40,6 +41,8 @@ type Entry struct {
 	// Skipped marks a directory that was intentionally not walked (virtual or
 	// pseudo filesystem, or the OS trash); its size is unknown and reported as 0.
 	Skipped bool `json:"skipped,omitempty"`
+	// Cache marks regenerable cache, the only thing bulk selection may tick.
+	Cache bool `json:"cache,omitempty"`
 }
 
 // Result is the analyzed listing of one directory.
@@ -220,7 +223,12 @@ func (a *Analyzer) List(dir string) (Result, error) {
 		paths[i] = res.Entries[i].Path
 	}
 	assessments := safety.AssessBatch(paths)
+	home, _ := os.UserHomeDir()
+	caches := rules.NewCacheMatcher(home)
 	for i := range res.Entries {
+		if e := &res.Entries[i]; !e.IsLink && !e.Skipped {
+			e.Cache = caches.Match(e.Path)
+		}
 		res.Entries[i].Level = assessments[i].Level
 		res.Entries[i].Reasons = assessments[i].Reasons
 		if res.Entries[i].Level == "" {

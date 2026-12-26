@@ -294,6 +294,8 @@ const id = {
     uninstall: "Uninstall",
   },
   analyze: {
+    selectCache: "Pilih cache",
+    selectLargeCache: "Cache ≥ 100 MB",
     title: "Pindai drive",
     badge: "Peta Kapasitas Disk",
     lead: "Lihat apa yang sebenarnya memenuhi sebuah drive — folder dan file terbesarnya, dari yang paling besar. Buka, tampilkan di Finder, atau hapus yang sudah tidak diperlukan; lokasi sensitif ditandai sebelum bisa disentuh.",
