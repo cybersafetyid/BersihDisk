@@ -65,12 +65,13 @@ func (m *CacheMatcher) Match(path string) bool {
 // isProjectCache reports whether path is itself a build or dependency folder of
 // a real project: the name, the content filter and the project marker all agree.
 func (m *CacheMatcher) isProjectCache(path string) bool {
-	slash := foldPath(filepath.ToSlash(path))
+	// Slashes are converted last: foldPath cleans them back on Windows.
+	slash := filepath.ToSlash(foldPath(path))
 	name := filepath.Base(path)
 	for i := range m.rules {
 		r := &m.rules[i]
 		for _, pattern := range r.dirNames {
-			if !strings.HasSuffix(slash, "/"+foldPath(pattern)) {
+			if !strings.HasSuffix(slash, "/"+filepath.ToSlash(foldPath(pattern))) {
 				continue
 			}
 			if f := r.ContentFilterFor(name); f != nil {
