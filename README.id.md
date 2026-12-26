@@ -473,7 +473,7 @@ Tetap berlaku sejak awal:
 
 - Scan **tidak pernah** menghapus; penghapusan hanya menerima path eksplisit hasil scan
 - Skip-list menjauhkan walker dari lokasi sistem: `.Trash`, `$Recycle.Bin`, `System Volume Information`, `Windows`, `Program Files`, `Library`, `/usr`, `/etc`, dll.
-- Tidak mengikuti symlink. Disk lokal yang terpasang di dalam drive pilihan ikut dicari; share jaringan tidak, kecuali share itu sendiri yang dipilih
+- Tidak mengikuti symlink. Disk lokal yang terpasang di dalam drive pilihan ikut dicari; share jaringan tidak, kecuali share itu tampil sebagai drive dan Anda pilih
 - Nama folder generik (`build`, `target`, `bin`, `coverage`) wajib lolos filter konten
 - Mode permanen disertai modal peringatan merah + konfirmasi ganda
 - Kategori yang perlu unduh ulang besar atau tidak bisa dipulihkan bersifat opt-in
