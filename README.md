@@ -124,12 +124,12 @@ animated. No accounts, no server, no upload.
 - **Two-phase engine** — a _find_ phase walking the tree with a system-folder skip-list, then a _measure_ phase sizing candidates concurrently, with live progress and cancellation
 - **Content-aware matching** — generic `build/`, `target/`, `bin/`, `obj/` folders only count as artifacts when their contents prove it, so source trees are never matched
 - **Folder browser** — open any scan result to see its children (sizes computed in parallel, lazily) and pick individual entries; children inside a selected folder are not double-counted
-- **Drive usage map** — a _Scan drive_ mode sizes a whole drive's children, largest first, and draws them as a DaisyDisk-style sunburst you can hover and drill into; every entry keeps its risk grade, so a system, home or credentials folder is flagged — or blocked — before it can be selected
+- **Drive usage map** — a _Scan drive_ mode sizes a whole drive's children, largest first, and draws them as a DaisyDisk-style sunburst you can hover and drill into; every entry keeps its risk grade, so a system, home or credentials folder is flagged — or blocked — before it can be selected. Bulk selection there ticks regenerable caches only
 
 **Safety** — see [Safety](#-safety)
 
 - **Risk grading** — every result is _safe_, _caution_, _danger_ or _protected_, with the reason in plain words; risky results are never ticked automatically and need an "I understand" acknowledgement
-- **Hard guard** — home folder, personal data folders, credentials (`~/.ssh`, `~/.aws`, …) and operating-system trees can never be deleted, enforced again inside the deleter
+- **Hard guard** — home folder, personal data folders, credentials (`~/.ssh`, `~/.aws`, …) and operating-system trees can never be deleted, enforced again inside the deleter. Mounted disks and network shares are never deleted, wherever they are mounted
 - **Context checks** — a `node_modules` inside an app bundle, an editor extension, `nvm`/`pyenv`, or a global `lib/` folder is danger; one without a `package.json` beside it is caution
 
 **Uninstall** — see [Uninstaller](#-uninstaller)
