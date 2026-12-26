@@ -10,7 +10,7 @@ import { Sunburst, paletteColor, type Ring } from "./Sunburst";
 import { pruneRings } from "./prune";
 import type { RiskEntry } from "../results/ConfirmModal";
 import { formatSize, formatNumber, formatPercent, shortPath } from "../lib/format";
-import { isInside } from "../lib/paths";
+import { coveredByAncestor, hasSelectedBelow, isInside } from "../lib/paths";
 import * as api from "../backend";
 import { useI18n } from "../i18n/i18n";
 import type { AnalyzeEntry, AnalyzeProgress, DriveUI, Level } from "../lib/types";
@@ -24,6 +24,8 @@ interface Known {
 
 interface Props {
   drives: DriveUI[];
+  /** False while another tab is shown: the page stays mounted to keep its results. */
+  active: boolean;
   /** Bumped after a delete so the current folder is re-measured. */
   refreshKey: number;
   /** Paths the last delete removed. */
@@ -36,7 +38,7 @@ interface Props {
 const LIST_CAP = 150;
 const baseName = (p: string) => p.split(/[\\/]/).filter(Boolean).pop() ?? p;
 
-export function AnalyzePage({ drives, refreshKey, removed, onNotify, onReveal, onDelete }: Props) {
+export function AnalyzePage({ drives, active, refreshKey, removed, onNotify, onReveal, onDelete }: Props) {
   const { t, p } = useI18n();
 
   const [drive, setDrive] = useState<string | null>(null);
@@ -62,7 +64,7 @@ export function AnalyzePage({ drives, refreshKey, removed, onNotify, onReveal, o
     setRings((rs) => rs.slice(0, truncateTo));
     setError(null);
     setAnalyzing(true);
-    setProgress({ path, dirs: 0, total: 0 });
+    setProgress({ path, dirs: 0, total: 0, bytes: 0 });
     api.startAnalyze(path).catch((e) => {
       setAnalyzing(false);
       setError(String(e));
@@ -83,7 +85,7 @@ export function AnalyzePage({ drives, refreshKey, removed, onNotify, onReveal, o
         onNotify(t("analyze.failed"), res.error, "error");
         return;
       }
-      const ring: Ring = { path: res.path, totalBytes: res.totalBytes, entries: res.entries, partial: res.partial };
+      const ring: Ring = { path: res.path, totalBytes: res.totalBytes, entries: res.entries, partial: res.partial, denied: res.denied };
       setRings((rs) => [...rs.slice(0, want.truncateTo), ring]);
       // Remember sizes and risk levels for the selection maths and confirmation.
       setKnown((prev) => {
@@ -109,11 +111,13 @@ export function AnalyzePage({ drives, refreshKey, removed, onNotify, onReveal, o
     else navigate(rs[rs.length - 1].path, rs.length - 1);
   }, [refreshKey, removed, known, navigate]);
 
-  const chooseDrive = (mount: string) => {
+  const chooseDrive = async (mount: string) => {
     setDrive(mount);
     setSelected(new Set());
     setKnown(new Map());
     setRings([]);
+    // A drive chosen (or rescanned) by hand is measured again from scratch.
+    await api.clearAnalyzeCache().catch(() => {});
     navigate(mount, 0);
   };
 
@@ -127,6 +131,8 @@ export function AnalyzePage({ drives, refreshKey, removed, onNotify, onReveal, o
     // A blocked location can never be deleted, and a skipped one was never
     // measured (its size is unknown), so neither is selectable.
     if (entry.level === "blocked" || entry.skipped) return;
+    // Inside a selected folder: it goes with that folder.
+    if (coveredByAncestor(selected, entry.path)) return;
     setSelected((s) => {
       const n = new Set(s);
       n.has(entry.path) ? n.delete(entry.path) : n.add(entry.path);
@@ -178,6 +184,14 @@ export function AnalyzePage({ drives, refreshKey, removed, onNotify, onReveal, o
 
   const riskyCount = current ? current.entries.filter((e) => e.level === "caution" || e.level === "danger").length : 0;
   const blockedCount = current ? current.entries.filter((e) => e.level === "blocked").length : 0;
+
+  // At the top of a drive: how far the walk is, and what the listing cannot show.
+  const info = drives.find((d) => d.mountPoint === drive);
+  const percent = info && progress && progress.path && rings.length === 0 && info.usedBytes > 0
+    ? Math.min(99, (progress.bytes / info.usedBytes) * 100)
+    : null;
+  const unseen = info && current && rings.length === 1 && !current.partial ? info.usedBytes - current.totalBytes : 0;
+  const denied = rings.length === 1 ? (current?.denied ?? 0) : 0;
 
   const requestDelete = () => {
     if (deletePaths.length === 0) return;
@@ -312,6 +326,14 @@ export function AnalyzePage({ drives, refreshKey, removed, onNotify, onReveal, o
                   <span>{t("analyze.goUp")}</span>
                 </button>
               )}
+              <button
+                className="btn btn-ghost btn-small"
+                onClick={() => chooseDrive(drive)}
+                disabled={analyzing}
+              >
+                <Icon name="refresh" size={13} />
+                <span>{t("analyze.rescan")}</span>
+              </button>
               <span className="crumb-status">
                 {analyzing
                   ? t("analyze.working")
@@ -448,6 +470,13 @@ export function AnalyzePage({ drives, refreshKey, removed, onNotify, onReveal, o
                   </div>
                 )}
 
+                {(unseen > 1e9 || denied > 0) && (
+                  <p className="analyze-note">
+                    {unseen > 1e9 && <span>{t("analyze.unseen", { size: formatSize(unseen) })} </span>}
+                    {denied > 0 && <span>{t("analyze.denied", { count: formatNumber(denied) })}</span>}
+                  </p>
+                )}
+
                 <div className="analyze-list">
                   {current.entries.length === 0 && <p className="results-empty">{t("analyze.empty")}</p>}
                   {current.entries.length > 0 && filteredEntries.length === 0 && (
@@ -459,7 +488,9 @@ export function AnalyzePage({ drives, refreshKey, removed, onNotify, onReveal, o
 
                   {(showAll ? filteredEntries : filteredEntries.slice(0, LIST_CAP)).map((e) => {
                     const i = chartIndex.get(e.path) ?? 0;
-                    const checked = selected.has(e.path);
+                    const covered = coveredByAncestor(selected, e.path);
+                    const checked = selected.has(e.path) || covered;
+                    const below = !checked && hasSelectedBelow(selected, e.path);
                     const blocked = e.level === "blocked";
                     const isDir = e.isDir && !e.skipped;
                     const percentOfTotal = current.totalBytes > 0 ? (e.size / current.totalBytes) * 100 : 0;
@@ -472,7 +503,8 @@ export function AnalyzePage({ drives, refreshKey, removed, onNotify, onReveal, o
                         <input
                           type="checkbox"
                           checked={checked}
-                          disabled={blocked || e.skipped}
+                          disabled={blocked || e.skipped || covered}
+                          ref={(el) => { if (el) el.indeterminate = below; }}
                           onChange={() => toggle(e)}
                           aria-label={t("analyze.select", { name: e.name })}
                         />
@@ -528,10 +560,10 @@ export function AnalyzePage({ drives, refreshKey, removed, onNotify, onReveal, o
             </div>
           )}
 
-          <div className="action-bar">
+          {active && <div className="action-bar">
             <button
               className="btn btn-ghost btn-with-icon"
-              onClick={() => { setDrive(null); setRings([]); cancel(); }}
+              onClick={() => { cancel(); pending.current = null; setAnalyzing(false); setDrive(null); setRings([]); setSelected(new Set()); }}
             >
               <Icon name="harddrive" size={14} />
               <span>{t("analyze.changeDrive")}</span>
@@ -553,9 +585,9 @@ export function AnalyzePage({ drives, refreshKey, removed, onNotify, onReveal, o
                 <span>{t("results.deleteSelected")}</span>
               </button>
             </div>
-          </div>
+          </div>}
 
-          {analyzing && (
+          {active && analyzing && (
             <div className="modal-backdrop">
               <div className="progress-panel analyze-scanner-modal">
                 <div className="progress-head">
@@ -568,10 +600,15 @@ export function AnalyzePage({ drives, refreshKey, removed, onNotify, onReveal, o
                   <button className="btn btn-ghost btn-small" onClick={cancel}>{t("scan.cancel")}</button>
                 </div>
                 <div className="progress-track">
-                  <div className="progress-fill indeterminate" />
+                  {percent === null
+                    ? <div className="progress-fill indeterminate" />
+                    : <div className="progress-fill" style={{ width: `${percent}%` }} />}
                 </div>
                 <div className="progress-meta">
-                  <span>{t("analyze.reading", { count: formatNumber(progress?.dirs ?? 0) })}</span>
+                  <span>
+                    {t("analyze.reading", { count: formatNumber(progress?.dirs ?? 0) })}
+                    {progress && progress.bytes > 0 && ` · ${formatSize(progress.bytes)}`}
+                  </span>
                   <span className="muted">{t("analyze.measureNote")}</span>
                 </div>
                 {progress?.path && <div className="progress-path" title={progress.path}>{shortPath(progress.path, 70)}</div>}

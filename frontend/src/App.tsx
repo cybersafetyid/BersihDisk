@@ -79,6 +79,8 @@ export default function App() {
 
   // Flow.
   const [stage, setStage] = useState<Stage>("select");
+  const [analyzeOpened, setAnalyzeOpened] = useState(false);
+  useEffect(() => { if (stage === "analyze") setAnalyzeOpened(true); }, [stage]);
   const [section, setSection] = useState<Section>("language");
   const [updateSignal, setUpdateSignal] = useState(0);
   const [scanProgress, setScanProgress] = useState<ScanProgress | null>(null);
@@ -430,8 +432,12 @@ export default function App() {
           </section>
         )}
 
-        {stage === "analyze" && (
+        {/* Stays mounted once opened: measuring a drive is too slow to redo on
+            every switch of tab. */}
+        {(stage === "analyze" || analyzeOpened) && (
+          <div hidden={stage !== "analyze"}>
           <AnalyzePage
+            active={stage === "analyze"}
             drives={drives}
             refreshKey={refreshKey}
             removed={removed}
@@ -439,6 +445,7 @@ export default function App() {
             onReveal={revealPath}
             onDelete={openAnalyzeConfirm}
           />
+          </div>
         )}
 
         {stage === "results" && result && (

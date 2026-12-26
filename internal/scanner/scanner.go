@@ -2,6 +2,8 @@
 package scanner
 
 import (
+	"errors"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -295,6 +297,33 @@ type walkJob struct {
 	dev     uint64
 	sameFS  bool
 	mounted map[string]bool // shared, read-only
+	node    *dirNode        // set only when subtree sizes are reported
+}
+
+// dirNode adds up one directory's subtree while its children are walked.
+type dirNode struct {
+	parent  *dirNode
+	dir     string
+	sum     atomic.Int64
+	pending atomic.Int32 // children not finished yet
+}
+
+// finishNode reports a finished directory and hands its size to the parent,
+// which may be finished by that.
+func finishNode(n *dirNode, done func(dir string, size int64)) {
+	for {
+		size := n.sum.Load()
+		done(n.dir, size)
+		p := n.parent
+		if p == nil {
+			return
+		}
+		p.sum.Add(size)
+		if p.pending.Add(-1) > 0 {
+			return
+		}
+		n = p
+	}
 }
 
 // walkSpec configures one run of walkPool.
@@ -308,6 +337,8 @@ type walkSpec struct {
 	// settled is called after every visit with the number of children enqueued,
 	// letting a caller know when one subtree has been fully walked.
 	settled func(walkJob, int)
+	// failed is called for a directory that could not be read.
+	failed func(walkJob, error)
 }
 
 // walkPool walks directory trees with a fixed set of workers sharing one stack of
@@ -340,6 +371,8 @@ func walkPool(spec walkSpec) {
 				var subs []walkJob
 				if ents, err := readDir(j.dir); err == nil {
 					subs = spec.visit(j, ents)
+				} else if spec.failed != nil {
+					spec.failed(j, err)
 				}
 				// Book children before handing them to the stack: a worker that
 				// picked one up must never observe its parent's subtree as done.
@@ -470,16 +503,26 @@ func (d *dirStack) abort() {
 // measured on its own filesystem: what is mounted inside it is never deleted
 // with it, so it must not count.
 func Sizes(paths []string) []int64 {
-	return treeSizes(paths, scanWorkers(), nil, true, nil, nil)
+	return treeSizes(paths, scanWorkers(), nil, true, Hooks{}, nil)
 }
 
-// MeasureTree is Sizes with cancellation and a per-directory progress callback.
-// The drive analyzer uses it to size a folder's children in one pass while
-// remaining responsive to Cancel and able to publish what it is walking. The walk
-// is confined to each child's own filesystem so analysing "/" never measures
-// another mounted volume.
-func MeasureTree(paths []string, cancel <-chan struct{}, onVisit func(dir string)) []int64 {
-	return treeSizes(paths, scanWorkers(), cancel, true, onVisit, nil)
+// Hooks observe a MeasureTree walk. Every field may be nil; they are called from
+// several walkers at once.
+type Hooks struct {
+	// Visit is called per directory with the bytes of the files directly in it.
+	Visit func(dir string, bytes int64)
+	// Subtree is called once a directory and everything below it has been read.
+	Subtree func(dir string, size int64)
+	// Denied is called for a directory the app is not permitted to read.
+	Denied func(dir string)
+}
+
+// MeasureTree is Sizes with cancellation and progress hooks. The drive analyzer
+// uses it to size a folder's children in one pass while remaining responsive to
+// Cancel. The walk is confined to each child's own filesystem so analysing "/"
+// never measures another mounted volume.
+func MeasureTree(paths []string, cancel <-chan struct{}, hooks Hooks) []int64 {
+	return treeSizes(paths, scanWorkers(), cancel, true, hooks, nil)
 }
 
 // listMounts and listNetwork read the mount table; tests replace them.
@@ -500,7 +543,7 @@ func pathSet(paths []string) map[string]bool {
 // onVisit observes progress (current directory), and onDone fires for a root only
 // once its whole subtree has been read, so a size is never published half-made.
 // When sameFS is set each walk is confined to the filesystem its root sits on.
-func treeSizes(roots []string, workers int, cancel <-chan struct{}, sameFS bool, onVisit func(dir string), onDone func(index int, size int64)) []int64 {
+func treeSizes(roots []string, workers int, cancel <-chan struct{}, sameFS bool, hooks Hooks, onDone func(index int, size int64)) []int64 {
 	sums := make([]atomic.Int64, len(roots))
 	outstanding := make([]atomic.Int32, len(roots))
 	jobs := make([]walkJob, len(roots))
@@ -510,6 +553,9 @@ func treeSizes(roots []string, workers int, cancel <-chan struct{}, sameFS bool,
 	}
 	for i, r := range roots {
 		jobs[i] = walkJob{dir: r, tag: i, mounted: mounted}
+		if hooks.Subtree != nil {
+			jobs[i].node = &dirNode{dir: r}
+		}
 		if sameFS {
 			if dev, ok := fsDevice(r); ok {
 				jobs[i].dev, jobs[i].sameFS = dev, true
@@ -523,9 +569,6 @@ func treeSizes(roots []string, workers int, cancel <-chan struct{}, sameFS bool,
 		workers: workers,
 		cancel:  cancel,
 		visit: func(j walkJob, ents []os.DirEntry) []walkJob {
-			if onVisit != nil {
-				onVisit(j.dir)
-			}
 			var sum int64
 			for _, e := range ents {
 				if e.IsDir() {
@@ -538,9 +581,32 @@ func treeSizes(roots []string, workers int, cancel <-chan struct{}, sameFS bool,
 			if sum != 0 {
 				sums[j.tag].Add(sum)
 			}
-			return descendJobs(ents, j)
+			if hooks.Visit != nil {
+				hooks.Visit(j.dir, sum)
+			}
+			children := descendJobs(ents, j)
+			if j.node != nil {
+				j.node.sum.Add(sum)
+				for i := range children {
+					children[i].node = &dirNode{parent: j.node, dir: children[i].dir}
+				}
+			}
+			return children
+		},
+		failed: func(j walkJob, err error) {
+			if hooks.Denied != nil && errors.Is(err, fs.ErrPermission) {
+				hooks.Denied(j.dir)
+			}
 		},
 		settled: func(j walkJob, children int) {
+			// Set before the children are pushed, so none can finish first.
+			if j.node != nil {
+				if children > 0 {
+					j.node.pending.Store(int32(children))
+				} else {
+					finishNode(j.node, hooks.Subtree)
+				}
+			}
 			if outstanding[j.tag].Add(int32(children)-1) > 0 {
 				return
 			}
@@ -705,10 +771,10 @@ func (s *Scanner) Scan(roots []string, ruleIDs []string) Result {
 		func() int { return int(measured.Load()) }, func() int64 { return totalAll.Load() })
 
 	treeSizes(toMeasure, workers, s.stop, true,
-		func(dir string) {
+		Hooks{Visit: func(dir string, _ int64) {
 			s.dirsVisited.Add(1)
 			s.curPath.Store(dir)
-		},
+		}},
 		func(done int, size int64) {
 			pi := indexOf[done]
 			c := phase1[pi]

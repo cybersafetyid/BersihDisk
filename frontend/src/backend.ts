@@ -23,6 +23,7 @@ export const appInfo = (): Promise<Record<string, unknown>> => B.AppInfo();
 
 // Drive analyzer: size a folder's children and drill in, like a disk map.
 export const startAnalyze = (path: string): Promise<string> => B.StartAnalyze(path);
+export const clearAnalyzeCache = (): Promise<void> => B.ClearAnalyzeCache();
 export const cancelAnalyze = (): Promise<void> => B.CancelAnalyze();
 export function onAnalyzeProgress(cb: (p: AnalyzeProgress) => void) {
   return EventsOn("analyze:progress", cb);

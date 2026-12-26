@@ -14,6 +14,7 @@ export interface Ring {
   entries: AnalyzeEntry[];
   /** True when the listing was cancelled before it finished measuring. */
   partial?: boolean;
+  denied?: number;
 }
 
 // A directory can hold thousands of children; drawing one path per child would

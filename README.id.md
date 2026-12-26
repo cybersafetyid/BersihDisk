@@ -127,7 +127,7 @@ unggah data.
 - **Engine dua fase** — fase _cari_ (walking directory tree dengan skip-list proteksi folder sistem) lalu fase _ukur_ (menghitung ukuran secara concurrent), dengan progress live dan batal
 - **Filter konten cerdas** — folder `build`/`target`/`bin`/`obj` generik hanya dihitung artefak jika isinya bukan kode sumber
 - **Telusuri isi folder** — hasil scan bisa dibuka isinya (lazy, ukuran tiap anak dihitung paralel) sehingga file/folder di dalamnya dipilih satu per satu; anak dari folder yang ikut terpilih tidak dihitung ganda
-- **Peta pemakaian drive** — mode _Pindai drive_ mengukur seluruh isi drive dari yang terbesar dan menampilkannya sebagai diagram matahari gaya DaisyDisk yang bisa di-hover dan ditelusuri; tiap entri tetap membawa tingkat risikonya, jadi folder sistem, home, atau kredensial ditandai — atau dikunci — sebelum bisa dipilih. Pemilihan massal di sana hanya mencentang cache yang bisa dibuat ulang
+- **Peta pemakaian drive** — mode _Pindai drive_ mengukur seluruh isi drive dari yang terbesar dan menampilkannya sebagai diagram matahari gaya DaisyDisk yang bisa di-hover dan ditelusuri; tiap entri tetap membawa tingkat risikonya, jadi folder sistem, home, atau kredensial ditandai — atau dikunci — sebelum bisa dipilih. Pemilihan massal di sana hanya mencentang cache yang bisa dibuat ulang. Ukuran yang ditampilkan adalah ruang yang benar-benar terpakai di disk (macOS/Linux), folder yang sudah diukur diingat selama Anda menelusuri sampai Anda menekan _Pindai ulang_, dan folder yang tidak bisa dibaca dilaporkan, bukan dianggap kosong
 
 **Keamanan** — lihat [Keamanan](#-keamanan)
 

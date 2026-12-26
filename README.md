@@ -124,7 +124,7 @@ animated. No accounts, no server, no upload.
 - **Two-phase engine** — a _find_ phase walking the tree with a system-folder skip-list, then a _measure_ phase sizing candidates concurrently, with live progress and cancellation
 - **Content-aware matching** — generic `build/`, `target/`, `bin/`, `obj/` folders only count as artifacts when their contents prove it, so source trees are never matched
 - **Folder browser** — open any scan result to see its children (sizes computed in parallel, lazily) and pick individual entries; children inside a selected folder are not double-counted
-- **Drive usage map** — a _Scan drive_ mode sizes a whole drive's children, largest first, and draws them as a DaisyDisk-style sunburst you can hover and drill into; every entry keeps its risk grade, so a system, home or credentials folder is flagged — or blocked — before it can be selected. Bulk selection there ticks regenerable caches only
+- **Drive usage map** — a _Scan drive_ mode sizes a whole drive's children, largest first, and draws them as a DaisyDisk-style sunburst you can hover and drill into; every entry keeps its risk grade, so a system, home or credentials folder is flagged — or blocked — before it can be selected. Bulk selection there ticks regenerable caches only. Sizes are the space allocated on disk (macOS/Linux), measured folders are remembered while you drill around until you press _Rescan_, and folders that could not be read are reported rather than counted as empty
 
 **Safety** — see [Safety](#-safety)
 

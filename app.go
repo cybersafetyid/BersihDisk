@@ -84,6 +84,7 @@ type App struct {
 	win          winstate.State          // window state loaded at launch, updated on close
 	scanItems    map[string]scanner.Item // last scan result by cleaned path
 	analyzeItems map[string]scanner.Item // drive-analyzer entries seen this session, by cleaned path
+	sizeCache    *analyzer.Cache         // folder sizes measured by the drive analyzer
 	release      updater.Info            // last CheckUpdate result; the download URL and digest come from here
 	updateFile   string
 	mounts       []string // detected drive mount points; analysis and deletion are confined to these
@@ -181,7 +182,7 @@ func (a *App) driveMounts() []string {
 
 // NewApp creates the App instance.
 func NewApp() *App {
-	return &App{}
+	return &App{sizeCache: analyzer.NewCache()}
 }
 
 // startup is called by Wails when the app starts.
@@ -372,6 +373,7 @@ func (a *App) StartAnalyze(path string) string {
 	an := analyzer.New(func(p analyzer.Progress) {
 		wailsruntime.EventsEmit(a.ctx, "analyze:progress", p)
 	})
+	an.Cache = a.sizeCache
 	a.analyzer = an
 	a.mu.Unlock()
 
@@ -411,6 +413,11 @@ func (a *App) StartAnalyze(path string) string {
 		wailsruntime.EventsEmit(a.ctx, "analyze:finished", out)
 	}()
 	return "ok"
+}
+
+// ClearAnalyzeCache forgets the measured folder sizes, for a fresh scan.
+func (a *App) ClearAnalyzeCache() {
+	a.sizeCache.Clear()
 }
 
 // CancelAnalyze aborts the running folder analysis.
@@ -492,6 +499,12 @@ func (a *App) StartDelete(req DeleteRequest) string {
 		res := deleter.Result{Failures: []deleter.Failure{}, Deleted: []string{}}
 		if len(items) > 0 {
 			res = d.Delete(items, mode)
+			// Every path tried may have changed, even one that failed part-way.
+			paths := make([]string, len(items))
+			for i, it := range items {
+				paths[i] = it.Path
+			}
+			a.sizeCache.Forget(paths)
 		}
 		res.Failures = append(res.Failures, denied...)
 		res.Failed += len(denied)
@@ -705,6 +718,7 @@ func (a *App) PlanUninstall(packageID string) (uninstall.Plan, error) {
 // StartUninstall runs the chosen steps of a plan; progress via "uninstall:progress",
 // result via "uninstall:finished". Only steps of a plan this app produced can run.
 func (a *App) StartUninstall(req uninstall.Request) string {
+	a.sizeCache.Clear() // an uninstall removes files anywhere
 	ctx, cancel := context.WithCancel(context.Background())
 	a.mu.Lock()
 	if a.uninstallRun != nil {

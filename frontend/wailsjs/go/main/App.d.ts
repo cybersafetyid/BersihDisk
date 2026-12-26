@@ -26,6 +26,8 @@ export function CancelUpdate():Promise<void>;
 
 export function CheckUpdate():Promise<updater.Info>;
 
+export function ClearAnalyzeCache():Promise<void>;
+
 export function ClearCache():Promise<main.CacheReport>;
 
 export function DetectDrives():Promise<Array<main.DriveUI>>;

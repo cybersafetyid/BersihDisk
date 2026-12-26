@@ -104,6 +104,8 @@ export interface AnalyzeResult {
   dirs: number;
   skipped: number;
   partial: boolean;
+  /** Folders that could not be read, so their size is missing. */
+  denied: number;
   /** Set when the folder could not be listed. */
   error?: string;
 }
@@ -112,6 +114,7 @@ export interface AnalyzeProgress {
   path: string;
   dirs: number;
   total: number;
+  bytes: number;
 }
 
 export interface UpdateInfo {

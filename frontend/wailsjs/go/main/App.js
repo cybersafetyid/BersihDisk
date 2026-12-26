@@ -42,6 +42,10 @@ export function CheckUpdate() {
   return window['go']['main']['App']['CheckUpdate']();
 }
 
+export function ClearAnalyzeCache() {
+  return window['go']['main']['App']['ClearAnalyzeCache']();
+}
+
 export function ClearCache() {
   return window['go']['main']['App']['ClearCache']();
 }

@@ -55,6 +55,8 @@ type Result struct {
 	Dirs       int     `json:"dirs"`
 	Skipped    int     `json:"skipped"`
 	Partial    bool    `json:"partial"` // true if the listing was cancelled
+	// Denied counts folders that could not be read, so their size is missing.
+	Denied int `json:"denied"`
 }
 
 // Progress is an analysis progress event sent to the UI.
@@ -62,6 +64,7 @@ type Progress struct {
 	Path  string `json:"path"`  // directory being measured right now
 	Dirs  int    `json:"dirs"`  // directories read so far
 	Total int    `json:"total"` // children being measured
+	Bytes int64  `json:"bytes"` // measured so far
 }
 
 // Analyzer lists folders with cancellation and progress events.
@@ -73,6 +76,10 @@ type Analyzer struct {
 	stopOne sync.Once
 	closed  atomic.Bool
 
+	// Cache, when set, is shared between listings.
+	Cache *Cache
+
+	bytes   atomic.Int64
 	dirs    atomic.Int64
 	curPath atomic.Value // string
 }
@@ -114,8 +121,9 @@ func (a *Analyzer) heartbeat(every time.Duration) func() {
 				return
 			case <-t.C:
 				a.progress(Progress{
-					Path: a.curPath.Load().(string),
-					Dirs: int(a.dirs.Load()),
+					Path:  a.curPath.Load().(string),
+					Dirs:  int(a.dirs.Load()),
+					Bytes: a.bytes.Load(),
 				})
 			}
 		}
@@ -195,8 +203,12 @@ func (a *Analyzer) List(dir string) (Result, error) {
 				e.Skipped = true
 				res.Skipped++
 			} else {
-				dirPaths = append(dirPaths, path)
-				dirSlots = append(dirSlots, len(res.Entries))
+				if size, ok := a.Cache.get(path); ok {
+					e.Size = size
+				} else {
+					dirPaths = append(dirPaths, path)
+					dirSlots = append(dirSlots, len(res.Entries))
+				}
 				res.Dirs++
 			}
 			res.Entries = append(res.Entries, e)
@@ -214,13 +226,24 @@ func (a *Analyzer) List(dir string) (Result, error) {
 
 	if len(dirPaths) > 0 {
 		a.dirs.Store(0)
+		a.bytes.Store(0)
 		a.curPath.Store("")
+		var denied atomic.Int64
 		stopHeartbeat := a.heartbeat(200 * time.Millisecond)
-		sizes := scanner.MeasureTree(dirPaths, a.stop, func(d string) {
-			a.dirs.Add(1)
-			a.curPath.Store(d)
-		})
+		hooks := scanner.Hooks{
+			Visit: func(d string, bytes int64) {
+				a.dirs.Add(1)
+				a.bytes.Add(bytes)
+				a.curPath.Store(d)
+			},
+			Denied: func(string) { denied.Add(1) },
+		}
+		if a.Cache != nil {
+			hooks.Subtree = a.Cache.put
+		}
+		sizes := scanner.MeasureTree(dirPaths, a.stop, hooks)
 		stopHeartbeat()
+		res.Denied = int(denied.Load())
 		for i, slot := range dirSlots {
 			res.Entries[slot].Size = sizes[i]
 		}
