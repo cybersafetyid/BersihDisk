@@ -194,7 +194,7 @@ func (a *App) startup(ctx context.Context) {
 	}
 	if screens, err := wailsruntime.ScreenGetAll(ctx); err == nil {
 		for _, s := range screens {
-			if s.IsPrimary && a.win.PositionOnScreen(s.Width, s.Height) {
+			if s.IsPrimary && a.win.PositionOnScreen(s.Size.Width, s.Size.Height) {
 				wailsruntime.WindowSetPosition(ctx, a.win.X, a.win.Y)
 			}
 		}
