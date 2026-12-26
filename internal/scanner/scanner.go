@@ -11,6 +11,7 @@ import (
 	"sync/atomic"
 	"time"
 
+	"bersihdisk/internal/mounts"
 	"bersihdisk/internal/rules"
 	"bersihdisk/internal/safety"
 )
@@ -284,13 +285,16 @@ func markNested(items []Item) {
 // during the search phase. dev/sameFS confine a walk to one filesystem: when
 // sameFS is set, a directory whose device differs from dev (another volume
 // mounted in place) is not descended into, so a drive scan never counts a foreign
-// disk or becomes stuck walking one.
+// disk or becomes stuck walking one. The device alone is not enough: the macOS
+// data volume (/System/Volumes/Data) and Linux bind mounts report the same
+// device as their surroundings, so mounted lists the mount points to skip too.
 type walkJob struct {
-	dir    string
-	tag    int
-	depth  int
-	dev    uint64
-	sameFS bool
+	dir     string
+	tag     int
+	depth   int
+	dev     uint64
+	sameFS  bool
+	mounted map[string]bool // shared, read-only
 }
 
 // walkSpec configures one run of walkPool.
@@ -377,6 +381,9 @@ func descendJobs(ents []os.DirEntry, parent walkJob) []walkJob {
 			if dev, ok := fsDevice(child); ok && dev != parent.dev {
 				continue // another filesystem is mounted here; stay on this drive
 			}
+			if parent.mounted[child] {
+				continue // already counted where its files normally appear
+			}
 		}
 		out = append(out, walkJob{
 			dir:    child,
@@ -384,6 +391,8 @@ func descendJobs(ents []os.DirEntry, parent walkJob) []walkJob {
 			depth:  parent.depth + 1,
 			dev:    parent.dev,
 			sameFS: parent.sameFS,
+
+			mounted: parent.mounted,
 		})
 	}
 	return out
@@ -471,6 +480,9 @@ func MeasureTree(paths []string, cancel <-chan struct{}, onVisit func(dir string
 	return treeSizes(paths, scanWorkers(), cancel, true, onVisit, nil)
 }
 
+// listMounts reads the mount table; tests replace it.
+var listMounts = mounts.List
+
 // treeSizes walks every root with one pool and reports each root's apparent size.
 // onVisit observes progress (current directory), and onDone fires for a root only
 // once its whole subtree has been read, so a size is never published half-made.
@@ -479,8 +491,15 @@ func treeSizes(roots []string, workers int, cancel <-chan struct{}, sameFS bool,
 	sums := make([]atomic.Int64, len(roots))
 	outstanding := make([]atomic.Int32, len(roots))
 	jobs := make([]walkJob, len(roots))
+	var mounted map[string]bool
+	if sameFS {
+		mounted = map[string]bool{}
+		for _, m := range listMounts() {
+			mounted[m] = true
+		}
+	}
 	for i, r := range roots {
-		jobs[i] = walkJob{dir: r, tag: i}
+		jobs[i] = walkJob{dir: r, tag: i, mounted: mounted}
 		if sameFS {
 			if dev, ok := fsDevice(r); ok {
 				jobs[i].dev, jobs[i].sameFS = dev, true
