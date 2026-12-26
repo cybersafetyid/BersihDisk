@@ -141,7 +141,7 @@ export function AnalyzePage({ drives, refreshKey, onNotify, onReveal, onDelete }
     [current],
   );
   const largePaths = useMemo(
-    () => (current ? current.entries.filter((e) => e.level === "safe" && e.size >= 100 * 1024 * 1024).map((e) => e.path) : []),
+    () => (current ? current.entries.filter((e) => e.cache && e.level === "safe" && e.size >= 100 * 1024 * 1024).map((e) => e.path) : []),
     [current],
   );
 
@@ -209,6 +209,9 @@ export function AnalyzePage({ drives, refreshKey, onNotify, onReveal, onDelete }
     return list;
   }, [current, filterType, searchQuery]);
 
+  // A row keeps the colour of its chart segment when the list is filtered.
+  const chartIndex = useMemo(() => new Map((current?.entries ?? []).map((e, i) => [e.path, i])), [current]);
+
   // Overall drives stats for hero overview
   const totalStorageAll = useMemo(() => drives.reduce((acc, d) => acc + d.totalBytes, 0), [drives]);
   const totalUsedAll = useMemo(() => drives.reduce((acc, d) => acc + d.usedBytes, 0), [drives]);
@@ -274,7 +277,7 @@ export function AnalyzePage({ drives, refreshKey, onNotify, onReveal, onDelete }
       {drive && (
         <>
           <nav className="crumbs" aria-label={t("analyze.crumbs")}>
-            <span className="crumb-root" aria-hidden="true" title="Root Drive">
+            <span className="crumb-root" aria-hidden="true">
               <Icon name="harddrive" size={15} />
             </span>
             <div className="crumb-track">
@@ -375,7 +378,7 @@ export function AnalyzePage({ drives, refreshKey, onNotify, onReveal, onDelete }
                         className="search-input"
                       />
                       {searchQuery && (
-                        <button className="search-clear" onClick={() => setSearchQuery("")} title="Clear">
+                        <button className="search-clear" onClick={() => setSearchQuery("")} title={t("common.clear")} aria-label={t("common.clear")}>
                           <Icon name="x" size={12} />
                         </button>
                       )}
@@ -448,7 +451,8 @@ export function AnalyzePage({ drives, refreshKey, onNotify, onReveal, onDelete }
                     </div>
                   )}
 
-                  {(showAll ? filteredEntries : filteredEntries.slice(0, LIST_CAP)).map((e, i) => {
+                  {(showAll ? filteredEntries : filteredEntries.slice(0, LIST_CAP)).map((e) => {
+                    const i = chartIndex.get(e.path) ?? 0;
                     const checked = selected.has(e.path);
                     const blocked = e.level === "blocked";
                     const isDir = e.isDir && !e.skipped;

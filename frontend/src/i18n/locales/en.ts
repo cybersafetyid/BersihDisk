@@ -10,6 +10,7 @@ const en = {
     loadingSubtitle: "Detecting system drives and cleaning categories…",
   },
   common: {
+    clear: "Clear",
     cancel: "Cancel",
     close: "Close",
     back: "Back",

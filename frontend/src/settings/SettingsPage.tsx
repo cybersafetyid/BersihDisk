@@ -82,7 +82,7 @@ export function SettingsPage({ section, onSection, onClose, onNotify, iconSuppor
       await api.setAppIcon(await iconBase64(key));
       updateSettings({ icon: key });
     } catch (e) {
-      onNotify(t("settings.iconBody"), String(e), "error");
+      onNotify(t("settings.sections.icon"), String(e), "error");
     } finally {
       setBusyIcon(null);
     }

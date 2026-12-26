@@ -112,7 +112,7 @@ export function UninstallPage({ onNotify, onFreed }: Props) {
             className="search-input"
           />
           {query && (
-            <button className="search-clear" onClick={() => setQuery("")} title="Clear">
+            <button className="search-clear" onClick={() => setQuery("")} title={t("common.clear")} aria-label={t("common.clear")}>
               <Icon name="x" size={12} />
             </button>
           )}
