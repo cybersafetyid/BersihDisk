@@ -377,14 +377,15 @@ func descendJobs(ents []os.DirEntry, parent walkJob) []walkJob {
 			continue
 		}
 		child := filepath.Join(parent.dir, e.Name())
+		// Checked first and without touching the path, so an unreachable share
+		// cannot stall the walk. Windows reports no device, so this stands alone.
+		if parent.mounted[child] {
+			continue
+		}
 		if parent.sameFS {
 			if dev, ok := fsDevice(child); ok && dev != parent.dev {
 				continue // another filesystem is mounted here; stay on this drive
 			}
-		}
-		// Not tied to the device check: Windows reports no device at all.
-		if parent.mounted[child] {
-			continue // already counted where its files normally appear
 		}
 		out = append(out, walkJob{
 			dir:    child,
