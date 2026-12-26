@@ -16,6 +16,9 @@ export interface Settings {
 
 const STORAGE_KEY = "bersihdisk.settings.v1";
 
+const accentKeys: readonly AccentKey[] = ["blue", "violet", "teal", "amber", "rose"];
+const iconKeyList: readonly IconKey[] = ["default", "midnight", "citrus"];
+
 const fallback: Settings = {
   lang: "id",
   theme: "system",
@@ -32,9 +35,9 @@ function load(): Settings {
     return {
       lang: saved.lang === "en" ? "en" : "id",
       theme: saved.theme === "light" || saved.theme === "dark" ? saved.theme : "system",
-      accent: saved.accent ?? fallback.accent,
+      accent: accentKeys.find((a) => a === saved.accent) ?? fallback.accent,
       autoUpdate: Boolean(saved.autoUpdate),
-      icon: saved.icon ?? fallback.icon,
+      icon: iconKeyList.find((i) => i === saved.icon) ?? fallback.icon,
     };
   } catch {
     return fallback;
