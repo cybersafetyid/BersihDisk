@@ -173,7 +173,11 @@ func (r Rule) RiskLevel() safety.Level {
 // Assess grades one found path: the guard and context checks first, then the
 // category level, hints for specific locations, and the project-marker check.
 func (r Rule) Assess(path string) safety.Assessment {
-	a := safety.Assess(path, r.Risk, "categoryNote")
+	assess := safety.Assess
+	if r.KeepRoot {
+		assess = safety.AssessContents // emptying steps around mounted folders
+	}
+	a := assess(path, r.Risk, "categoryNote")
 	if a.Level == safety.Blocked {
 		return a
 	}

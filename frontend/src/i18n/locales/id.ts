@@ -338,6 +338,8 @@ const id = {
     reason: {
       relativePath: "Bukan path absolut, jadi tidak akan dihapus",
       filesystemRoot: "Root drive — tidak boleh dihapus",
+      mountPoint: "Berisi disk atau share yang terpasang — tidak boleh dihapus",
+      volumeRoot: "Satu disk utuh yang terpasang — tidak boleh dihapus",
       homeFolder: "Folder home Anda — tidak boleh dihapus",
       userData: "Berisi data pribadi Anda (dokumen, foto, dsb.)",
       credentials: "Berisi kunci/kredensial (SSH, GPG, cloud) — dilindungi",

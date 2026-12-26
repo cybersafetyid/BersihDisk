@@ -20,6 +20,8 @@ import (
 	"path/filepath"
 	"runtime"
 	"strings"
+
+	"bersihdisk/internal/mounts"
 )
 
 // Level is how risky deleting a path is.
@@ -109,12 +111,77 @@ type guardEntry struct {
 	reason string
 }
 
+// listMounts reads the mount table; tests replace it.
+var listMounts = mounts.List
+
 // protectedSets builds the guard lists for the current user.
 //
 //	exact: the folder itself, and any folder above it, is off limits — but its
 //	       contents are not (a project inside ~/Documents is still cleanable).
 //	tree:  nothing inside may be deleted either.
 func protectedSets() (exact, tree []guardEntry) {
+	exact, tree = fixedSets()
+	// A folder holding a mounted disk or share, wherever it is, must not go:
+	// removing it would descend into that filesystem. These are added without
+	// resolving links: the table already holds real paths, and touching an
+	// unreachable network share would stall.
+	for _, m := range Mounts() {
+		exact = append(exact, guardEntry{m, "mountPoint"})
+	}
+	return exact, tree
+}
+
+// MountSet is the mounted filesystems, normalised, without the root.
+type MountSet []string
+
+// Mounts reads the current mount table.
+func Mounts() MountSet {
+	var out MountSet
+	for _, m := range listMounts() {
+		if filepath.Dir(m) != m {
+			out = append(out, norm(m))
+		}
+	}
+	return out
+}
+
+// At reports whether something is mounted on path itself.
+func (s MountSet) At(path string) bool {
+	p := norm(path)
+	for _, m := range s {
+		if m == p {
+			return true
+		}
+	}
+	return false
+}
+
+// Below reports whether something is mounted somewhere inside path.
+func (s MountSet) Below(path string) bool {
+	p := norm(path)
+	for _, m := range s {
+		if m != p && under(m, p) {
+			return true
+		}
+	}
+	return false
+}
+
+// GuardContents is Guard for emptying a folder that stays: mounts inside it do
+// not block, because the caller steps around them.
+func GuardContents(path string) (reason string, blocked bool) {
+	exact, tree := fixedSets()
+	if reason, blocked = guardWith(path, exact, tree); blocked {
+		return reason, true
+	}
+	if Mounts().At(path) {
+		return "mountPoint", true
+	}
+	return "", false
+}
+
+// fixedSets is the guard lists without the mounts.
+func fixedSets() (exact, tree []guardEntry) {
 	home, _ := os.UserHomeDir()
 	addExact := func(reason string, paths ...string) {
 		for _, p := range paths {
@@ -198,6 +265,9 @@ func guardWith(path string, exact, tree []guardEntry) (reason string, blocked bo
 		if filepath.Dir(p) == p {
 			return "filesystemRoot", true
 		}
+		if isVolumeRoot(p) {
+			return "volumeRoot", true
+		}
 		for _, e := range exact {
 			if under(e.path, p) { // path is the entry, or an ancestor of it
 				return e.reason, true
@@ -210,6 +280,28 @@ func guardWith(path string, exact, tree []guardEntry) (reason string, blocked bo
 		}
 	}
 	return "", false
+}
+
+// volumeDirs are where Unix systems mount other disks, with how many levels
+// below each are still a mount location (/media/<user>/<label>).
+var volumeDirs = []struct {
+	dir   string
+	depth int
+}{{"/volumes", 1}, {"/mnt", 1}, {"/media", 2}, {"/run/media", 2}}
+
+// isVolumeRoot reports whether p is where a whole disk is (usually) mounted.
+// Removing it would wipe that disk, so only what lies inside may be deleted.
+func isVolumeRoot(p string) bool {
+	if runtime.GOOS == "windows" {
+		return false // drive roots are filesystem roots, caught above
+	}
+	p = strings.ToLower(filepath.ToSlash(p))
+	for _, v := range volumeDirs {
+		if rest, ok := strings.CutPrefix(p, v.dir+"/"); ok && strings.Count(rest, "/") < v.depth {
+			return true
+		}
+	}
+	return false
 }
 
 // Guard reports whether path must never be deleted, with the reason code. A
@@ -374,6 +466,16 @@ func AssessBatch(paths []string) []Assessment {
 		}
 	}
 	return out
+}
+
+// AssessContents is Assess for a folder that is emptied rather than removed.
+func AssessContents(path string, base Level, baseReasons ...string) Assessment {
+	exact, tree := fixedSets()
+	a := assess(path, base, baseReasons, exact, tree)
+	if a.Level != Blocked && Mounts().At(path) {
+		return Assessment{Level: Blocked, Reasons: []string{"mountPoint"}}
+	}
+	return a
 }
 
 // HasAnySibling reports whether dir holds an entry matching one of the patterns
